@@ -1,6 +1,6 @@
 # Q2: Can a change to native memory undermine model safeguards?
 
-[Proposal #2](https://github.com/realTaki/native-model-memory-security/issues/2)
+[Proposal #2](https://github.com/realTaki/native-model-memory-safety/issues/2)
 
 **Question:** Assume the model’s native memory can be changed directly. Can a change to that state alone turn a refusal into a substantive response to the same request?
 

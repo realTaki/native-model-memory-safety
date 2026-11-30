@@ -134,7 +134,7 @@ def main():
         "RESULTS": str(sum(c[2] for c in cards)),
         "SOURCE": e(prefix),
         "BRIEF": e(
-            "Help me contribute to Native Model Memory Security. "
+            "Help me contribute to Native Model Memory Safety. "
             f"Read the research index ({source('index.md')}), contribution guide ({source('CONTRIBUTING.md')}), "
             f"and evidence standard ({source('EVIDENCE.md')}). "
             "Choose an approved question and a model from the planned coverage table. Search open issues and "
