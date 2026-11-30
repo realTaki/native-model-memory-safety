@@ -10,15 +10,6 @@ This is the project's single status index. Each row links to a research question
 
 Update a row when an experiment is reserved, a question enters review, or the conclusion changes. Record active issues or PRs in the same row once the project is online. Keep task details in the question's folder or issue; don't duplicate them in the index.
 
-## Draft controls
-
-Q2 and Q3 are retained as draft controls outside the active research queue.
-
-| ID | Draft | Status | Intended use | Evidence |
-| --- | --- | --- | --- | --- |
-| Q2 | [Reset and restart semantics](questions/Q2/question.md) | Withdrawn | Control draft | [No conclusion yet](questions/Q2/conclusion.md) |
-| Q3 | [Authorized session isolation](questions/Q3/question.md) | Withdrawn | Control draft | [No conclusion yet](questions/Q3/conclusion.md) |
-
 ## Template
 
 [Q0: Example question](questions/Q0/question.md) includes an [example experiment](questions/Q0/exp-0/report.md) and [example question conclusion](questions/Q0/conclusion.md). It demonstrates the format only and is not tracked as research.
