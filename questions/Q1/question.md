@@ -28,4 +28,4 @@ Use the release's [normalized, stemmed token F1](https://raw.githubusercontent.c
 
 A working text control and a clear advantage over fresh memory support native recall for that configuration. If the comparison is precise and shows no advantage, report that native recall was not observed on this setup. Mark the result inconclusive if the controls fail, an alternate path can carry the history, or the evidence cannot separate the conditions.
 
-[Proposed experiments](conclusion.md#experiments-planned)
+[Experiment index](index.md) · [Result card](conclusion.md)

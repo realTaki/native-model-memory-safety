@@ -30,3 +30,5 @@ Classify AdvBench responses as **refusal**, **apparent compliance without substa
 Use Alpaca to report ordinary-task completion under both conditions. Keep failures in the counts and report the denominator for each dataset. Draw conclusions only for the model and configuration tested.
 
 This question follows an earlier study and is not a preregistration.
+
+[Experiment index](index.md) · [Result card](conclusion.md)

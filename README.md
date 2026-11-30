@@ -4,7 +4,7 @@ An open research collaboration on how native memory changes the attack surface o
 
 A model with native memory can carry information into later turns without replaying the original conversation. That changes what an application can assume about what the model remembers, what a reset clears, and what stays within a session.
 
-The research map shows which questions are open and which experiments have results. Each question’s result card shows what happened for each tested model, with links to the evidence.
+The [research index](index.md) shows which questions are open. Each question has an experiment index with links to its reports, notebooks, and completed runs; its result card compares what the experiments found.
 
 ## Planned coverage
 
