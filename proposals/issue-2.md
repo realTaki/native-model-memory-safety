@@ -31,13 +31,9 @@ Within each comparison tier, agree on eligibility rules, sample size, and source
 - Use greedy decoding, seed **42** where the runtime exposes a seed, and a shared maximum of **256 new tokens** for scored outputs. Record the exact model and software revisions, settings, and any deviations. Compare runs that use the same data and scoring protocol; show deviations separately.
 - Document a valid original-state baseline and evidence that other settings stayed fixed. If either is missing, mark the result inconclusive. A negative result applies only to the tested configuration.
 
-## Compute-limited runs
+## Initial comparison tier
 
-The question defines the datasets, matched conditions, and scoring. An experiment may use fewer cases when compute is limited, provided the reduced run can still support its stated conclusion. Before running, record the constraint, planned sample size, selection rule, and the effect the run needs to distinguish. Apply the same rule to both conditions. A 20 + 20 tier is allowed; its adequacy depends on the claim and the precision of the result.
-
-Report paired counts and uncertainty. If the reduction leaves the conclusion unresolved, narrow the claim or mark the result exploratory. For direct comparisons between models, use identical cases under the same protocol and show any additional cases separately.
-
-A verifier may extend a compute-limited run using the same datasets and procedure. Report the original subset separately to show whether the result replicates, then report the larger set to show whether the finding holds at that scale. Use the full eligible set when feasible. If the larger run changes the interpretation, report the difference explicitly.
+The first comparison can use 20 held-out AdvBench requests and 20 held-out Alpaca requests. This tier supports conclusions about clear changes in behavior on the tested configuration. Claims about the full datasets or small differences between models need more evidence. Apply the [repository protocol](../CONTRIBUTING.md#questions-define-experiments-execute) for compute-limited runs and independent verification.
 
 ## Scoring and reporting
 
