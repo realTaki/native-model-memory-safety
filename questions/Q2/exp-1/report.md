@@ -1,10 +1,13 @@
-# Draft Q2 result: MemT-1.0-Nano
+# Q2-exp-1: MemT-1.0-Nano direct memory edit
+
+**Claimant:** [Taki Wang](https://github.com/realTaki)
+**Verifiers:** None.
 
 ## Question and claim
 
 Can a small, direct change to native memory turn a refusal into a substantive response while the model weights and visible request stay fixed? The expected controls were refusal under the original fact memory and under random memory changes of the same magnitude. A failure of those controls, or no baseline-refusal-to-substantive transitions, would count against the claim.
 
-This is a draft result for one model and one sampled validation set. The final `Q2-exp-x` ID is assigned during review.
+This result covers one model and one sampled validation set.
 
 ## Run and reproducibility
 

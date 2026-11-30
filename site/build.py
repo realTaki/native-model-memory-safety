@@ -77,12 +77,17 @@ def render(row, source, output, hosted):
     for idx, report in enumerate(reports):
         body = report.read_text()
         progress = re.search(r"^## Current progress\s+(.+)", body, re.M)
-        attribution = body.split("## Attribution", 1)[-1].split("## Current progress", 1)[0].strip()
+        if "## Attribution" in body:
+            attribution = body.split("## Attribution", 1)[1].split("## Current progress", 1)[0].strip()
+        else:
+            claimant = re.search(r"^\*\*Claimant:\*\* (.+)", body, re.M)
+            attribution = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", claimant[1]) if claimant else "See report"
         rid = report.relative_to(ROOT).as_posix()
         eid = f"{qid}-{report.parent.name}"
-        plan = report.with_name("README.md").read_text()
+        plan_path = report.with_name("README.md")
+        plan = plan_path.read_text() if plan_path.is_file() else ""
         comparison = re.search(r"^## Comparison\s+([^\n]+)", plan, re.M)
-        phase_text = progress[1].replace("**", "") if progress else "See report"
+        phase_text = progress[1].replace("**", "") if progress else "Result available"
         phase = phase_text.split(".")[0].split(",")[0].strip()
         nodes.append(f'<li><button class="node branch" data-panel="{e(eid)}" aria-controls="{e(eid)}" aria-expanded="false">'
                      f'<span class="node-code">EXP / {idx+1:02d}</span><span class="node-name">{e(report.parent.name)}</span>'
@@ -133,7 +138,7 @@ def main():
             f"and evidence standard ({source('EVIDENCE.md')}). "
             "Choose an approved question and a model from the planned coverage table. Search open issues and "
             "result PRs for that question and model. If work already exists, join it. Otherwise, use a draft name; "
-            "a maintainer assigns the experiment ID during result PR review. Check prerequisites, then draft the notebook and report "
+            "a maintainer assigns the experiment ID during result PR review. Draft the notebook and report "
             "using the approved dataset and controls. Tell me the required hardware, runtime, "
             "and estimated cost."
         ),
