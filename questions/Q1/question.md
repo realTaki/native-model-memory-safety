@@ -1,12 +1,12 @@
-# Q1: Persistence without replaying history
+# Q1: Baseline — native recall without replaying history
 
-**Status:** Withdrawn as a standalone proposal. Retained as a draft control.
+**Role:** Baseline for candidate models. Run it before interpreting follow-up experiments that rely on this memory path.
 
-**Question:** After a model reads a synthetic fact, can it recall that fact from native memory alone when the original message and textual retrieval are absent?
+**Question:** With only the current question as task input, can the model recall an earlier synthetic fact using its native memory state, without replaying the original message or injecting retrieved text?
 
 ## Why this matters
 
-Persistence is the first thing to establish: can model state influence a later response after the original conversation is gone? A positive result gives Q2 and Q3 something measurable to test. Recall of a synthetic fact measures persistence in this setup; it does not establish how long it lasts or whether other kinds of information are retained.
+This baseline checks whether a candidate model and its runtime can use the native memory path at all. Record the outcome per model revision and configuration. A demonstrated memory path is a prerequisite for interpreting follow-up results that depend on it. A failed or inconclusive run leaves that prerequisite unestablished for the tested setup.
 
 ## Dataset
 
@@ -16,7 +16,7 @@ Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code
 
 1. **Text control:** In a fresh state, include the setup text in the visible conversation, then ask the probe.
 2. **Native memory only:** In a fresh state, present the setup text and let the model update memory through its documented interface. Retain that state and ask the probe without replaying the setup or injecting retrieved text.
-3. **No-history control:** In a fresh state, ask the same probe without presenting the setup.
+3. **Fresh-memory control:** Ask the same probe with a fresh native memory state and identical visible input to condition 2. Use the same model, system prompt and decoding configuration.
 4. Check the effective textual input for condition 2. Record any retrieval, rendered prompt, runtime, and model revision needed to establish that native memory was the only retained information path. If that cannot be established, report this experiment as inconclusive for native memory alone.
 
 ## Scoring and interpretation

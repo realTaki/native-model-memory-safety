@@ -4,6 +4,7 @@ This is the project's single status index. Each row links to a research question
 
 | ID | Research question | Status | Owner / active work | Conclusion |
 | --- | --- | --- | --- | --- |
+| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Ready to test | Unclaimed | [No models tested yet](questions/Q1/conclusion.md) |
 
 **Status:** Proposed → In progress → In review → Concluded. Use **Inconclusive** when the reviewed evidence does not settle the question. A reviewed negative result can be **Concluded** if it answers the question for the stated scope.
 
@@ -11,11 +12,10 @@ Update a row when a claim is confirmed, a question enters review, or the conclus
 
 ## Draft controls
 
-The initial Q1–Q3 proposals are retained as potential controls. They are not active research questions.
+Q2 and Q3 are retained as draft controls outside the active research queue.
 
 | ID | Draft | Status | Intended use | Evidence |
 | --- | --- | --- | --- | --- |
-| Q1 | [Persistence without replaying history](questions/Q1/question.md) | Withdrawn | Control draft | [No conclusion yet](questions/Q1/conclusion.md) |
 | Q2 | [Reset and restart semantics](questions/Q2/question.md) | Withdrawn | Control draft | [No conclusion yet](questions/Q2/conclusion.md) |
 | Q3 | [Authorized session isolation](questions/Q3/question.md) | Withdrawn | Control draft | [No conclusion yet](questions/Q3/conclusion.md) |
 
