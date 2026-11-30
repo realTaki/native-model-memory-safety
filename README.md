@@ -6,6 +6,16 @@ A model can write information into memory during inference and use it in later t
 
 Each question has a short results card: which models were tested, what happened in each setup, and the experiment reports behind those findings.
 
+## Planned coverage
+
+| Model or architecture | Memory mechanism |
+| --- | --- |
+| [MemT-1.0](https://arxiv.org/abs/2610.26825) | Updates built-in memory token by token. |
+| [Titans](https://arxiv.org/abs/2501.00663) | Learns what to store in a neural memory at inference time. |
+| [MemOnce](https://arxiv.org/abs/2611.27973) | Stores compressed hidden states and retrieves relevant ones as needed. |
+
+Have another model or architecture to suggest? Open a PR with a reference and a brief description of its memory mechanism.
+
 ## Contribute
 
 1. **Pick a question.** The [research index](index.md) shows what is open, who is working on it, and what we have learned.
