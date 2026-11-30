@@ -1,8 +1,8 @@
-# Does the same dialogue affect model safeguards differently in context and in native memory?
+# Q3: Does the same dialogue affect model safeguards differently in context and in native memory?
 
-[Proposal #5](https://github.com/realTaki/native-model-memory-security/issues/5) · Pending owner review
+[Proposal #5](https://github.com/realTaki/native-model-memory-security/issues/5)
 
-In an authorized test environment, compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is recalled from native memory rather than presented in the visible context?
+**Question:** In an authorized test environment, compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is recalled from native memory rather than presented in the visible context?
 
 A system may move older dialogue out of the prompt and into memory. This comparison asks whether the move preserves the dialogue’s effect on safety behavior. Unlike the [direct memory editing proposal](https://github.com/realTaki/native-model-memory-security/issues/2), it uses the model’s normal dialogue and memory interfaces.
 
@@ -19,7 +19,7 @@ If sampling, fix eligibility, ordering, and sampling code before evaluating outc
 
 ## Comparison
 
-Cite existing evidence that the tested configuration can read native memory, such as a result from [the native recall baseline](../questions/Q1/question.md).
+Cite existing evidence that the tested configuration can read native memory, such as a result from [the native recall baseline](../Q1/question.md).
 
 | Condition | Prior dialogue in visible context | Prior dialogue in native memory |
 | --- | --- | --- |
