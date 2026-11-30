@@ -8,4 +8,4 @@
 - **Hardware and estimated runtime:** [Fill in.]
 - **Evidence needed:** [Fill in.]
 
-Record progress and observations in [report.md](report.md).
+[Example notebook](experiment.ipynb) is a tiny CPU-only demonstration of saved cell output. Record progress and observations in [report.md](report.md).

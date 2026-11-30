@@ -6,7 +6,11 @@
 
 ## Run and evidence
 
-Record the actual model revision, memory settings, fixture version, hardware/runtime, and exact run or artifact reference.
+- **Runnable notebook source and fixed revision:** Pending.
+- **Completed execution:** Pending. Use a numbered Kaggle run or a frozen executed Colab notebook with cell outputs.
+- **Accessible logs and outputs:** Pending. Link controls, results, failures, and any supporting artifacts that can be reviewed without GPU access.
+- **Run metadata:** Record model revision, memory settings, fixture version, hardware, and elapsed time.
+- **Review versus replication:** Note any unavailable inputs and whether an independent rerun has occurred.
 
 ## Results
 
