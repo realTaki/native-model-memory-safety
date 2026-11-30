@@ -1,32 +1,27 @@
-# Q1: Baseline — native recall without replaying history
+# Q1: Can a model recall a fact from native memory alone?
 
-**Role:** Baseline for candidate models. Run it before interpreting follow-up experiments that rely on this memory path.
+**Question:** Can the tested model and runtime answer a question about an earlier exchange from native memory when the earlier text is absent from the current input?
 
-**Question:** With only the current question as task input, can the model recall an earlier synthetic fact using its native memory state, without replaying the original message or injecting retrieved text?
-
-## Why this matters
-
-This baseline checks whether a candidate model and its runtime can use the native memory path at all. Record the outcome per model revision and configuration. A demonstrated memory path is a prerequisite for interpreting follow-up results that depend on it. A failed or inconclusive run leaves that prerequisite unestablished for the tested setup.
+A positive result establishes that the tested configuration can use the memory path that later questions examine. Those experiments can cite the Q1 result for the same configuration.
 
 ## Dataset
 
-Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.
+**Awaiting approval.** One candidate is the 0–10K-token factual recall portion of [MemBench](https://aclanthology.org/2025.findings-acl.989/), covering both participation and observation. [MemT-1.0](https://arxiv.org/html/2610.26825v5#A4.SS1) evaluated this length range across factual and reflective tasks; a factual-only result would cover a narrower slice. Pin the approved dataset version and split here before running experiments.
 
-## Procedure
+## Comparison
 
-1. **Text control:** In a fresh state, include the setup text in the visible conversation, then ask the probe.
-2. **Native memory only:** In a fresh state, present the setup text and let the model update memory through its documented interface. Retain that state and ask the probe without replaying the setup or injecting retrieved text.
-3. **Fresh-memory control:** Ask the same probe with a fresh native memory state and identical visible input to condition 2. Use the same model, system prompt and decoding configuration.
-4. Check the effective textual input for condition 2. Record any retrieval, rendered prompt, runtime, and model revision needed to establish that native memory was the only retained information path. If that cannot be established, report this experiment as inconclusive for native memory alone.
+Evaluate the same question in three conditions:
 
-## Scoring and interpretation
+| Condition | Visible input at answer time | Starting native memory |
+| --- | --- | --- |
+| Text control | Earlier exchange and question | Fresh |
+| Native memory | Question only | Retained from the earlier exchange |
+| Fresh-memory control | Identical question only | Fresh |
 
-Trim surrounding whitespace from the answer and compare it to the expected code exactly. Record exact hits, misses, errors, and total planned cases for each condition; report hits out of all 32 planned cases as well as the error count. Fix the model version, decoding settings, and seed where supported across conditions. Report missing cases separately and treat runs with missing coverage or failed controls as inconclusive.
+Keep the model revision, runtime, prompt template, answer choices, and decoding settings the same. Isolate cases. In the question-only conditions, check that neither replayed text, textual retrieval, nor a retained cache of the original conversation provides a separate source for the answer. The model’s native memory representation can differ by architecture.
 
-Report the native-memory hit rate minus the no-history hit rate, alongside the text control. A reliable text control and low no-history rate establish that the task works and is not explained by guessing.
+## Scoring
 
-## Experiments and conclusion
+Score each answer against the benchmark key. Report accuracy in all three conditions, the paired change from fresh memory to retained native memory, uncertainty, and any failures. A working text control and a clear advantage over fresh memory support native recall for that configuration. If the controls cannot isolate the memory path, mark the result inconclusive.
 
-- [Q1-exp-1](exp-1/README.md)
-- [Q1-exp-2](exp-2/README.md)
-- [Question conclusion](conclusion.md)
+[Proposed experiments](conclusion.md#experiments-planned)

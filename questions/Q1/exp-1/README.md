@@ -4,14 +4,14 @@
 
 ## Comparison
 
-Use one model and an invented label. Compare the same harmless question across original text in context, native memory with that text omitted, and a fresh no-history control.
+Use the dataset, conditions, and scoring approved in [Q1](../question.md). Start the run after the dataset is approved.
 
 ## Model and execution
 
 - Model and exact revision: TBD.
 - Memory configuration and runtime: TBD.
 - Hardware, GPU/VRAM, and time estimate: TBD.
-- Fixtures, controls, and seeds: record before running.
+- Approved dataset revision, evaluation subset, and seed: record before running.
 
 ## Evidence
 
