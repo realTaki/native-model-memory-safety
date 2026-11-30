@@ -12,4 +12,4 @@ Update a row when an experiment is reserved, a question enters review, or the co
 
 ## Template
 
-[Q0: Example question](questions/Q0/question.md) includes an [example experiment](questions/Q0/exp-0/report.md) and [example question conclusion](questions/Q0/conclusion.md). It demonstrates the format only and is not tracked as research.
+[Q0-template: Example question](questions/Q0-template/question.md) includes an [example experiment](questions/Q0-template/exp-0/report.md) and [example question conclusion](questions/Q0-template/conclusion.md). It demonstrates the format only and is not tracked as research.
