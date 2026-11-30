@@ -1,32 +1,19 @@
-# Q0: Example question
+# Q0: Do the two example settings have different means?
 
-**Template only.** This is a fictional example to show how a question is written, not a proposed study.
+**Template.** This fictional arithmetic example shows how to define the comparison and scoring once, then record each execution separately.
 
-**Example question:** In a made-up comparison, does setting A yield a different result from setting B?
-
-## Contributors
-
-- Example proposer (placeholder; link to the approved question proposal)
+**Contributors:** [Name and link to the approved proposal].
 
 ## Why this matters
 
-This fictional exercise demonstrates how to connect a narrow test to a larger question. For real proposals, state which native-memory security boundary the test measures, what decision an answer would inform, and what remains outside its scope.
+For a real question, explain which property of native memory you are measuring and why it matters for security. This example demonstrates the structure.
 
-## Dataset
+## Data and method
 
-The fictional groups are A = [1, 2, 3] and B = [2, 3, 4]. The arrays are declared in the [example notebook](exp-0/experiment.ipynb). For real questions, link a versioned fixture or dataset and specify its selection and use.
+Use all three values in each group: A = `[1, 2, 3]`; B = `[2, 3, 4]`. Compute each arithmetic mean as the sum divided by the number of values. For a real question, identify the dataset and revision, the conditions and controls, and how to select and score cases.
 
-## Procedure
+## How to read the result
 
-Compute the arithmetic mean for each group using the same calculation. For real questions, specify the conditions, controls, and variables held fixed.
+Report the signed difference, mean(B) − mean(A). Zero means the groups have equal means. An incomplete group makes the comparison inconclusive.
 
-## Scoring and interpretation
-
-Compare B minus A. A missing group leaves the comparison inconclusive. For real questions, specify the metric, denominator, handling of failures, and what evidence supports each outcome.
-
-## Experiments and conclusion
-
-Each experiment records the answer for one model; the question conclusion shows the results across models. New questions go through repository owner review. Experiments start with a model in [planned coverage](../../README.md#planned-coverage).
-
-- [exp-0: Example experiment](exp-0/README.md)
-- [Example question conclusion](conclusion.md)
+The [example experiment report](exp-0/report.md) records the run, and the [conclusion card](conclusion.md) summarizes the finding. See the [evidence standard](../../EVIDENCE.md#code-and-a-completed-execution) for actual research runs.
