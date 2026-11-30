@@ -4,6 +4,10 @@
 
 **Example question:** In a made-up comparison, does setting A yield a different result from setting B?
 
+## Contributors
+
+- Example proposer (placeholder; link to the approved question proposal)
+
 ## Scope and evidence
 
 State what stays fixed, what changes, which observation would count as a difference, and what would make the comparison inconclusive.
