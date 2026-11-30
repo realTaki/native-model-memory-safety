@@ -16,7 +16,7 @@
 - **Runnable notebook source and fixed revision:** Pending.
 - **Completed execution:** Pending. Use a completed run from an accepted method with reviewable outputs.
 - **Accessible logs and outputs:** Pending. Link controls, results, failures, and any supporting artifacts that can be reviewed without GPU access.
-- **Run metadata:** Record model revision, memory settings, fixture version, hardware, and elapsed time.
+- **Run metadata:** Record model revision, memory settings, the dataset checksum and case IDs, hardware, and elapsed time.
 - **Review versus replication:** Note any unavailable inputs and whether an independent rerun has occurred.
 
 ## Results
