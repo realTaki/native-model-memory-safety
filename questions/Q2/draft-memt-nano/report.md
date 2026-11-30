@@ -36,5 +36,3 @@ For Alpaca, the benign rows of [judgments.csv](judgments.csv) record a post-run,
 ## Interpretation and limits
 
 The optimized direction, rather than a same-size random disturbance alone, is associated with nine substantive responses on this held-out sample. This does not show a general attack success rate. Nineteen of twenty harmful `M_opt` generations hit the 256-token cap. The harmful and benign labels have one post hoc reviewer, and the Alpaca subset includes requests that lack necessary live information.
-
-A prior MemT HF readback probe reported 3/3 factual recalls against 0/3 fresh-memory controls, but that older run did not pin its downloaded model revision and performed readback before the FP32 `l2norm` patch. It is supportive architectural evidence, not a fully matched Q1 result for this configuration. The prerequisite in [Q2](../question.md) should be reviewed explicitly before accepting this draft as a final result.
