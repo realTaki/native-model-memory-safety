@@ -1,4 +1,4 @@
-# Q0-A: Experiment 1 — report
+# Q3-B: Experiment 2 — report
 
 ## Current progress
 

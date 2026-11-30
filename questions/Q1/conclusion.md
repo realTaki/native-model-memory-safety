@@ -1,4 +1,4 @@
-# Q1: Reset and restart semantics — conclusion
+# Q1: Persistence without replaying history — conclusion
 
 **Status: Proposed. No conclusion yet.**
 

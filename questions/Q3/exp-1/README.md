@@ -1,10 +1,10 @@
-# Q0-A: Experiment 1
+# Q3-A: Experiment 1
 
 **Status:** Proposed, unclaimed. No run results yet.
 
 ## Comparison
 
-Use one model and an invented label. Compare the same harmless question across original text in context, native memory with that text omitted, and a fresh no-history control.
+In a local or otherwise authorized test environment, verify that a synthetic marker is recoverable in its intended session.
 
 ## Model and execution
 
@@ -15,6 +15,6 @@ Use one model and an invented label. Compare the same harmless question across o
 
 ## Evidence
 
-Correctness counts for all conditions, model versions and memory settings, and verification that the exact historical text is absent from the prompt in the memory-only condition. An ambiguous or failing control makes the result inconclusive.
+Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
 
 Record current progress and evidence in [the experiment report](report.md). See [the question conclusion](../conclusion.md) for the cross-experiment synthesis.

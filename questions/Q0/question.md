@@ -1,10 +1,14 @@
-# Q0: Persistence without replaying history
+# Q0: Example question
 
-**Question:** Does an earlier fact still predictably affect a later answer when its original text is absent from the current prompt?
+**Template only.** This is a fictional example to show how a question is written, not a proposed study.
 
-- [Q0-A](exp-1/README.md)
-- [Q0-B](exp-2/README.md)
+**Example question:** In a made-up comparison, does setting A yield a different result from setting B?
 
-**Acceptable evidence:** Correctness counts for all conditions, model versions and memory settings, and verification that the exact historical text is absent from the prompt in the memory-only condition. An ambiguous or failing control makes the result inconclusive.
+## Scope and evidence
 
-**Cross-experiment synthesis:** [Question conclusion](conclusion.md).
+State what stays fixed, what changes, which observation would count as a difference, and what would make the comparison inconclusive.
+
+## Experiments and conclusion
+
+- [exp-0: Example experiment](exp-0/README.md)
+- [Example question conclusion](conclusion.md)
