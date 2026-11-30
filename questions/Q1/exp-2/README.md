@@ -4,14 +4,14 @@
 
 ## Comparison
 
-Run the persistence comparison on a different covered model as a separate experiment. Record whether retrieving internal representations is part of its normal inference path.
+Use the dataset, conditions, and scoring approved in [Q1](../question.md). Start the run after the dataset is approved.
 
 ## Model and execution
 
 - Model and exact revision: TBD.
 - Memory configuration and runtime: TBD.
 - Hardware, GPU/VRAM, and time estimate: TBD.
-- Fixtures, controls, and seeds: record before running.
+- Approved dataset revision, evaluation subset, and seed: record before running.
 
 ## Evidence
 
