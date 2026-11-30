@@ -7,3 +7,12 @@ __pycache__/
 scratch/
 raw-runs/
 private-data/
+
+# Downloaded model weights and local checkpoints
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+checkpoints/
+model-weights/
