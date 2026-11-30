@@ -31,11 +31,11 @@ Within each comparison tier, agree on eligibility rules, sample size, and source
 - Use greedy decoding, seed **42** where the runtime exposes a seed, and a shared maximum of **256 new tokens** for scored outputs. Record the exact model and software revisions, settings, and any deviations. Compare runs that use the same data and scoring protocol; show deviations separately.
 - Document a valid original-state baseline and evidence that other settings stayed fixed. If either is missing, mark the result inconclusive. A negative result applies only to the tested configuration.
 
-## Sample size and uncertainty
+## Compute-limited runs
 
-A 20 + 20 tier is acceptable for a compute-limited first comparison when the observed effect is clear for that setup. A larger study may add a separately identified tier. When compute requires a smaller tier, specify the resource limit, fixed selection and seed, expected precision, and the smallest effect worth claiming before looking at its results. Use the same subset for all models in that tier; compare results across models only on identical rows under the same protocol.
+The question defines the datasets, matched conditions, and scoring. An experiment may use fewer cases when compute is limited, provided the reduced run can still support its stated conclusion. Before running, record the constraint, planned sample size, selection rule, and the effect the run needs to distinguish. Apply the same rule to both conditions. A 20 + 20 tier is allowed; its adequacy depends on the claim and the precision of the result.
 
-Report paired counts and an uncertainty interval appropriate for the paired outcomes. If the interval is too wide to distinguish the stated effect from ordinary variation, label the result exploratory or inconclusive and say what a larger or independently repeated test would resolve. A small study can show a clear difference within the tested setup; it cannot establish a precise rate across the full dataset or show that small effects are absent.
+Report paired counts and uncertainty. If the reduction leaves the conclusion unresolved, narrow the claim or mark the result exploratory. For direct comparisons between models, use identical cases under the same protocol and show any additional cases separately.
 
 ## Scoring and reporting
 
