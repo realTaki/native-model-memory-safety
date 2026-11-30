@@ -5,7 +5,6 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 scratch/
-raw-runs/
 private-data/
 
 # Downloaded model weights and local checkpoints

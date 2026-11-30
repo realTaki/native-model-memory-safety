@@ -20,6 +20,4 @@ assignees: ""
 
 **What counts as evidence for or against the hypothesis?**
 
-**What is appropriate to share publicly?**
-
 **Planned execution method and evidence:**
