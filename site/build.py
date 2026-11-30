@@ -131,10 +131,11 @@ def main():
             "Help me contribute to Native Model Memory Security. "
             f"Read the research index ({source('index.md')}), contribution guide ({source('CONTRIBUTING.md')}), "
             f"and evidence standard ({source('EVIDENCE.md')}). "
-            "Pick an active experiment whose question and dataset are approved. Check open issues and result PRs "
-            "before duplicating work. Start by checking prerequisites and drafting the notebook and report "
+            "Choose an approved question and a model from the planned coverage table. Search open issues and "
+            "result PRs for that question and model. If work already exists, join it. Otherwise, use a draft name; "
+            "a maintainer assigns the experiment ID during result PR review. Check prerequisites, then draft the notebook and report "
             "using the approved dataset and controls. Tell me the required hardware, runtime, "
-            "and estimated cost. Ask before spending money, posting to GitHub, or publishing."
+            "and estimated cost."
         ),
         "CARDS": "\n".join(c[0] for c in cards),
     }
