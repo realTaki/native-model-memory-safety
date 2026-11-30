@@ -14,7 +14,7 @@ First references: [MemT-1.0](https://arxiv.org/abs/2610.26825), [Titans](https:/
 
 ## Start here
 
-- [Open questions and starter tasks](questions/README.md)
+- [Research index: questions, status, and conclusions](index.md)
 - [How to break down, claim, run, and review a task](CONTRIBUTING.md)
 - [Evidence and reporting guidelines](EVIDENCE.md)
 

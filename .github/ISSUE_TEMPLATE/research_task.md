@@ -1,7 +1,7 @@
 ---
 name: Research task
 about: Propose a bounded experiment or independent replication
-title: "[Q##-X] "
+title: "[Qn-X] "
 labels: ""
 assignees: ""
 ---
