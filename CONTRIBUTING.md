@@ -8,6 +8,14 @@ Anyone can open an issue describing one research question: which native-memory s
 
 For a new proposal, open a question issue first. Use its Issue number in the branch name (for example, `questions/propose-123`) and title the PR `[Question proposal] <question>`. At this stage, the proposal uses the Issue number, not a research question ID. Once the repository owner approves it, the owner assigns the next unused `Qn` and the merge adds the question and index entry. For revisions to an existing question, use `questions/revise-q1-123` (question ID and revision Issue number) and title the PR `[Question revision] Q1: <summary>`. State whether the revision changes the scope of any existing results. Use [Q0](questions/Q0/question.md) as the template. Put the detailed question and acceptance criteria in `questions/Qn/question.md` and the results across models in `questions/Qn/conclusion.md`.
 
+### Questions define; experiments execute
+
+The question fixes the dataset sources and versions, sampling policy, test conditions and controls, and scoring rubric. Each experiment applies that shared protocol to one model and records the exact model, configuration, sample, and run. A change to a shared requirement belongs in a question revision.
+
+An experiment may run fewer cases when compute is limited if the reduced run can still support its claim. Record the constraint, planned sample size, selection rule, and the effect the run needs to distinguish before running. Report uncertainty and narrow the claim if the evidence warrants it. Compare models directly only on matching cases under the same protocol.
+
+An independent verifier may repeat the original subset and extend the evaluation with more cases under the same protocol. Report replication on the original subset and the larger result separately.
+
 ## 2. Propose or reserve an experiment
 
 Each `questions/Qn/exp-x/` answers **one question for one model**. Use that folder's `report.md` for the model-specific test conclusion, controls, and run links. Use separate experiment folders for different models. Record independent runs of the same experiment alongside its existing report. Real experiments start at `exp-1`; `Q0/exp-0` shows the format.
