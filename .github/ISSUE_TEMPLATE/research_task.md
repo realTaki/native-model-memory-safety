@@ -6,13 +6,15 @@ labels: ""
 assignees: ""
 ---
 
-**Parent question and task ID:**
+**Approved parent question and task ID:**
 
 **What uncertainty does this resolve?**
 
 **Runnable comparison and controls:**
 
-**Target model, revision, and access scope:**
+**Target model, revision, and access scope (one model):**
+
+**Link to its planned coverage entry (or the merged coverage PR):**
 
 **Estimated GPU/VRAM and runtime:**
 

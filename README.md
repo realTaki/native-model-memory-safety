@@ -14,12 +14,12 @@ Each question has a short results card: which models were tested, what happened 
 | [Titans](https://arxiv.org/abs/2501.00663) | Learns what to store in a neural memory at inference time. |
 | [MemOnce](https://arxiv.org/abs/2611.27973) | Stores compressed hidden states and retrieves relevant ones as needed. |
 
-Have another model or architecture to suggest? Open a PR with a reference and a brief description of its memory mechanism.
+Have another model or architecture to suggest? Open a PR with a reference and a brief description of its memory mechanism. Once the entry is merged, propose an experiment for it.
 
 ## Contribute
 
 1. **Pick a question.** The [research index](index.md) shows what is open, who is working on it, and what we have learned.
-2. **Claim an experiment or replicate one.** Choose a model and configuration, define the controls, and run the comparison on Kaggle.
+2. **Claim an experiment or replicate one.** Choose one model from the coverage table, define the controls, and run the comparison on Kaggle.
 3. **Share what you found.** Open a PR with the code, experiment report, and a link to the completed Kaggle Notebook version. Reviewers can read the saved outputs and logs in their browser. Independent runs help confirm or refine the shared conclusion.
 
 Start with the [example question](questions/Q0/question.md) or read the [contribution guide](CONTRIBUTING.md) and [evidence guidelines](EVIDENCE.md).

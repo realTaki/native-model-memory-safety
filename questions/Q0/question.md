@@ -10,5 +10,7 @@ State what stays fixed, what changes, which observation would count as a differe
 
 ## Experiments and conclusion
 
+Each experiment records the answer for one model; the question conclusion shows the results across models. New questions go through repository owner review. Experiments start with a model in [planned coverage](../../README.md#planned-coverage).
+
 - [exp-0: Example experiment](exp-0/README.md)
 - [Example question conclusion](conclusion.md)
