@@ -39,7 +39,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;margin-top:12px;text-align:left}
 td,th{padding:7px 12px;border-bottom:1px solid var(--rule)}
 footer{border-top:1px solid var(--rule);padding:15px 0 35px;font-size:.88rem}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.agent textarea{display:block;width:100%;margin:12px 0 8px;padding:9px;background:#0b1111;color:var(--ink);border:1px solid var(--rule);border-radius:5px;resize:vertical}.agent button{padding:7px 10px;border:1px solid var(--rule);border-radius:5px;color:var(--mint);background:#20352b;cursor:pointer}.agent [role=status]{margin-left:8px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 @media(max-width:420px){.stats div{padding:10px;font-size:.8rem}.card-head,.card-section{padding:17px}.hero{padding-top:34px}}
 </style>
 </head>
@@ -65,11 +66,39 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offs
 <section class="card-section" aria-label="Model results"><p class="eyebrow">MODEL RESULTS</p><p>Awaiting experimental results. Record whether native recall is demonstrated, not observed under this setup, or inconclusive for each tested model.</p><p class="empty">No model results yet. Reviewed evidence will appear here.</p></section>
 <section class="card-section" aria-label="Experiment branches"><p class="eyebrow">EXPERIMENT BRANCHES</p><div class="branches"><details id="Q1-exp-1"><summary><span class="branch-id">exp-1</span><span>Proposed, unclaimed. No run has taken place in this repository.</span></summary><div class="details"><pre>- **Claimant:** Unclaimed. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed run from an [accepted method](../../../EVIDENCE.md#propose-an-execution-evidence-method).
 - **Contributors:** None listed.
-- **Verifiers (maximum 2):** None listed. For each verifier, list their public profile beside the direct link to their own exact completed run from an accepted method.</pre><a href="../questions/Q1/exp-1/report.md">Open experiment report ↗</a></div></details><details id="Q1-exp-2"><summary><span class="branch-id">exp-2</span><span>Proposed, unclaimed. No run has taken place in this repository.</span></summary><div class="details"><pre>- **Claimant:** Unclaimed. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed run from an [accepted method](../../../EVIDENCE.md#propose-an-execution-evidence-method).
+- **Verifiers (maximum 2):** None listed. For each verifier, list their public profile beside the direct link to their own exact completed run from an accepted method.</pre><a href="../questions/Q1/exp-1/report.md">Open experiment report ↗</a><details class="agent"><summary>Agent brief</summary><textarea readonly rows="8" aria-label="Agent brief for Q1-exp-1">Help me prepare Q1-exp-1 for Native Model Memory Security.
+Open the question and controls: ../questions/Q1/question.md
+Open the experiment plan: ../questions/Q1/exp-1/README.md
+Open the report: ../questions/Q1/exp-1/report.md
+Read the evidence requirements: ../EVIDENCE.md
+
+Check whether this experiment already has an open issue or result PR before duplicating work. Use a covered model, pin its revision, and follow the documented controls with synthetic fixtures. Start by checking local prerequisites and drafting a runnable notebook and report outline. Tell me the hardware requirement, estimated runtime, and any cost before launching a paid run. Ask before publishing, reserving compute, or posting to GitHub.</textarea><button type="button" data-copy>Copy agent brief</button><span role="status"></span></details></div></details><details id="Q1-exp-2"><summary><span class="branch-id">exp-2</span><span>Proposed, unclaimed. No run has taken place in this repository.</span></summary><div class="details"><pre>- **Claimant:** Unclaimed. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed run from an [accepted method](../../../EVIDENCE.md#propose-an-execution-evidence-method).
 - **Contributors:** None listed.
-- **Verifiers (maximum 2):** None listed. For each verifier, list their public profile beside the direct link to their own exact completed run from an accepted method.</pre><a href="../questions/Q1/exp-2/report.md">Open experiment report ↗</a></div></details></div></section>
+- **Verifiers (maximum 2):** None listed. For each verifier, list their public profile beside the direct link to their own exact completed run from an accepted method.</pre><a href="../questions/Q1/exp-2/report.md">Open experiment report ↗</a><details class="agent"><summary>Agent brief</summary><textarea readonly rows="8" aria-label="Agent brief for Q1-exp-2">Help me prepare Q1-exp-2 for Native Model Memory Security.
+Open the question and controls: ../questions/Q1/question.md
+Open the experiment plan: ../questions/Q1/exp-2/README.md
+Open the report: ../questions/Q1/exp-2/report.md
+Read the evidence requirements: ../EVIDENCE.md
+
+Check whether this experiment already has an open issue or result PR before duplicating work. Use a covered model, pin its revision, and follow the documented controls with synthetic fixtures. Start by checking local prerequisites and drafting a runnable notebook and report outline. Tell me the hardware requirement, estimated runtime, and any cost before launching a paid run. Ask before publishing, reserving compute, or posting to GitHub.</textarea><button type="button" data-copy>Copy agent brief</button><span role="status"></span></details></div></details></div></section>
 </article>
 <footer>Progress is built from repository records. <a href="../index.md">Research index</a> · <a href="../EVIDENCE.md">Evidence standard</a></footer>
 </main>
+<script>
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const box = button.parentElement.querySelector('textarea');
+    const status = button.parentElement.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(box.value);
+      status.textContent = 'Copied.';
+    } catch {
+      box.focus();
+      box.select();
+      status.textContent = 'Text selected. Press Ctrl+C or ⌘C to copy.';
+    }
+  });
+}
+</script>
 </body>
 </html>
