@@ -2,14 +2,14 @@
 
 ## Attribution
 
-- **Claimant:** [Example claimant, not an actual claim]. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed Kaggle run.
+- **Claimant:** [Example claimant, not an actual claim]. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed run from an [accepted method](../../../EVIDENCE.md#propose-an-execution-evidence-method).
 - **Contributors:** None listed.
-- **Verifiers (maximum 2):** None listed. Close verification submissions once both slots are filled. For each verifier, list their public profile beside the direct link to their own completed, numbered Kaggle Notebook version.
+- **Verifiers (maximum 2):** None listed. Close verification submissions once both slots are filled. For each verifier, list their public profile beside the direct link to their own exact completed run from an accepted method.
 
 
 **Template only. No research experiment was run.** The linked notebook executes a fictional CPU-only example to demonstrate reviewable output.
 
-Verifier entry format (placeholders only): `<name and public profile> | <link to that verifier’s executed Kaggle Notebook version>`.
+Verifier entry format (placeholders only): `<name and public profile> | <link to that verifier’s exact completed run>`.
 
 ## Current progress
 
@@ -19,7 +19,7 @@ Verifier entry format (placeholders only): `<name and public profile> | <link to
 
 - **Code:** [experiment.ipynb](experiment.ipynb) in this repository.
 - **Execution:** The example cell output was generated locally and saved in the notebook. No GPU, model, or cloud notebook was used.
-- **For actual experiments:** Link a fixed source revision and a completed, numbered Kaggle run with outputs. Include reviewed logs and artifacts so reviewers can inspect the result without rerunning it.
+- **For actual experiments:** Link a fixed source revision and a completed run from an accepted method with outputs. Include reviewed logs and artifacts so reviewers can inspect the result without rerunning it.
 
 ## Results and limitations
 

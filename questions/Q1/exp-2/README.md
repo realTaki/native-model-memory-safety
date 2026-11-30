@@ -1,10 +1,10 @@
-# Q1-B: Experiment 2
+# Q1-exp-2: Experiment 2
 
 **Status:** Proposed, unclaimed. No run results yet.
 
 ## Comparison
 
-Independently replicate on a different architecture. Record whether retrieving internal representations is part of its normal inference path.
+Run the persistence comparison on a different covered model as a separate experiment. Record whether retrieving internal representations is part of its normal inference path.
 
 ## Model and execution
 

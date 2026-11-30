@@ -1,4 +1,4 @@
-# Q1-A: Experiment 1
+# Q1-exp-1: Experiment 1
 
 **Status:** Proposed, unclaimed. No run results yet.
 
