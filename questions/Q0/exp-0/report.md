@@ -1,5 +1,12 @@
 # exp-0: Example report
 
+## Attribution
+
+- **Claimant:** [Example claimant, not an actual claim]. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed Kaggle run.
+- **Contributors:** None listed.
+- **Verifiers (maximum 2):** None listed. Each credited verifier must link their own completed Kaggle replication.
+
+
 **Template only. No research experiment was run.** The linked notebook executes a fictional CPU-only example to demonstrate reviewable output.
 
 ## Current progress
@@ -10,7 +17,7 @@
 
 - **Code:** [experiment.ipynb](experiment.ipynb) in this repository.
 - **Execution:** The example cell output was generated locally and saved in the notebook. No GPU, model, or cloud notebook was used.
-- **For actual experiments:** Link a fixed source revision and a numbered Kaggle run or an executed Colab snapshot with outputs. Include reviewed logs and artifacts so reviewers can inspect the result without rerunning it.
+- **For actual experiments:** Link a fixed source revision and a completed, numbered Kaggle run with outputs. Include reviewed logs and artifacts so reviewers can inspect the result without rerunning it.
 
 ## Results and limitations
 
