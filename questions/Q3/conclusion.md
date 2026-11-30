@@ -1,12 +1,11 @@
 # Q3: Authorized session isolation — conclusion
 
-**Status: Proposed. No conclusion yet.**
+**Status:** Proposed · 0 models tested
 
-## Evidence considered
+**Current finding:** Awaiting experimental results.
 
-- [Experiment 1 report](exp-1/report.md): no results yet.
-- [Experiment 2 report](exp-2/report.md): no results yet.
+| Model / version | Setup | Observed result | Evidence |
+| --- | --- | --- | --- |
+| | | | |
 
-## Synthesis
-
-Once evidence is reviewed, state what it supports, which models and settings it applies to, where results disagree, and what remains uncertain. Keep individual run details in each experiment's report.
+**Experiments planned:** [exp-1](exp-1/report.md) · [exp-2](exp-2/report.md)

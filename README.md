@@ -4,7 +4,7 @@ An open research collaboration on how native memory changes the attack surface o
 
 A model can write information into memory during inference and use it in later turns, even after the original conversation has dropped out of the context window. What persists? What does a reset clear? Where are the boundaries between sessions?
 
-We started with [MemT](https://arxiv.org/abs/2610.26825). The project brings together experiments across architectures, including approaches such as [Titans](https://arxiv.org/abs/2501.00663) and [MemOnce](https://arxiv.org/abs/2611.27973). Each research question has a shared conclusion that links to the experiments behind it and states which configurations the evidence covers.
+Each question has a short results card: which models were tested, what happened in each setup, and the experiment reports behind those findings.
 
 ## Contribute
 
