@@ -10,7 +10,7 @@ assignees: ""
 
 **Why this matters to native model memory security: which boundary does it test, and what decision would the answer inform?**
 
-**Dataset or fixture version and selection:**
+**Dataset or split (source, pinned version, scale, and why it is practical to rerun):**
 
 **Test procedure and controls:**
 
