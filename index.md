@@ -1,12 +1,12 @@
 # Research index
 
-This is the project's single status index. Each row links to a research question and its progress and conclusion. Keep closed questions here for reference rather than reusing their IDs.
+This is the project's single status index. Each row links to a research question and its conclusion. Keep closed questions here for reference rather than reusing their IDs.
 
-| ID | Research question | Status | Owner / active work | Report |
+| ID | Research question | Status | Owner / active work | Conclusion |
 | --- | --- | --- | --- | --- |
-| Q0 | [Persistence without replaying history](questions/Q0/question.md) | Proposed | Unclaimed | [No results yet](questions/Q0/report.md) |
-| Q1 | [Reset and restart semantics](questions/Q1/question.md) | Proposed | Unclaimed | [No results yet](questions/Q1/report.md) |
-| Q2 | [Authorized session isolation](questions/Q2/question.md) | Proposed | Unclaimed | [No results yet](questions/Q2/report.md) |
+| Q0 | [Persistence without replaying history](questions/Q0/question.md) | Proposed | Unclaimed | [No conclusion yet](questions/Q0/conclusion.md) |
+| Q1 | [Reset and restart semantics](questions/Q1/question.md) | Proposed | Unclaimed | [No conclusion yet](questions/Q1/conclusion.md) |
+| Q2 | [Authorized session isolation](questions/Q2/question.md) | Proposed | Unclaimed | [No conclusion yet](questions/Q2/conclusion.md) |
 
 **Status:** Proposed → In progress → In review → Concluded. Use **Inconclusive** when the reviewed evidence does not settle the question. A reviewed negative result can be **Concluded** if it answers the question for the stated scope.
 

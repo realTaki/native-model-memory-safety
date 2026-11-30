@@ -7,4 +7,4 @@
 
 **Acceptable evidence:** Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
 
-**Status and synthesis:** [Question report](report.md).
+**Cross-experiment synthesis:** [Question conclusion](conclusion.md).

@@ -7,4 +7,4 @@
 
 **Acceptable evidence:** Correctness counts for all conditions, model versions and memory settings, and verification that the exact historical text is absent from the prompt in the memory-only condition. An ambiguous or failing control makes the result inconclusive.
 
-**Status and synthesis:** [Question report](report.md).
+**Cross-experiment synthesis:** [Question conclusion](conclusion.md).

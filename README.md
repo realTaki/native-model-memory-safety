@@ -18,7 +18,7 @@ First references: [MemT-1.0](https://arxiv.org/abs/2610.26825), [Titans](https:/
 - [How to break down, claim, run, and review a task](CONTRIBUTING.md)
 - [Evidence and reporting guidelines](EVIDENCE.md)
 
-Each question has a detailed definition (`question.md`), one folder per experiment (`exp-x/`), and a single report (`report.md`) for current progress and the overall conclusion.
+Each question has a detailed definition (`question.md`), one folder per experiment (`exp-x/`) with its own progress and results in `report.md`, and one question-level synthesis in `conclusion.md`.
 
 A good first contribution is one bounded run or independent replication that changes what we know about an open question. A well-controlled null result counts. Use models and environments you are authorized to test, and use synthetic data for shared experiments.
 

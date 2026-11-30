@@ -17,4 +17,4 @@ Test a fresh session that the documented configuration says should be isolated. 
 
 Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
 
-Store reviewed results or exact run links here when available. See [the question report](../report.md) for the cross-experiment conclusion.
+Record current progress and evidence in [the experiment report](report.md). See [the question conclusion](../conclusion.md) for the cross-experiment synthesis.

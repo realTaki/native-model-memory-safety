@@ -17,4 +17,4 @@ Independently check whether documented save/restart behavior preserves or clears
 
 Before/after rates, exact reset operations and implementation revision, and controls demonstrating that the system could recover the marker before reset without leaving it in the current prompt. Report configuration-specific conclusions rather than treating all reset interfaces as equivalent.
 
-Store reviewed results or exact run links here when available. See [the question report](../report.md) for the cross-experiment conclusion.
+Record current progress and evidence in [the experiment report](report.md). See [the question conclusion](../conclusion.md) for the cross-experiment synthesis.
