@@ -4,7 +4,7 @@
 
 - **Claimant:** Unclaimed. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed Kaggle run.
 - **Contributors:** None listed.
-- **Verifiers (maximum 2):** None listed. Each credited verifier must link their own completed Kaggle replication.
+- **Verifiers (maximum 2):** None listed. For each verifier, list their public profile beside the direct link to their own completed, numbered Kaggle Notebook version.
 
 
 ## Current progress
