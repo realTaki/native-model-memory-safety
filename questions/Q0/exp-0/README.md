@@ -2,7 +2,7 @@
 
 **Template only.**
 
-- **Comparison:** Replace “setting A versus setting B” with one bounded comparison.
+- **Comparison:** Use the comparison defined in [Q0](../question.md). Record how the run implements it below.
 - **Model / revision:** [Fill in.]
 - **Fixed settings and controls:** [Fill in.]
 - **Hardware and estimated runtime:** [Fill in.]
