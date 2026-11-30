@@ -2,7 +2,7 @@
 
 For each result, record:
 
-- **Question and claim:** parent/child ID, hypothesis, expected control behavior, and what could falsify the claim.
+- **Question and claim:** question and experiment IDs, hypothesis, expected control results, and what would count against the claim.
 - **Run identity:** model revision and memory configuration; software/environment versions; hardware, settings and seeds; the inputs or fixture version. Separate estimated from actual runtime and compute.
 - **Observation:** metric, numerator and denominator, missing or failed cases, effect size if applicable, and a simple comparison against the control. Include null or contrary results and obvious sources of variation.
 - **Interpretation:** conclusion for this configuration, alternative explanations, and what cannot be generalized. Distinguish a changed behavior from the mechanism that caused it.
@@ -18,7 +18,7 @@ A completed submission includes:
 2. **Executed run:** link the exact completed run from an accepted method. For Kaggle, use a public, numbered [Notebook version](https://www.kaggle.com/docs/notebooks) executed on Kaggle with **Save & Run All**. See [how to propose another method](#propose-an-execution-evidence-method).
 3. **Reviewable evidence:** show the key setup, control, measurement, and summary outputs in the run record or linked artifacts. Link the run status or logs, the hardware and time used, failures or omissions, and any files that support the result. Ensure reviewers can open those references without access to the contributor's private workspace; when a dependency remains private, disclose the limitation and share only approved evidence.
 
-For ordinary review, inspect the saved run, check that the code and the reported run correspond, and trace the report's numbers to the outputs. Rerunning the GPU experiment is a separate independent replication, not a prerequisite for reading or reviewing a claim. Report-author and verifier identities, and how a conflicting execution is reviewed, are defined in [CONTRIBUTING.md](CONTRIBUTING.md#claims-independent-verification-and-corrections). If the links or outputs do not substantiate the claim, mark the evidence incomplete rather than assuming it ran. A CPU-only script to regenerate figures or metrics from the saved aggregate outputs is helpful when practical.
+For ordinary review, inspect the saved run, check that the code and the reported run correspond, and trace the report's numbers to the outputs. Rerunning the GPU experiment is a separate independent replication, not a prerequisite for reading or reviewing a claim. Report-author and verifier identities, and how a conflicting execution is reviewed, are defined in [CONTRIBUTING.md](CONTRIBUTING.md#claims-independent-verification-and-corrections). Mark the evidence incomplete when the linked run or outputs do not substantiate the claim. A CPU-only script to regenerate figures or metrics from the saved aggregate outputs is helpful when practical.
 
 ## Propose an execution evidence method
 

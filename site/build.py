@@ -3,6 +3,7 @@ import argparse
 import html
 from pathlib import Path
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -39,7 +40,7 @@ def bold_field(markdown, name):
     return re.search(rf"\*\*{re.escape(name)}:\*\* ([^\n]+)", markdown)[1]
 
 
-def render(row, source):
+def render(row, source, output, hosted):
     qid, question_cell, status, owner, conclusion_cell = row
     title, question = link(question_cell)
     _, conclusion = link(conclusion_cell)
@@ -56,41 +57,53 @@ def render(row, source):
                     f'<td>{e(observed)}</td><td><a href="{e(source((Path(question).parent / target).as_posix()))}">{e(label)}</a></td></tr>')
     results = ('<div class="scroll"><table><thead><tr><th>Model</th><th>Setup</th><th>Observed result</th><th>Evidence</th></tr></thead>'
                '<tbody>' + ''.join(rows) + '</tbody></table></div>') if rows else '<p class="empty">No model results yet. Reviewed evidence will appear here.</p>'
-    children = []
-    for report in reports:
+    figures = []
+    for caption, rel in re.findall(r"^\*\*Figure:\*\* \[([^]]+)\]\(([^)]+)\)$", card, re.M):
+        if not re.fullmatch(r"figures/[A-Za-z0-9_-]+\.(?:png|webp|jpg|jpeg)", rel):
+            raise ValueError(f"Unexpected figure path: {rel}")
+        asset = Path(question).parent / rel
+        figure_path = ROOT / asset
+        if figure_path.resolve() != figure_path or not figure_path.is_file():
+            raise ValueError(f"Missing figure or symlink: {asset}")
+        url = f"../{asset.as_posix()}"
+        if hosted:
+            target = Path("figures") / qid / figure_path.name
+            dest = output.parent / target
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(figure_path, dest)
+            url = target.as_posix()
+        figures.append(f'<figure><img loading="lazy" src="{e(url)}" alt="{e(caption)}"><figcaption>{e(caption)}</figcaption></figure>')
+    nodes, panels = [], []
+    for idx, report in enumerate(reports):
         body = report.read_text()
         progress = re.search(r"^## Current progress\s+(.+)", body, re.M)
         attribution = body.split("## Attribution", 1)[-1].split("## Current progress", 1)[0].strip()
         rid = report.relative_to(ROOT).as_posix()
         eid = f"{qid}-{report.parent.name}"
-        brief = (
-            f"Help me prepare {eid} for Native Model Memory Security.\n"
-            f"Open the question and controls: {source(question)}\n"
-            f"Open the experiment plan: {source(str(Path(rid).with_name('README.md')))}\n"
-            f"Open the report: {source(rid)}\n"
-            f"Read the evidence requirements: {source('EVIDENCE.md')}\n\n"
-            "Check whether this experiment already has an open issue or result PR before duplicating work. "
-            "Use a covered model, pin its revision, and follow the documented controls with synthetic fixtures. "
-            "Start by checking local prerequisites and drafting a runnable notebook and report outline. "
-            "Tell me the hardware requirement, estimated runtime, and any cost before launching a paid run. "
-            "Ask before publishing, reserving compute, or posting to GitHub."
-        )
-        children.append(f'<details id="{e(qid)}-{e(report.parent.name)}"><summary><span class="branch-id">{e(report.parent.name)}</span>'
-                        f'<span>{e(progress[1].replace("**", "") if progress else "See report")}</span></summary>'
-                        f'<div class="details"><pre>{e(attribution)}</pre><a href="{e(source(rid))}">Open experiment report ↗</a>'
-                        f'<details class="agent"><summary>Agent brief</summary>'
-                        f'<textarea readonly rows="8" aria-label="Agent brief for {e(eid)}">{e(brief)}</textarea>'
-                        f'<button type="button" data-copy>Copy agent brief</button><span role="status"></span>'
-                        f'</details></div></details>')
-    return f'''
-<article id="{e(qid)}"><header class="card-head">
- <span class="qid">{e(qid)}</span><span class="pill">{e(status)}</span>
- <h2>{e(title.removeprefix("Baseline: "))}</h2><p>{e(statement)}</p>
- <div class="links"><a href="{e(source(question))}">Test protocol ↗</a><a href="{e(source(conclusion))}">Conclusion card ↗</a><span>{e(owner)}</span></div>
-</header>
-<section class="card-section" aria-label="Model results"><p class="eyebrow">MODEL RESULTS</p><p>{e(finding)}</p>{results}</section>
-<section class="card-section" aria-label="Experiment branches"><p class="eyebrow">EXPERIMENT BRANCHES</p><div class="branches">{''.join(children)}</div></section>
-</article>''', len(reports), len(rows)
+        plan = report.with_name("README.md").read_text()
+        comparison = re.search(r"^## Comparison\s+([^\n]+)", plan, re.M)
+        phase_text = progress[1].replace("**", "") if progress else "See report"
+        phase = phase_text.split(".")[0].split(",")[0].strip()
+        nodes.append(f'<li><button class="node branch" data-panel="{e(eid)}" aria-controls="{e(eid)}" aria-expanded="false">'
+                     f'<span class="node-code">EXP / {idx+1:02d}</span><span class="node-name">{e(report.parent.name)}</span>'
+                     f'<span class="state">{e(phase)}</span></button></li>')
+        panels.append(f'<section id="{e(eid)}" class="panel" hidden><h3>{e(eid)}</h3>'
+                      f'<p>{e(comparison[1] if comparison else phase_text)}</p>'
+                      f'<pre>{e(attribution)}</pre><a href="{e(source(rid))}">Experiment report ↗</a></section>')
+    return f"""
+<section class="tree" aria-label="{e(qid)} experiment map">
+  <button class="node root" data-panel="{e(qid)}" aria-controls="{e(qid)}" aria-expanded="false">
+    <span class="node-code">{e(qid)} / BASELINE</span>
+    <span class="node-name">{e(title.removeprefix('Baseline: '))}</span>
+    <span class="state">{e(status)}</span>
+  </button>
+  {f'<ul class="children">{"".join(nodes)}</ul>' if nodes else ''}
+</section>
+<section id="{e(qid)}" class="panel" hidden><h3>{e(qid)} · {e(title.removeprefix('Baseline: '))}</h3>
+  <p>{e(finding)}</p>{"".join(figures)}{results}<p class="question-text">{e(statement)}</p>
+  <div class="links"><a href="{e(source(question))}">Test protocol ↗</a><a href="{e(source(conclusion))}">Conclusion card ↗</a></div>
+</section>
+{"".join(panels)}""", len(reports), len(rows)
 
 
 def main():
@@ -107,19 +120,28 @@ def main():
     prefix = f"https://github.com/{args.repository}/blob/{args.revision}/" if args.repository else "../"
     def source(path):
         return prefix + path
-    cards = [render(row, source) for row in entries((ROOT / "index.md").read_text())]
+    cards = [render(row, source, args.output, bool(args.repository)) for row in entries((ROOT / "index.md").read_text())]
     template = (SITE / "template.html").read_text()
     values = {
         "QUESTIONS": str(len(cards)),
         "EXPERIMENTS": str(sum(c[1] for c in cards)),
         "RESULTS": str(sum(c[2] for c in cards)),
         "SOURCE": e(prefix),
+        "BRIEF": e(
+            "Help me contribute to Native Model Memory Security. "
+            f"Read the research index ({source('index.md')}), contribution guide ({source('CONTRIBUTING.md')}), "
+            f"and evidence standard ({source('EVIDENCE.md')}). "
+            "Pick an active baseline experiment for one covered model. Check open issues and result PRs "
+            "before duplicating work. Start by checking prerequisites and drafting the notebook and report "
+            "using the documented synthetic fixtures and controls. Tell me the required hardware, runtime, "
+            "and estimated cost. Ask before spending money, posting to GitHub, or publishing."
+        ),
         "CARDS": "\n".join(c[0] for c in cards),
     }
     for key, value in values.items():
         template = template.replace("{{" + key + "}}", value)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(template)
+    args.output.write_text("\n".join(line.rstrip() for line in template.splitlines()) + "\n")
 
 
 if __name__ == "__main__":
