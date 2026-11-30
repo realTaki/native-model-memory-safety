@@ -22,3 +22,8 @@
 ## Results and limitations
 
 The saved output reports means of 2.0 and 3.0 for two invented groups of three. These numbers demonstrate format only. They support no scientific conclusion.
+
+
+## Example attribution after an overturned claim
+
+If a reviewed correction replaces a claim, the successful challenger becomes the claimant. The prior claimant stays as a contributor only for an honest oversight; confirmed fabrication removes the prior claimant entirely from the affected report. Remove all verifier credits for the overturned claim without transferring them to Contributors. See [the project rules](../../../CONTRIBUTING.md#claims-independent-verification-and-corrections).
