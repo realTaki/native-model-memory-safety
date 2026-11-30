@@ -1,4 +1,4 @@
-# Native Model Memory Security
+# Native Model Memory Safety
 
 An open research collaboration on how native memory changes the attack surface of AI models.
 
