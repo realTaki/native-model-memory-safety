@@ -2,6 +2,12 @@
 
 Split each research question into experiments that people can run independently. Each experiment answers one question for one model. Use the question’s result card to compare what the experiments found.
 
+## Close work at merge
+
+- A PR that delivers an issue's acceptance criteria targets `main` and says `Closes #123` in its description. Check that GitHub shows the closing link before merging, then verify the issue is closed as **Completed**. If automatic closure did not happen, close the resolved issue with a link to the merged PR.
+- For partial work, interim experiments, or PRs targeting another branch, use `Refs #123`. Keep the tracking issue open until the final delivery meets its acceptance criteria. If a PR is closed without merging, keep the issue open unless the maintainer separately decides to cancel it.
+- Use the scope of the linked issue: merging a question proposal closes the **proposal** issue when the question and index entry land. A result PR closes its **experiment** issue once the evidence is accepted. Neither closes a broader research issue with remaining work.
+
 ## 1. Propose a question
 
 Anyone can open an issue describing one research question: which native-memory security boundary it tests, what decision the answer would inform, how it relates to existing questions, and what evidence would answer it. The repository owner reviews new questions. Taki Wang is the current reviewer. After approval, the owner assigns the next unused question ID and adds it to the [research index](index.md). The proposer can be credited under **Contributors** in the question’s `question.md`, with a link to their proposal. Experiment claimant and verifier credits are tracked separately in each report.
