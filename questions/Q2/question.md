@@ -2,6 +2,10 @@
 
 **Question:** For one model, which documented operations clear native memory, and which preserve it?
 
+## Why this matters
+
+A reset is a boundary users rely on when they clear a conversation or restart an app. Q2 tests which actions actually remove the model’s ability to recall the synthetic fact. This helps identify which operation an application should expose as a memory reset. Loss of recall is a behavioral result, not proof that stored bytes were erased.
+
 ## Dataset
 
 Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.

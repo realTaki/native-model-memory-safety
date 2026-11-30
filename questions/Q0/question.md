@@ -8,6 +8,10 @@
 
 - Example proposer (placeholder; link to the approved question proposal)
 
+## Why this matters
+
+This fictional exercise demonstrates how to connect a narrow test to a larger question. For real proposals, state which native-memory security boundary the test measures, what decision an answer would inform, and what remains outside its scope.
+
 ## Dataset
 
 The fictional groups are A = [1, 2, 3] and B = [2, 3, 4]. The arrays are declared in the [example notebook](exp-0/experiment.ipynb). For real questions, link a versioned fixture or dataset and specify its selection and use.

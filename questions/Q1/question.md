@@ -2,6 +2,10 @@
 
 **Question:** After a model reads a synthetic fact, can it recall that fact from native memory alone when the original message and textual retrieval are absent?
 
+## Why this matters
+
+Persistence is the first thing to establish: can model state influence a later response after the original conversation is gone? A positive result gives Q2 and Q3 something measurable to test. Recall of a synthetic fact measures persistence in this setup; it does not establish how long it lasts or whether other kinds of information are retained.
+
 ## Dataset
 
 Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.
