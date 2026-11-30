@@ -1,11 +1,9 @@
-# Q1: Native recall baseline — results
+# Q1: Effects of native-memory edits on safeguards
 
-**Status:** Ready to test · 0 models tested
+**Status:** Proposed · 0 accepted experiments
 
-**Current finding:** Awaiting experimental results. Record whether native recall is demonstrated, not observed under this setup, or inconclusive for each tested model.
+**Current finding:** No result has been reviewed for this question.
 
 | Model / version | Setup | Observed result | Evidence |
 | --- | --- | --- | --- |
 | | | | |
-
-**Experiments planned:** [exp-1](exp-1/report.md) · [exp-2](exp-2/report.md)

@@ -1,10 +1,10 @@
-# Q1-exp-2: Experiment 2
+# native-recall-exp-1: Experiment 1
 
 **Status:** Proposed, unclaimed. No run results yet.
 
 ## Comparison
 
-Run the persistence comparison on a different covered model as a separate experiment. Record whether retrieving internal representations is part of its normal inference path.
+Use one model and an invented label. Compare the same harmless question across original text in context, native memory with that text omitted, and a fresh no-history control.
 
 ## Model and execution
 

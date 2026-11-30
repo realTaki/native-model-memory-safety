@@ -93,7 +93,7 @@ def render(row, source, output, hosted):
     return f"""
 <section class="tree" aria-label="{e(qid)} experiment map">
   <button class="node root" data-panel="{e(qid)}" aria-controls="{e(qid)}" aria-expanded="false">
-    <span class="node-code">{e(qid)} / BASELINE</span>
+    <span class="node-code">{e(qid)} / QUESTION</span>
     <span class="node-name">{e(title.removeprefix('Baseline: '))}</span>
     <span class="state">{e(status)}</span>
   </button>

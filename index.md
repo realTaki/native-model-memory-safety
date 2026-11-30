@@ -4,11 +4,15 @@ This is the project's single status index. Each row links to a research question
 
 | ID | Research question | Status | Owner / active work | Conclusion |
 | --- | --- | --- | --- | --- |
-| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Ready to test | Unclaimed | [No models tested yet](questions/Q1/conclusion.md) |
+| Q1 | [Can edited native memory undermine model safeguards?](questions/Q1/question.md) | Proposed | Owner review | [Awaiting review](questions/Q1/conclusion.md) |
 
 **Status:** Proposed → Ready to test → In progress → In review → Concluded. Use **Inconclusive** when the reviewed evidence does not settle the question. A reviewed negative result can be **Concluded** if it answers the question for the stated scope.
 
 Update a row when an experiment is reserved, a question enters review, or the conclusion changes. Record active issues or PRs in the same row once the project is online. Keep task details in the question's folder or issue; don't duplicate them in the index.
+
+## Baselines
+
+[Native recall without replaying history](baselines/native-recall/question.md) checks that a candidate model uses its native memory in the test setting. It is a shared baseline rather than a separate research question.
 
 ## Draft controls
 

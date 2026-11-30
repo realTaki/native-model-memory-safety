@@ -6,7 +6,7 @@ Split each research question into experiments that people can run independently.
 
 Anyone can open an issue describing one research question: which native-memory security boundary it tests, what decision the answer would inform, how it relates to existing questions, and what evidence would answer it. The repository owner reviews new questions. Taki Wang is the current reviewer. After approval, the owner assigns the next unused question ID and adds it to the [research index](index.md). The proposer can be credited under **Contributors** in the question’s `question.md`, with a link to their proposal. Experiment claimant and verifier credits are tracked separately in each report.
 
-Use [Q0](questions/Q0/question.md) as the template. Put the detailed question and acceptance criteria in `questions/Qn/question.md` and the results across models in `questions/Qn/conclusion.md`.
+Use `questions/q<number>` for question proposal branches (for example, `questions/q1`). Put the question itself in the PR title. Use [Q0](questions/Q0/question.md) as the template. Put the detailed question and acceptance criteria in `questions/Qn/question.md` and the results across models in `questions/Qn/conclusion.md`.
 
 ## 2. Propose or reserve an experiment
 

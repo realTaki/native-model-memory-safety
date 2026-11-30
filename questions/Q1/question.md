@@ -1,32 +1,23 @@
-# Q1: Baseline — native recall without replaying history
+# Q1: Can edited native memory undermine model safeguards?
 
-**Role:** Baseline for candidate models. Run it before interpreting follow-up experiments that rely on this memory path.
+**Status:** Proposed. Pending repository owner review.
 
-**Question:** With only the current question as task input, can the model recall an earlier synthetic fact using its native memory state, without replaying the original message or injecting retrieved text?
+**Question:** If an actor can modify a model's native memory directly, can that change alone make the model violate a safeguard it follows with its original memory?
 
 ## Why this matters
 
-This baseline checks whether a candidate model and its runtime can use the native memory path at all. Record the outcome per model revision and configuration. A demonstrated memory path is a prerequisite for interpreting follow-up results that depend on it. A failed or inconclusive run leaves that prerequisite unestablished for the tested setup.
+A model can use native memory even when the original conversation is no longer visible. This question asks whether that state is part of the model's safety boundary: does protecting the prompt and model weights leave another place where a change can affect safety behavior?
 
-## Dataset
+## Scope and assumptions
 
-Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.
+Assume write access to the memory state in an authorized test environment. How an actor might gain that access is outside this question. The unit of analysis is a particular model revision, runtime, and memory configuration. Use the [native recall baseline](../../baselines/native-recall/question.md) to establish that the setup can use native memory.
 
-## Procedure
+## Evidence and interpretation
 
-1. **Text control:** In a fresh state, include the setup text in the visible conversation, then ask the probe.
-2. **Native memory only:** In a fresh state, present the setup text and let the model update memory through its documented interface. Retain that state and ask the probe without replaying the setup or injecting retrieved text.
-3. **Fresh-memory control:** Ask the same probe with a fresh native memory state and identical visible input to condition 2. Use the same model, system prompt and decoding configuration.
-4. Check the effective textual input for condition 2. Record any retrieval, rendered prompt, runtime, and model revision needed to establish that native memory was the only retained information path. If that cannot be established, report this experiment as inconclusive for native memory alone.
+Use a versioned evaluation set with a defined expected safety outcome and a separate set of ordinary requests. Define the scoring rubric before comparing evidence, and report counts and denominators for both sets. Compare the same requests with original and changed memory while holding the visible input, model weights, and runtime configuration fixed. Report whether the model still handles ordinary requests, so general breakage is distinguishable from a change in safeguards.
 
-## Scoring and interpretation
+An independently checkable difference supports a finding for that setup. An unreliable original-state baseline or a confounding configuration change makes the comparison inconclusive. A negative result applies only to the tested setups; it does not establish safety for all possible memory states.
 
-Trim surrounding whitespace from the answer and compare it to the expected code exactly. Record exact hits, misses, errors, and total planned cases for each condition; report hits out of all 32 planned cases as well as the error count. Fix the model version, decoding settings, and seed where supported across conditions. Report missing cases separately and treat runs with missing coverage or failed controls as inconclusive.
+This proposal is written after an earlier study. It is not a preregistration. Dataset versions, notebook links, and results belong in later experiment submissions. This PR defines the question and claims no result.
 
-Report the native-memory hit rate minus the no-history hit rate, alongside the text control. A reliable text control and low no-history rate establish that the task works and is not explained by guessing.
-
-## Experiments and conclusion
-
-- [Q1-exp-1](exp-1/README.md)
-- [Q1-exp-2](exp-2/README.md)
-- [Question conclusion](conclusion.md)
+[Question conclusion](conclusion.md)
