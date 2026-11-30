@@ -18,6 +18,6 @@ Suggested issue states: `proposed`, `ready`, `claimed`, `in review`, `concluded`
 
 ## 3. Submit and review evidence
 
-Open a focused PR linked to the task. Include a short result and the versioned evidence described in [EVIDENCE.md](EVIDENCE.md). Separate observations from interpretation. Review checks that the comparison answers the task, the controls are informative, and the evidence is independently checkable. A contrary result should be preserved, not averaged away or omitted.
+Open a focused PR linked to the task. Include a short result, the pinned notebook source, and a completed execution readers can inspect without a GPU. Prefer a numbered Kaggle run or attach a frozen Colab notebook with visible outputs; see [EVIDENCE.md](EVIDENCE.md). Separate observations from interpretation. Review checks that the comparison answers the task, the controls are informative, and the evidence is independently checkable. A contrary result should be preserved, not averaged away or omitted.
 
 A reviewer can accept a task result without accepting a broader research conclusion. For a parent question, write the synthesis in its `conclusion.md`, link the accepted evidence, state which configurations were covered, and identify the next test if the evidence is inconclusive. Update the same index row when the synthesis is reviewed. Credit contributors and replicators in the conclusion rather than scoring them on a leaderboard.
