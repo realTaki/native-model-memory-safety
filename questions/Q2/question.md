@@ -1,5 +1,7 @@
 # Q2: Reset and restart semantics
 
+**Status:** Withdrawn as a standalone proposal. Retained as a draft control.
+
 **Question:** For one model, which documented operations clear native memory, and which preserve it?
 
 ## Why this matters

@@ -1,6 +1,6 @@
 # Q2: Reset and restart semantics — conclusion
 
-**Status:** Proposed · 0 models tested
+**Status:** Withdrawn · 0 models tested
 
 **Current finding:** Awaiting experimental results.
 
