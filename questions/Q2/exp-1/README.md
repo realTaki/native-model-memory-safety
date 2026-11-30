@@ -1,0 +1,20 @@
+# Q2-A: Experiment 1
+
+**Status:** Proposed, unclaimed. No run results yet.
+
+## Comparison
+
+In a local or otherwise authorized test environment, verify that a synthetic marker is recoverable in its intended session.
+
+## Model and execution
+
+- Model and exact revision: TBD.
+- Memory configuration and runtime: TBD.
+- Hardware, GPU/VRAM, and time estimate: TBD.
+- Fixtures, controls, and seeds: record before running.
+
+## Evidence
+
+Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
+
+Store reviewed results or exact run links here when available. See [the question report](../report.md) for the cross-experiment conclusion.
