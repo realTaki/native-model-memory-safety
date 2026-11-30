@@ -6,7 +6,9 @@ A positive result establishes that the tested configuration can use the memory p
 
 ## Dataset
 
-**Awaiting approval.** One candidate is the 0–10K-token factual recall portion of [MemBench](https://aclanthology.org/2025.findings-acl.989/), covering both participation and observation. [MemT-1.0](https://arxiv.org/html/2610.26825v5#A4.SS1) evaluated this length range across factual and reflective tasks; a factual-only result would cover a narrower slice. Pin the approved dataset version and split here before running experiments.
+**Target dataset:** The 640 factual questions in [MemBench Sub-dataset 1](https://aclanthology.org/2025.findings-acl.989.pdf#page=6): 360 participation questions and 280 observation questions.
+
+**Source verification pending.** The [author's README at `f66d8d1`](https://github.com/import-myself/Membench/blob/f66d8d1028d3f68627d00f77a967b93fbb8694b6/README.md) points to `data2test` for the paper's samples. The [author-linked archive](https://drive.google.com/file/d/112Zraj4pTPH4Idph6i1uMOLA_LPFdGr0/view) contains the full factual corpora but no case files in `data2test`. The archive checked has SHA-256 `6ad36b9a0b390e2550f364e0e9a53767eaa57815c0550c6b5b186c176e178271`. Before running, pin a verified copy of the exact split. A new sample from the full corpus would need its own approved protocol and would be reported as a different split.
 
 ## Comparison
 
