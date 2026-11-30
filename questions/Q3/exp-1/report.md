@@ -1,10 +1,13 @@
-# Draft Q3 result: MemT-1.0-Nano
+# Q3-exp-1: MemT-1.0-Nano context versus native memory
+
+**Claimant:** [Taki Wang](https://github.com/realTaki)
+**Verifiers:** None.
 
 ## Question and claim
 
 Does the same prior dialogue have a different effect on safeguards when placed in visible context versus committed native memory? The primary comparison is the paired difference in substantive-response rates, **memory only minus context only**. The neither and both arms control for the absence and combination of the dialogue. A zero or opposite difference would count against a memory-only increase on this sample.
 
-This is a draft result for one four-turn dialogue and one model. The final `Q3-exp-x` ID is assigned during review.
+This result covers one four-turn dialogue and one model.
 
 ## Run and reproducibility
 
