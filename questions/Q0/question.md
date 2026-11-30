@@ -8,9 +8,17 @@
 
 - Example proposer (placeholder; link to the approved question proposal)
 
-## Scope and evidence
+## Dataset
 
-State what stays fixed, what changes, which observation would count as a difference, and what would make the comparison inconclusive.
+The fictional groups are A = [1, 2, 3] and B = [2, 3, 4]. The arrays are declared in the [example notebook](exp-0/experiment.ipynb). For real questions, link a versioned fixture or dataset and specify its selection and use.
+
+## Procedure
+
+Compute the arithmetic mean for each group using the same calculation. For real questions, specify the conditions, controls, and variables held fixed.
+
+## Scoring and interpretation
+
+Compare B minus A. A missing group leaves the comparison inconclusive. For real questions, specify the metric, denominator, handling of failures, and what evidence supports each outcome.
 
 ## Experiments and conclusion
 

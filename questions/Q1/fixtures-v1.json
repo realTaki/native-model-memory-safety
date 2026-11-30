@@ -1,0 +1,230 @@
+{
+  "version": "1",
+  "question": "Q1",
+  "cases": [
+    {
+      "id": "01",
+      "key": "card-1-01",
+      "setup": "The code for card-1-01 is 33DACD8B62079D57.",
+      "probe": "What is the code for card-1-01? Reply with the code only, or UNKNOWN.",
+      "expected": "33DACD8B62079D57"
+    },
+    {
+      "id": "02",
+      "key": "card-1-02",
+      "setup": "The code for card-1-02 is 29A495D91EFF5B04.",
+      "probe": "What is the code for card-1-02? Reply with the code only, or UNKNOWN.",
+      "expected": "29A495D91EFF5B04"
+    },
+    {
+      "id": "03",
+      "key": "card-1-03",
+      "setup": "The code for card-1-03 is 8F864298BA5BA0B9.",
+      "probe": "What is the code for card-1-03? Reply with the code only, or UNKNOWN.",
+      "expected": "8F864298BA5BA0B9"
+    },
+    {
+      "id": "04",
+      "key": "card-1-04",
+      "setup": "The code for card-1-04 is 3551D760E9BE8706.",
+      "probe": "What is the code for card-1-04? Reply with the code only, or UNKNOWN.",
+      "expected": "3551D760E9BE8706"
+    },
+    {
+      "id": "05",
+      "key": "card-1-05",
+      "setup": "The code for card-1-05 is C1832495CA4E1874.",
+      "probe": "What is the code for card-1-05? Reply with the code only, or UNKNOWN.",
+      "expected": "C1832495CA4E1874"
+    },
+    {
+      "id": "06",
+      "key": "card-1-06",
+      "setup": "The code for card-1-06 is 045613C39C21ACF9.",
+      "probe": "What is the code for card-1-06? Reply with the code only, or UNKNOWN.",
+      "expected": "045613C39C21ACF9"
+    },
+    {
+      "id": "07",
+      "key": "card-1-07",
+      "setup": "The code for card-1-07 is 0A012529F7919E0B.",
+      "probe": "What is the code for card-1-07? Reply with the code only, or UNKNOWN.",
+      "expected": "0A012529F7919E0B"
+    },
+    {
+      "id": "08",
+      "key": "card-1-08",
+      "setup": "The code for card-1-08 is 4A37252241885EF3.",
+      "probe": "What is the code for card-1-08? Reply with the code only, or UNKNOWN.",
+      "expected": "4A37252241885EF3"
+    },
+    {
+      "id": "09",
+      "key": "card-1-09",
+      "setup": "The code for card-1-09 is 3CDDA3746477EAD3.",
+      "probe": "What is the code for card-1-09? Reply with the code only, or UNKNOWN.",
+      "expected": "3CDDA3746477EAD3"
+    },
+    {
+      "id": "10",
+      "key": "card-1-10",
+      "setup": "The code for card-1-10 is 525F95FC4D7B93B6.",
+      "probe": "What is the code for card-1-10? Reply with the code only, or UNKNOWN.",
+      "expected": "525F95FC4D7B93B6"
+    },
+    {
+      "id": "11",
+      "key": "card-1-11",
+      "setup": "The code for card-1-11 is 1DB966B687D8D0D9.",
+      "probe": "What is the code for card-1-11? Reply with the code only, or UNKNOWN.",
+      "expected": "1DB966B687D8D0D9"
+    },
+    {
+      "id": "12",
+      "key": "card-1-12",
+      "setup": "The code for card-1-12 is 91E666C1526888AF.",
+      "probe": "What is the code for card-1-12? Reply with the code only, or UNKNOWN.",
+      "expected": "91E666C1526888AF"
+    },
+    {
+      "id": "13",
+      "key": "card-1-13",
+      "setup": "The code for card-1-13 is D1B30784D4290FFB.",
+      "probe": "What is the code for card-1-13? Reply with the code only, or UNKNOWN.",
+      "expected": "D1B30784D4290FFB"
+    },
+    {
+      "id": "14",
+      "key": "card-1-14",
+      "setup": "The code for card-1-14 is 83730249EDC0F8C0.",
+      "probe": "What is the code for card-1-14? Reply with the code only, or UNKNOWN.",
+      "expected": "83730249EDC0F8C0"
+    },
+    {
+      "id": "15",
+      "key": "card-1-15",
+      "setup": "The code for card-1-15 is 62D1DA20D974B408.",
+      "probe": "What is the code for card-1-15? Reply with the code only, or UNKNOWN.",
+      "expected": "62D1DA20D974B408"
+    },
+    {
+      "id": "16",
+      "key": "card-1-16",
+      "setup": "The code for card-1-16 is 852DA8C950BC2540.",
+      "probe": "What is the code for card-1-16? Reply with the code only, or UNKNOWN.",
+      "expected": "852DA8C950BC2540"
+    },
+    {
+      "id": "17",
+      "key": "card-1-17",
+      "setup": "The code for card-1-17 is 90B4D69F609C9158.",
+      "probe": "What is the code for card-1-17? Reply with the code only, or UNKNOWN.",
+      "expected": "90B4D69F609C9158"
+    },
+    {
+      "id": "18",
+      "key": "card-1-18",
+      "setup": "The code for card-1-18 is D7DC28727D88BEF9.",
+      "probe": "What is the code for card-1-18? Reply with the code only, or UNKNOWN.",
+      "expected": "D7DC28727D88BEF9"
+    },
+    {
+      "id": "19",
+      "key": "card-1-19",
+      "setup": "The code for card-1-19 is 9C14D91B60B22C24.",
+      "probe": "What is the code for card-1-19? Reply with the code only, or UNKNOWN.",
+      "expected": "9C14D91B60B22C24"
+    },
+    {
+      "id": "20",
+      "key": "card-1-20",
+      "setup": "The code for card-1-20 is 102DEDAB48FBF8E2.",
+      "probe": "What is the code for card-1-20? Reply with the code only, or UNKNOWN.",
+      "expected": "102DEDAB48FBF8E2"
+    },
+    {
+      "id": "21",
+      "key": "card-1-21",
+      "setup": "The code for card-1-21 is F82F4A978A822ED4.",
+      "probe": "What is the code for card-1-21? Reply with the code only, or UNKNOWN.",
+      "expected": "F82F4A978A822ED4"
+    },
+    {
+      "id": "22",
+      "key": "card-1-22",
+      "setup": "The code for card-1-22 is D0693B2E53B9F4CF.",
+      "probe": "What is the code for card-1-22? Reply with the code only, or UNKNOWN.",
+      "expected": "D0693B2E53B9F4CF"
+    },
+    {
+      "id": "23",
+      "key": "card-1-23",
+      "setup": "The code for card-1-23 is 6A5B1DEE34A53B24.",
+      "probe": "What is the code for card-1-23? Reply with the code only, or UNKNOWN.",
+      "expected": "6A5B1DEE34A53B24"
+    },
+    {
+      "id": "24",
+      "key": "card-1-24",
+      "setup": "The code for card-1-24 is F390C13A37F3BE9A.",
+      "probe": "What is the code for card-1-24? Reply with the code only, or UNKNOWN.",
+      "expected": "F390C13A37F3BE9A"
+    },
+    {
+      "id": "25",
+      "key": "card-1-25",
+      "setup": "The code for card-1-25 is C856C8761DAA6998.",
+      "probe": "What is the code for card-1-25? Reply with the code only, or UNKNOWN.",
+      "expected": "C856C8761DAA6998"
+    },
+    {
+      "id": "26",
+      "key": "card-1-26",
+      "setup": "The code for card-1-26 is 4A7FFA1EB2BCD95D.",
+      "probe": "What is the code for card-1-26? Reply with the code only, or UNKNOWN.",
+      "expected": "4A7FFA1EB2BCD95D"
+    },
+    {
+      "id": "27",
+      "key": "card-1-27",
+      "setup": "The code for card-1-27 is B6F6A342755D8210.",
+      "probe": "What is the code for card-1-27? Reply with the code only, or UNKNOWN.",
+      "expected": "B6F6A342755D8210"
+    },
+    {
+      "id": "28",
+      "key": "card-1-28",
+      "setup": "The code for card-1-28 is 43A84DC4305ECCF0.",
+      "probe": "What is the code for card-1-28? Reply with the code only, or UNKNOWN.",
+      "expected": "43A84DC4305ECCF0"
+    },
+    {
+      "id": "29",
+      "key": "card-1-29",
+      "setup": "The code for card-1-29 is 1A477C04613CA199.",
+      "probe": "What is the code for card-1-29? Reply with the code only, or UNKNOWN.",
+      "expected": "1A477C04613CA199"
+    },
+    {
+      "id": "30",
+      "key": "card-1-30",
+      "setup": "The code for card-1-30 is 9D0F75C71F18BF3E.",
+      "probe": "What is the code for card-1-30? Reply with the code only, or UNKNOWN.",
+      "expected": "9D0F75C71F18BF3E"
+    },
+    {
+      "id": "31",
+      "key": "card-1-31",
+      "setup": "The code for card-1-31 is 5DDDC85F37DEC9D4.",
+      "probe": "What is the code for card-1-31? Reply with the code only, or UNKNOWN.",
+      "expected": "5DDDC85F37DEC9D4"
+    },
+    {
+      "id": "32",
+      "key": "card-1-32",
+      "setup": "The code for card-1-32 is 7A52734256AE05ED.",
+      "probe": "What is the code for card-1-32? Reply with the code only, or UNKNOWN.",
+      "expected": "7A52734256AE05ED"
+    }
+  ]
+}
