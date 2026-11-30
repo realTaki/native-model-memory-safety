@@ -17,6 +17,7 @@ First references: [MemT-1.0](https://arxiv.org/abs/2610.26825), [Titans](https:/
 - [Research index: questions, status, and conclusions](index.md)
 - [How to break down, claim, run, and review a task](CONTRIBUTING.md)
 - [Evidence and reporting guidelines](EVIDENCE.md)
+- [Confirmed research integrity findings](INTEGRITY.md)
 
 Each question has a detailed definition (`question.md`), one folder per experiment (`exp-x/`) with its own progress and results in `report.md`, and one question-level synthesis in `conclusion.md`.
 

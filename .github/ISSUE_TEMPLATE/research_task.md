@@ -19,3 +19,5 @@ assignees: ""
 **What counts as evidence for or against the hypothesis?**
 
 **What is appropriate to share publicly?**
+
+**Proposed claimant profile (GitHub, X, or LinkedIn) and expected Kaggle evidence:**
