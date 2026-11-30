@@ -39,12 +39,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;margin-top:12px;text-align:left}
 td,th{padding:7px 12px;border-bottom:1px solid var(--rule)}
 footer{border-top:1px solid var(--rule);padding:15px 0 35px;font-size:.88rem}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.agent textarea{display:block;width:100%;margin:12px 0 8px;padding:9px;background:#0b1111;color:var(--ink);border:1px solid var(--rule);border-radius:5px;resize:vertical}.agent button{padding:7px 10px;border:1px solid var(--rule);border-radius:5px;color:var(--mint);background:#20352b;cursor:pointer}.agent [role=status]{margin-left:8px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 @media(max-width:420px){.stats div{padding:10px;font-size:.8rem}.card-head,.card-section{padding:17px}.hero{padding-top:34px}}
 </style>
 </head>
 <body>
-<header class="mast"><strong>Native Model Memory Security</strong><nav aria-label="Documentation"><a href="../CONTRIBUTING.md">How to contribute</a></nav></header>
+<header class="mast"><strong>Native Model Memory Security</strong><nav aria-label="Documentation"><a href="{{SOURCE}}CONTRIBUTING.md">How to contribute</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
  <div class="eyebrow">RESEARCH MAP · REPOSITORY PREVIEW</div>
@@ -57,7 +58,23 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offs
  </div>
 </section>
 {{CARDS}}
-<footer>Progress is built from repository records. <a href="../index.md">Research index</a> · <a href="../EVIDENCE.md">Evidence standard</a></footer>
+<footer>Progress is built from repository records. <a href="{{SOURCE}}index.md">Research index</a> · <a href="{{SOURCE}}EVIDENCE.md">Evidence standard</a></footer>
 </main>
+<script>
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const box = button.parentElement.querySelector('textarea');
+    const status = button.parentElement.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(box.value);
+      status.textContent = 'Copied.';
+    } catch {
+      box.focus();
+      box.select();
+      status.textContent = 'Text selected. Press Ctrl+C or ⌘C to copy.';
+    }
+  });
+}
+</script>
 </body>
 </html>
