@@ -24,4 +24,4 @@ In a question's `conclusion.md`, add an explicit line such as:
 **Figure:** [Exact recall by condition, with sample counts](figures/recall-by-condition.png)
 ```
 
-Keep the caption meaningful on its own. Only list reviewed, publication-ready aggregate figures in this section: the builder includes them on the public map when it deploys. The map shows the finding, figure, and evidence together when someone selects the question. Unrun questions show their status only, with no placeholder results.
+Keep the caption meaningful on its own. The builder includes the figures explicitly linked here on the research map. The map shows the finding, figure, and evidence together when someone selects the question. Unrun questions show their status only, with no placeholder results.

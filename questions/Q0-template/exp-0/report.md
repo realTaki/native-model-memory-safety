@@ -19,7 +19,7 @@ Verifier entry format (placeholders only): `<name and public profile> | <link to
 
 - **Code:** [experiment.ipynb](experiment.ipynb) in this repository.
 - **Execution:** The example cell output was generated locally and saved in the notebook. No GPU, model, or cloud notebook was used.
-- **For actual experiments:** Link a fixed source revision and a completed run from an accepted method with outputs. Include reviewed logs and artifacts so reviewers can inspect the result without rerunning it.
+- **For actual experiments:** Link a fixed source revision and a completed run from an accepted method with outputs. Link the logs and artifacts that support the result so reviewers can inspect it without rerunning it.
 
 ## Results and limitations
 

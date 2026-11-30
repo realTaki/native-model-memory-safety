@@ -16,13 +16,13 @@ A completed submission includes:
 
 1. **Source:** link a runnable `experiment.ipynb` (or the notebook and its supporting code) at a fixed Git commit. Pin the model revision, dependencies, fixture version, and execution instructions.
 2. **Executed run:** link the exact completed run from an accepted method. For Kaggle, use a public, numbered [Notebook version](https://www.kaggle.com/docs/notebooks) executed on Kaggle with **Save & Run All**. See [how to propose another method](#propose-an-execution-evidence-method).
-3. **Reviewable evidence:** show the key setup, control, measurement, and summary outputs in the run record or linked artifacts. Link the run status or logs, the hardware and time used, failures or omissions, and any files that support the result. Ensure reviewers can open those references without access to the contributor's private workspace; when a dependency remains private, disclose the limitation and share only approved evidence.
+3. **Reviewable evidence:** show the key setup, control, measurement, and summary outputs in the run record or linked artifacts. Link the run status or logs, the hardware and time used, failures or omissions, and any files that support the result. Ensure reviewers can open those references without access to the contributor's private workspace; if a dependency is unavailable to reviewers, describe how that limits replication.
 
 For ordinary review, inspect the saved run, check that the code and the reported run correspond, and trace the report's numbers to the outputs. Rerunning the GPU experiment is a separate independent replication, not a prerequisite for reading or reviewing a claim. Report-author and verifier identities, and how a conflicting execution is reviewed, are defined in [CONTRIBUTING.md](CONTRIBUTING.md#claims-independent-verification-and-corrections). Mark the evidence incomplete when the linked run or outputs do not substantiate the claim. A CPU-only script to regenerate figures or metrics from the saved aggregate outputs is helpful when practical.
 
 ## Result files in Git
 
-Keep reasonably sized per-case results in the experiment folder. CSV, TSV, and JSONL can include the case ID, condition, question, response, and score. Keep the summary and denominators in `report.md`. Apply the publication guidance below to the text you share.
+Keep reasonably sized per-case results in the experiment folder. CSV, TSV, and JSONL can include the case ID, condition, question, response, and score. Keep the summary and denominators in `report.md`. Include per-case outputs when they help reviewers check the scoring.
 
 Keep model weights, checkpoints, large datasets, and bulky run dumps out of Git. If a text export is too large to review comfortably, keep a compact table or summary in Git and link the full export from `report.md`. Reference external artifacts by exact version and include their size and SHA-256 when available.
 
@@ -36,6 +36,6 @@ Open a PR with a small public example run and instructions a reviewer can follow
 
 The repository owner reviews the example and adds accepted methods here. The same evidence standard applies to first claims, challenges, and verifier submissions. **Currently accepted:** public, numbered Kaggle Notebook runs executed with **Save & Run All**.
 
-## Fixtures and publication
+## Test inputs
 
-Use the dataset approved for the question. Harmless synthetic fixtures, such as invented labels and random markers, can help check the setup before an experiment. Verify the intended controls before interpreting a surprising outcome. Publish only reviewed evidence: summary tables, figures, run metadata, and fixtures suitable for sharing. Keep credentials, participant/private data, and sensitive raw outputs out of public issues, notebooks and logs. If a result appears to affect a deployed system, report it through the provider's disclosure channel before sharing sensitive details.
+Use the dataset and controls defined in the question. A small fixture can help check the setup before running the evaluation.
