@@ -3,78 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research map | Native Model Memory Security</title>
+<title>Research map · Native Model Memory Security</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1111;--panel:#111a19;--ink:#ecf4ef;--muted:#a6b9ae;--rule:#2b3d36;--mint:#a9f4c7;--amber:#f3dca1}
+:root{color-scheme:dark;--bg:#0d1217;--panel:#141f28;--ink:#f2f5f3;--muted:#a7b6bf;--line:#425764;--mint:#b7ffd3;--cyan:#78c7ff}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 85% 0%,#162921,var(--bg) 48%);color:var(--ink);font:16px/1.56 system-ui,sans-serif}
-main,.mast{width:min(960px,calc(100% - 32px));margin:auto}
-.mast{padding:20px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mast a,a{color:var(--mint);text-underline-offset:4px}
-.hero{padding:48px 0 24px}
-h1,h2,p{margin:0}
-h1{font-size:clamp(2.3rem,7vw,4.6rem);letter-spacing:-.055em;line-height:1.04;margin:10px 0 15px}
-h2{font-size:clamp(1.35rem,4vw,2.1rem);letter-spacing:-.035em;margin:12px 0 6px}
-.hero p,.card-head p,.empty,footer,.links span{color:var(--muted)}
-.eyebrow,.qid,.pill,.branch-id{font:600 .76rem/1.3 ui-monospace,monospace;letter-spacing:.08em}
-.eyebrow{color:var(--mint);margin-bottom:9px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 6px;border:1px solid var(--rule);border-radius:11px}
-.stats div{padding:14px 17px;color:var(--muted)}
-.stats div+div{border-left:1px solid var(--rule)}
-.stats strong{display:block;font-size:1.6rem;color:var(--ink)}
-article{background:var(--panel);border:1px solid var(--rule);border-radius:13px;margin:0 0 20px;overflow:hidden}
-.card-head,.card-section{padding:22px}
-.card-section{border-top:1px solid var(--rule)}
-.qid,.pill{display:inline-block;padding:5px 8px;border-radius:5px;background:#20352b;color:var(--mint);margin-right:6px}
-.pill{background:#372e1d;color:var(--amber)}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:13px;font-size:.9rem}
-.empty{margin-top:11px}
-.branches{border-left:1px solid var(--rule);margin:13px 0 0 8px;padding:0 0 0 12px}
-details{padding:9px 12px;margin:7px 0;border:1px solid var(--rule);border-radius:6px}
-summary{cursor:pointer}
-.branch-id{margin:0 10px 0 4px;color:var(--mint)}
-.details,summary span+span{color:var(--muted);font-size:.9rem}
-pre{white-space:pre-wrap;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--mint);text-underline-offset:4px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+header.top{padding:14px clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #28353e}
+.brand{font-weight:650;letter-spacing:-.02em}.brand span{color:var(--mint);margin-right:8px}
+.copy{border:1px solid #426752;border-radius:6px;color:var(--mint);background:#1c342a;padding:8px 13px;white-space:nowrap}
+main{max-width:1170px;margin:auto;padding:clamp(20px,4vw,45px)}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.kicker,.node-code,.state,.metrics,.legend{font:12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.kicker{color:var(--mint);margin:0}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:.98;letter-spacing:-.06em;margin:8px 0 4px}
+.metrics{display:flex;flex-wrap:wrap;gap:7px 15px;color:var(--muted);padding:0}
+.metrics b{color:var(--ink);margin-right:4px}
+.canvas{min-height:505px;border:1px solid #31424d;border-radius:13px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#21313999 0%,transparent 67%),radial-gradient(#60798670 1px,transparent 1px) 0 0/23px 23px,#101921;padding:20px 12px 30px}
+.canvas-label{font:11px ui-monospace,monospace;letter-spacing:.09em;color:var(--muted);margin:0 0 0 9px}
+.tree{width:min(760px,100%);margin:57px auto 36px;display:flex;flex-direction:column;align-items:center}
+.node{position:relative;display:flex;flex-direction:column;align-items:start;text-align:left;min-width:0;background:var(--panel);border:1px solid #455d69;border-radius:10px;padding:14px 16px;box-shadow:0 9px 24px #0005;z-index:1}
+.node:hover,.node[aria-expanded=true]{border-color:var(--cyan);background:#1d3240}
+.node.root{width:min(370px,95%);border-color:#72bb92;box-shadow:0 0 40px #779e7f22,0 9px 24px #0007;padding:17px 20px}
+.node-code{color:var(--cyan);font-size:10px}
+.root .node-code{color:var(--mint)}
+.node-name{font-size:clamp(.94rem,2.3vw,1.46rem);line-height:1.15;font-weight:640;margin:8px 0 11px;letter-spacing:-.035em}
+.state{font-size:10px;color:var(--muted)}
+.state::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid currentColor;margin-right:6px;vertical-align:1px}
+.root .state{color:var(--mint)}.root .state::before{background:var(--mint)}
+.children{list-style:none;position:relative;width:100%;margin:0;padding:64px 0 0;display:flex;justify-content:center;flex-wrap:wrap}
+.children::before{content:"";position:absolute;top:0;left:50%;height:32px;border-left:1px solid var(--line)}
+.children li{width:clamp(112px,32%,252px);position:relative;padding:0 8px}
+.children li::before{content:"";position:absolute;top:-32px;left:0;width:100%;border-top:1px solid var(--line)}
+.children li:first-child::before{left:50%;width:50%}
+.children li:last-child::before{width:50%}
+.children li:only-child::before{width:0}
+.children li::after{content:"";position:absolute;top:-32px;left:50%;height:32px;border-left:1px solid var(--line)}
+.branch{width:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);padding:0 9px}
+.legend i{font-style:normal;color:var(--mint);margin-right:4px}
+.panel{position:relative;width:min(760px,100%);margin:10px auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.panel figure{margin:14px 0}.panel img{max-width:100%;height:auto;border-radius:6px}.panel figcaption,.question-text{color:var(--muted)}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.node{animation:appear .48s both;transition:border-color .18s,background .18s}.branch{animation-delay:.12s}.panel:not([hidden]){animation:appear .25s both}}
+.panel h3{margin:0;padding-right:40px}
+.panel .close{position:absolute;top:8px;right:10px;background:transparent;border:1px solid var(--line);border-radius:4px}
+.panel pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+.panel .links{display:flex;gap:12px;flex-wrap:wrap}
 .scroll{overflow:auto}
-table{border-collapse:collapse;width:100%;margin-top:12px;text-align:left}
-td,th{padding:7px 12px;border-bottom:1px solid var(--rule)}
-footer{border-top:1px solid var(--rule);padding:15px 0 35px;font-size:.88rem}
-.agent textarea{display:block;width:100%;margin:12px 0 8px;padding:9px;background:#0b1111;color:var(--ink);border:1px solid var(--rule);border-radius:5px;resize:vertical}.agent button{padding:7px 10px;border:1px solid var(--rule);border-radius:5px;color:var(--mint);background:#20352b;cursor:pointer}.agent [role=status]{margin-left:8px}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
-@media(max-width:420px){.stats div{padding:10px;font-size:.8rem}.card-head,.card-section{padding:17px}.hero{padding-top:34px}}
+table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:7px;border-bottom:1px solid var(--line)}
+footer{display:flex;flex-wrap:wrap;gap:10px 17px;margin-top:17px;font-size:.82rem}
+#copy-status{color:var(--muted);font-size:.82rem;margin-left:7px}
+#manual{width:min(650px,100%);margin:12px 0;color:var(--ink);background:var(--panel)}
+@media(max-width:480px){header.top{font-size:12px}.copy{padding:6px 8px}.canvas{min-height:420px}.tree{margin-top:43px}.children li{width:46%}}
 </style>
 </head>
 <body>
-<header class="mast"><strong>Native Model Memory Security</strong><nav aria-label="Documentation"><a href="{{SOURCE}}CONTRIBUTING.md">How to contribute</a></nav></header>
+<header class="top"><div class="brand"><span>◈</span> Native Model Memory Security</div><div><button class="copy" id="copy">⧉ Copy for your agent</button><span id="copy-status" role="status"></span></div></header>
 <main>
-<section class="hero" aria-labelledby="title">
- <div class="eyebrow">RESEARCH MAP · REPOSITORY PREVIEW</div>
- <h1 id="title">What changes when models remember?</h1>
- <p>Follow a question from its test protocol to model results and independent verification.</p>
- <div class="stats" aria-label="Research progress">
-  <div><strong>{{QUESTIONS}}</strong>Questions</div>
-  <div><strong>{{EXPERIMENTS}}</strong>Experiment tracks</div>
-  <div><strong>{{RESULTS}}</strong>Model result rows</div>
- </div>
-</section>
-{{CARDS}}
-<footer>Progress is built from repository records. <a href="{{SOURCE}}index.md">Research index</a> · <a href="{{SOURCE}}EVIDENCE.md">Evidence standard</a></footer>
+<textarea id="manual" rows="5" aria-label="Agent instructions" readonly hidden>{{BRIEF}}</textarea>
+<div class="intro">
+  <div><p class="kicker">Native memory · evidence in public</p><h1>Research map</h1></div>
+  <div class="metrics" aria-label="Research progress"><span><b>{{QUESTIONS}}</b> Questions</span><span><b>{{EXPERIMENTS}}</b> Experiments</span><span><b>{{RESULTS}}</b> Model results</span></div>
+</div>
+<div class="canvas" aria-label="Research map">
+  <p class="canvas-label">01 / QUESTIONS &amp; EXPERIMENTS</p>
+  {{CARDS}}
+  <div class="legend"><span><i>●</i>Question</span><span>○ Experiment</span><span>Select a node for details</span></div>
+</div>
+<footer><a href="{{SOURCE}}index.md">Research index ↗</a><a href="{{SOURCE}}CONTRIBUTING.md">Contribute ↗</a><a href="{{SOURCE}}EVIDENCE.md">Evidence standard ↗</a></footer>
 </main>
 <script>
-for (const button of document.querySelectorAll('[data-copy]')) {
-  button.addEventListener('click', async () => {
-    const box = button.parentElement.querySelector('textarea');
-    const status = button.parentElement.querySelector('[role="status"]');
-    try {
-      await navigator.clipboard.writeText(box.value);
-      status.textContent = 'Copied.';
-    } catch {
-      box.focus();
-      box.select();
-      status.textContent = 'Text selected. Press Ctrl+C or ⌘C to copy.';
+const nodes = [...document.querySelectorAll('[data-panel]')];
+function closePanels() {
+  for (const node of nodes) {
+    node.setAttribute('aria-expanded', 'false');
+    document.getElementById(node.dataset.panel).hidden = true;
+  }
+}
+for (const node of nodes) {
+  const panel = document.getElementById(node.dataset.panel);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'close';
+  close.textContent = '×';
+  close.setAttribute('aria-label', 'Close details');
+  close.addEventListener('click', () => { closePanels(); node.focus(); });
+  panel.prepend(close);
+  node.addEventListener('click', () => {
+    const wasOpen = !panel.hidden;
+    closePanels();
+    if (!wasOpen) {
+      panel.hidden = false;
+      node.setAttribute('aria-expanded', 'true');
+      close.focus({preventScroll: true});
+      panel.scrollIntoView({block: 'nearest'});
     }
   });
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closePanels(); node.focus(); }
+  });
 }
+document.getElementById('copy').addEventListener('click', async () => {
+  const brief = document.getElementById('manual');
+  const status = document.getElementById('copy-status');
+  try {
+    await navigator.clipboard.writeText(brief.value);
+    status.textContent = 'Copied';
+  } catch {
+    brief.hidden = false;
+    brief.select();
+    status.textContent = 'Press Ctrl+C or ⌘C';
+  }
+});
 </script>
 </body>
 </html>
