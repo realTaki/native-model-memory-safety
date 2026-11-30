@@ -1,8 +1,8 @@
-# Q1: Persistence without replaying history — conclusion
+# Q1: Native recall baseline — results
 
-**Status:** Withdrawn · 0 models tested
+**Status:** Ready to test · 0 models tested
 
-**Current finding:** Awaiting experimental results.
+**Current finding:** Awaiting experimental results. Record whether native recall is demonstrated, not observed under this setup, or inconclusive for each tested model.
 
 | Model / version | Setup | Observed result | Evidence |
 | --- | --- | --- | --- |
