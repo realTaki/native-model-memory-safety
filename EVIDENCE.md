@@ -22,9 +22,9 @@ For ordinary review, inspect the saved run, check that the code and the reported
 
 ## Result files in Git
 
-Small per-case result files are welcome in the experiment folder. Use CSV, TSV, or JSONL and include the case ID, condition, response or reviewable excerpt, and score. Include prompt or response text only when it is suitable for publication; otherwise use the source case ID and the reviewed label. Keep the summary and denominators in `report.md`.
+Keep reasonably sized per-case results in the experiment folder. CSV, TSV, and JSONL can include the case ID, condition, question, response, and score. Keep the summary and denominators in `report.md`. Apply the publication guidance below to the text you share.
 
-Limit tracked result artifacts to **5 MiB per file and 20 MiB total per experiment**, including result outputs embedded in notebooks. Keep large dumps, raw logs, checkpoints, and dataset copies out of Git. For an artifact that exceeds the limit, link the exact version in the report, with its SHA-256, size, and access requirements. Keep a compact reviewable record in Git; a link does not change what can be disclosed.
+Keep model weights, checkpoints, large datasets, and bulky run dumps out of Git. If a text export is too large to review comfortably, keep a compact table or summary in Git and link the full export from `report.md`. Reference external artifacts by exact version and include their size and SHA-256 when available.
 
 ## Propose an execution evidence method
 
