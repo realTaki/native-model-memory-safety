@@ -4,7 +4,7 @@
 
 - **Claimant:** [Example claimant, not an actual claim]. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed Kaggle run.
 - **Contributors:** None listed.
-- **Verifiers (maximum 2):** None listed. For each verifier, list their public profile beside the direct link to their own completed, numbered Kaggle Notebook version.
+- **Verifiers (maximum 2):** None listed. Close verification submissions once both slots are filled. For each verifier, list their public profile beside the direct link to their own completed, numbered Kaggle Notebook version.
 
 
 **Template only. No research experiment was run.** The linked notebook executes a fictional CPU-only example to demonstrate reviewable output.

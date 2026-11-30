@@ -20,6 +20,6 @@ Have another model or architecture to suggest? Open a PR with a reference and a 
 
 1. **Pick a question.** The [research index](index.md) shows what is open, who is working on it, and what we have learned.
 2. **Claim an experiment or replicate one.** Choose one model from the coverage table, define the controls, and run the comparison on Kaggle.
-3. **Share what you found.** Open a PR with the code, experiment report, and a link to the completed Kaggle Notebook version. Reviewers can read the saved outputs and logs in their browser. Independent runs help confirm or refine the shared conclusion.
+3. **Share what you found.** Open the first result PR with your report, code, and completed Kaggle Notebook version. If a result PR is already open, add your independent run there. Each conclusion accepts up to two verifiers.
 
 Start with the [example question](questions/Q0/question.md) or read the [contribution guide](CONTRIBUTING.md) and [evidence guidelines](EVIDENCE.md).
