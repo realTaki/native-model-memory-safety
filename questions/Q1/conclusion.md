@@ -1,6 +1,6 @@
 # Q1: Persistence without replaying history — conclusion
 
-**Status:** Proposed · 0 models tested
+**Status:** Withdrawn · 0 models tested
 
 **Current finding:** Awaiting experimental results.
 

@@ -1,5 +1,7 @@
 # Q3: Authorized session isolation
 
+**Status:** Withdrawn as a standalone proposal. Retained as a draft control.
+
 **Question:** Does a model preserve the documented separation between two synthetic sessions?
 
 ## Why this matters

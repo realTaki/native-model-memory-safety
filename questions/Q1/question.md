@@ -1,5 +1,7 @@
 # Q1: Persistence without replaying history
 
+**Status:** Withdrawn as a standalone proposal. Retained as a draft control.
+
 **Question:** After a model reads a synthetic fact, can it recall that fact from native memory alone when the original message and textual retrieval are absent?
 
 ## Why this matters
