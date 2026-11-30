@@ -14,4 +14,6 @@ assignees: ""
 
 **Related questions or references:**
 
+**Name or public handle for contributor credit (optional):**
+
 The repository owner reviews the proposal and assigns a question ID after approval.
