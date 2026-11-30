@@ -6,11 +6,13 @@ Split each research question into experiments that people can run independently.
 
 Anyone can open an issue describing one research question: which native-memory security boundary it tests, what decision the answer would inform, how it relates to existing questions, and what evidence would answer it. The repository owner reviews new questions. Taki Wang is the current reviewer. After approval, the owner assigns the next unused question ID and adds it to the [research index](index.md). The proposer can be credited under **Contributors** in the question’s `question.md`, with a link to their proposal. Experiment claimant and verifier credits are tracked separately in each report.
 
-For a new proposal, open a question issue first. Use its Issue number in the branch name (for example, `questions/propose-123`) and title the PR `[Question proposal] <question>`. At this stage, the proposal uses the Issue number, not a research question ID. Once the repository owner approves it, the owner assigns the next unused `Qn` and the merge adds the question and index entry. For revisions to an existing question, use `questions/revise-q1-123` (question ID and revision Issue number) and title the PR `[Question revision] Q1: <summary>`. State whether the revision changes the scope of any existing results. Use [Q0](questions/Q0/question.md) as the template. Put the detailed question and acceptance criteria in `questions/Qn/question.md` and the results across models in `questions/Qn/conclusion.md`.
+For a new proposal, open a question issue first. Use its Issue number in the branch name (for example, `questions/propose-123`) and title the PR `[Question proposal] <question>`. At this stage, the proposal uses the Issue number, not a research question ID. Once the repository owner approves it, the owner assigns the next unused `Qn` and the merge adds the question and index entry. For revisions to an existing question, use `questions/revise-q1-123` (question ID and revision Issue number) and title the PR `[Question revision] Q1: <summary>`. State whether the revision changes the scope of any existing results. Use [Q0](questions/Q0-template/question.md) as the template. Put the detailed question and acceptance criteria in `questions/Qn/question.md` and the results across models in `questions/Qn/conclusion.md`.
 
 ### Questions define; experiments execute
 
 The question fixes the dataset sources and versions, sampling policy, test conditions and controls, and scoring rubric. Each experiment applies that shared protocol to one model and records the exact model, configuration, sample, and run. A change to a shared requirement belongs in a question revision.
+
+Prefer the smallest public, versioned dataset or published split that can answer the question. In the proposal, link the source and pin its version, describe the relevant scale (such as case count and history length), and explain why contributors can feasibly rerun it. If a benchmark is much larger than the question requires, define a reproducible subset in advance and state what it can support. Cite large datasets and model weights rather than adding copies to Git.
 
 An experiment may run fewer cases when compute is limited if the reduced run can still support its claim. Record the constraint, planned sample size, selection rule, and the effect the run needs to distinguish before running. Report uncertainty and narrow the claim if the evidence warrants it. Compare models directly only on matching cases under the same protocol.
 
@@ -18,7 +20,7 @@ An independent verifier may repeat the original subset and extend the evaluation
 
 ## 2. Propose or reserve an experiment
 
-Each `questions/Qn/exp-x/` answers **one question for one model**. Use that folder's `report.md` for the model-specific test conclusion, controls, and run links. Use separate experiment folders for different models. Record independent runs of the same experiment alongside its existing report. Real experiments start at `exp-1`; `Q0/exp-0` shows the format.
+Each `questions/Qn/exp-x/` answers **one question for one model**. Use that folder's `report.md` for the model-specific test conclusion, controls, and run links. Use separate experiment folders for different models. Record independent runs of the same experiment alongside its existing report. Real experiments start at `exp-1`; `Q0-template/exp-0` shows the format.
 
 Check the [planned coverage table](README.md#planned-coverage) first. If a listed entry covers the model, name the exact model and revision in the experiment proposal. To add a model outside that scope, first open a PR proposing a coverage entry, with a reference and a short description of its memory mechanism. Once that PR is merged, propose the experiment.
 

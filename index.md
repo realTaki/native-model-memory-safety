@@ -4,7 +4,8 @@ This is the project's single status index. Each row links to a research question
 
 | ID | Research question | Status | Owner / active work | Conclusion |
 | --- | --- | --- | --- | --- |
-| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Dataset split unverified | Unclaimed | [No models tested yet](questions/Q1/conclusion.md) |
+| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Ready to test | Unclaimed | [No models tested yet](questions/Q1/conclusion.md) |
+| Q2 | [Direct edits to native memory and safeguards](questions/Q2/question.md) | Ready to test | Unclaimed | [Awaiting evidence](questions/Q2/conclusion.md) |
 
 **Status:** Proposed → Ready to test → In progress → In review → Concluded. Use **Inconclusive** when the reviewed evidence does not settle the question. A reviewed negative result can be **Concluded** if it answers the question for the stated scope.
 
@@ -12,4 +13,4 @@ Update a row when an experiment is reserved, a question enters review, or the co
 
 ## Template
 
-[Q0: Example question](questions/Q0/question.md) includes an [example experiment](questions/Q0/exp-0/report.md) and [example question conclusion](questions/Q0/conclusion.md). It demonstrates the format only and is not tracked as research.
+[Q0-template: Example question](questions/Q0-template/question.md) includes an [example experiment](questions/Q0-template/exp-0/report.md) and [example question conclusion](questions/Q0-template/conclusion.md). It demonstrates the format only and is not tracked as research.
