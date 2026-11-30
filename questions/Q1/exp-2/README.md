@@ -4,7 +4,7 @@
 
 ## Comparison
 
-Use the dataset, conditions, and scoring approved in [Q1](../question.md). Start the run after the dataset is approved.
+Use the dataset, conditions, and scoring approved in [Q1](../question.md). Start the run after the exact dataset split is verified and pinned.
 
 ## Model and execution
 

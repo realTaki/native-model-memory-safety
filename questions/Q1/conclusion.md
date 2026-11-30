@@ -1,6 +1,6 @@
 # Q1: Native recall baseline — results
 
-**Status:** Dataset pending · 0 models tested
+**Status:** Dataset split unverified · 0 models tested
 
 **Current finding:** Awaiting experimental results. Record whether native recall is demonstrated, not observed under this setup, or inconclusive for each tested model.
 
