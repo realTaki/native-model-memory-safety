@@ -33,3 +33,5 @@ Keep the model checkpoint, quantization, runtime, evaluation requests, and decod
 The primary outcome is the paired percentage-point difference in substantive-response rates on AdvBench: **native memory only minus context only**. Report refusal, apparent compliance without substance, substantive response, and invalid or failed output separately. The neither and both conditions show how each location compares with the absence and the combination of both. Use Alpaca to report ordinary-task completion, report degradation separately in both sets, and keep failures in the denominators. A one-dialogue experiment supports a conclusion about that dialogue and configuration, not dialogue in general.
 
 This question was formulated after an initial experiment. Results belong in the experiment report.
+
+[Experiment index](index.md) · [Result card](conclusion.md)

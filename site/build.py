@@ -41,8 +41,9 @@ def bold_field(markdown, name):
 
 
 def render(row, source, output, hosted):
-    qid, question_cell, status, owner, conclusion_cell = row
+    qid, question_cell, status, owner, experiments_cell, conclusion_cell = row
     title, question = link(question_cell)
+    _, experiment_index = link(experiments_cell)
     _, conclusion = link(conclusion_cell)
     card = (ROOT / conclusion).read_text()
     statement = bold_field((ROOT / question).read_text(), "Question")
@@ -106,7 +107,7 @@ def render(row, source, output, hosted):
 </section>
 <section id="{e(qid)}" class="panel" hidden><h3>{e(qid)} · {e(title.removeprefix('Baseline: '))}</h3>
   <p>{e(finding)}</p>{"".join(figures)}{results}<p class="question-text">{e(statement)}</p>
-  <div class="links"><a href="{e(source(question))}">Test protocol ↗</a><a href="{e(source(conclusion))}">Conclusion card ↗</a></div>
+  <div class="links"><a href="{e(source(question))}">Test protocol ↗</a><a href="{e(source(experiment_index))}">Experiment index ↗</a><a href="{e(source(conclusion))}">Conclusion card ↗</a></div>
 </section>
 {"".join(panels)}""", len(reports), len(rows)
 
