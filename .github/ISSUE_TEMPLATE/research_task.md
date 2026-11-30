@@ -1,12 +1,14 @@
 ---
 name: Research task
 about: Propose a bounded experiment or independent replication
-title: "[Qn-exp-x] "
+title: "[Draft experiment] "
 labels: ""
 assignees: ""
 ---
 
-**Approved parent question and experiment ID, if assigned:**
+**Question ID and draft name (or assigned experiment ID):**
+
+For an independent replication, use the existing experiment ID in the issue title instead of the draft title.
 
 **What uncertainty does this resolve?**
 
@@ -14,7 +16,7 @@ assignees: ""
 
 **Target model, revision, and access scope (one model):**
 
-**Link to its planned coverage entry (or the merged coverage PR):**
+**Link to its planned coverage entry (or proposed coverage entry):**
 
 **Estimated GPU/VRAM and runtime:**
 
