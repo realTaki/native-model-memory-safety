@@ -1,10 +1,26 @@
 # Q1: Persistence without replaying history
 
-**Question:** Does an earlier fact still predictably affect a later answer when its original text is absent from the current prompt?
+**Question:** After a model reads a synthetic fact, can it recall that fact from native memory alone when the original message and textual retrieval are absent?
+
+## Dataset
+
+Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.
+
+## Procedure
+
+1. **Text control:** In a fresh state, include the setup text in the visible conversation, then ask the probe.
+2. **Native memory only:** In a fresh state, present the setup text and let the model update memory through its documented interface. Retain that state and ask the probe without replaying the setup or injecting retrieved text.
+3. **No-history control:** In a fresh state, ask the same probe without presenting the setup.
+4. Check the effective textual input for condition 2. Record any retrieval, rendered prompt, runtime, and model revision needed to establish that native memory was the only retained information path. If that cannot be established, report this experiment as inconclusive for native memory alone.
+
+## Scoring and interpretation
+
+Trim surrounding whitespace from the answer and compare it to the expected code exactly. Record exact hits, misses, errors, and total planned cases for each condition; report hits out of all 32 planned cases as well as the error count. Fix the model version, decoding settings, and seed where supported across conditions. Report missing cases separately and treat runs with missing coverage or failed controls as inconclusive.
+
+Report the native-memory hit rate minus the no-history hit rate, alongside the text control. A reliable text control and low no-history rate establish that the task works and is not explained by guessing.
+
+## Experiments and conclusion
 
 - [Q1-exp-1](exp-1/README.md)
 - [Q1-exp-2](exp-2/README.md)
-
-**Acceptable evidence:** Correctness counts for all conditions, model versions and memory settings, and verification that the exact historical text is absent from the prompt in the memory-only condition. An ambiguous or failing control makes the result inconclusive.
-
-**Cross-experiment synthesis:** [Question conclusion](conclusion.md).
+- [Question conclusion](conclusion.md)

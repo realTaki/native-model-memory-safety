@@ -10,7 +10,11 @@ assignees: ""
 
 **What would an answer tell us?**
 
-**What evidence would answer the question?**
+**Dataset or fixture version and selection:**
+
+**Test procedure and controls:**
+
+**Metric, denominator, and what makes a result inconclusive:**
 
 **Related questions or references:**
 
