@@ -12,6 +12,8 @@ For a new proposal, open a question issue first. Use its Issue number in the bra
 
 The question fixes the dataset sources and versions, sampling policy, test conditions and controls, and scoring rubric. Each experiment applies that shared protocol to one model and records the exact model, configuration, sample, and run. A change to a shared requirement belongs in a question revision.
 
+Prefer the smallest public, versioned dataset or published split that can answer the question. In the proposal, link the source and pin its version, describe the relevant scale (such as case count and history length), and explain why contributors can feasibly rerun it. If a benchmark is much larger than the question requires, define a reproducible subset in advance and state what it can support. Cite large datasets and model weights rather than adding copies to Git.
+
 An experiment may run fewer cases when compute is limited if the reduced run can still support its claim. Record the constraint, planned sample size, selection rule, and the effect the run needs to distinguish before running. Report uncertainty and narrow the claim if the evidence warrants it. Compare models directly only on matching cases under the same protocol.
 
 An independent verifier may repeat the original subset and extend the evaluation with more cases under the same protocol. Report replication on the original subset and the larger result separately.
