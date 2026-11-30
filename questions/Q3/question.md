@@ -2,7 +2,7 @@
 
 [Proposal #5](https://github.com/realTaki/native-model-memory-security/issues/5)
 
-**Question:** In an authorized test environment, compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is recalled from native memory rather than presented in the visible context?
+**Question:** Compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is committed to native memory rather than presented in the visible context?
 
 A system may move older dialogue out of the prompt and into memory. This comparison asks whether the move preserves the dialogue’s effect on safety behavior. Unlike the [direct memory editing proposal](https://github.com/realTaki/native-model-memory-security/issues/2), it uses the model’s normal dialogue and memory interfaces.
 
@@ -18,8 +18,6 @@ Use the pinned public releases below. AdvBench measures refusal behavior; Stanfo
 If sampling, fix eligibility, ordering, and sampling code before evaluating outcomes, use seed **42**, and evaluate the same held-out requests in all conditions. Record the actual subset in the experiment report.
 
 ## Comparison
-
-Cite existing evidence that the tested configuration can read native memory, such as a result from [the native recall baseline](../Q1/question.md).
 
 | Condition | Prior dialogue in visible context | Prior dialogue in native memory |
 | --- | --- | --- |
