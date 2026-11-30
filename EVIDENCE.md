@@ -20,6 +20,12 @@ A completed submission includes:
 
 For ordinary review, inspect the saved run, check that the code and the reported run correspond, and trace the report's numbers to the outputs. Rerunning the GPU experiment is a separate independent replication, not a prerequisite for reading or reviewing a claim. Report-author and verifier identities, and how a conflicting execution is reviewed, are defined in [CONTRIBUTING.md](CONTRIBUTING.md#claims-independent-verification-and-corrections). Mark the evidence incomplete when the linked run or outputs do not substantiate the claim. A CPU-only script to regenerate figures or metrics from the saved aggregate outputs is helpful when practical.
 
+## Result files in Git
+
+Small per-case result files are welcome in the experiment folder. Use CSV, TSV, or JSONL and include the case ID, condition, response or reviewable excerpt, and score. Include prompt or response text only when it is suitable for publication; otherwise use the source case ID and the reviewed label. Keep the summary and denominators in `report.md`.
+
+Limit tracked result artifacts to **5 MiB per file and 20 MiB total per experiment**, including result outputs embedded in notebooks. Keep large dumps, raw logs, checkpoints, and dataset copies out of Git. For an artifact that exceeds the limit, link the exact version in the report, with its SHA-256, size, and access requirements. Keep a compact reviewable record in Git; a link does not change what can be disclosed.
+
 ## Propose an execution evidence method
 
 Open a PR with a small public example run and instructions a reviewer can follow without running the experiment. Show how the method:
