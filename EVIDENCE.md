@@ -10,7 +10,9 @@ For each result, record:
 
 ## Code and a completed execution
 
-A reviewer must be able to inspect the experiment without reserving a GPU. A completed submission includes:
+Use a public, numbered Kaggle run so reviewers can see what code ran and inspect the outputs and logs Kaggle saved for that execution, without reserving a GPU. A local run is useful for development, but its uploaded outputs alone do not show how they were produced. Kaggle provides a record of execution; reviewers still check that the code and inputs actually support the claim, and independent replication checks whether the result holds up.
+
+A completed submission includes:
 
 1. **Source:** link a runnable `experiment.ipynb` (or the notebook and its supporting code) at a fixed Git commit. Pin the model revision, dependencies, fixture version, and execution instructions.
 2. **Executed run:** link a completed, numbered [Kaggle Notebook version](https://www.kaggle.com/docs/notebooks) created with **Save & Run All**, and executed on Kaggle. The launch rule accepts only completed Kaggle executions as evidence for a claimed conclusion, a conflicting result, or a verifier credit. Local/Jupyter/Colab runs are useful for preparation but do not count as Kaggle run evidence, even if their output is later uploaded.
