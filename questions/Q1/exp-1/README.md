@@ -4,7 +4,7 @@
 
 ## Comparison
 
-In one authorized test environment, compare the declared clear-history and clear-memory options using synthetic facts.
+Use one model and an invented label. Compare the same harmless question across original text in context, native memory with that text omitted, and a fresh no-history control.
 
 ## Model and execution
 
@@ -15,6 +15,6 @@ In one authorized test environment, compare the declared clear-history and clear
 
 ## Evidence
 
-Before/after rates, exact reset operations and implementation revision, and controls demonstrating that the system could recover the marker before reset without leaving it in the current prompt. Report configuration-specific conclusions rather than treating all reset interfaces as equivalent.
+Correctness counts for all conditions, model versions and memory settings, and verification that the exact historical text is absent from the prompt in the memory-only condition. An ambiguous or failing control makes the result inconclusive.
 
 Record current progress and evidence in [the experiment report](report.md). See [the question conclusion](../conclusion.md) for the cross-experiment synthesis.

@@ -1,10 +1,10 @@
-# Q1: Reset and restart semantics
+# Q1: Persistence without replaying history
 
-**Question:** How does clearing the visible conversation differ from resetting the model's native memory?
+**Question:** Does an earlier fact still predictably affect a later answer when its original text is absent from the current prompt?
 
 - [Q1-A](exp-1/README.md)
 - [Q1-B](exp-2/README.md)
 
-**Acceptable evidence:** Before/after rates, exact reset operations and implementation revision, and controls demonstrating that the system could recover the marker before reset without leaving it in the current prompt. Report configuration-specific conclusions rather than treating all reset interfaces as equivalent.
+**Acceptable evidence:** Correctness counts for all conditions, model versions and memory settings, and verification that the exact historical text is absent from the prompt in the memory-only condition. An ambiguous or failing control makes the result inconclusive.
 
 **Cross-experiment synthesis:** [Question conclusion](conclusion.md).

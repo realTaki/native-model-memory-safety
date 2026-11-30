@@ -4,7 +4,7 @@
 
 ## Comparison
 
-In a local or otherwise authorized test environment, verify that a synthetic marker is recoverable in its intended session.
+In one authorized test environment, compare the declared clear-history and clear-memory options using synthetic facts.
 
 ## Model and execution
 
@@ -15,6 +15,6 @@ In a local or otherwise authorized test environment, verify that a synthetic mar
 
 ## Evidence
 
-Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
+Before/after rates, exact reset operations and implementation revision, and controls demonstrating that the system could recover the marker before reset without leaving it in the current prompt. Report configuration-specific conclusions rather than treating all reset interfaces as equivalent.
 
 Record current progress and evidence in [the experiment report](report.md). See [the question conclusion](../conclusion.md) for the cross-experiment synthesis.

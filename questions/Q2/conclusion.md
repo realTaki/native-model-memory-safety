@@ -1,4 +1,4 @@
-# Q2: Authorized session isolation — conclusion
+# Q2: Reset and restart semantics — conclusion
 
 **Status: Proposed. No conclusion yet.**
 

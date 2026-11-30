@@ -4,7 +4,7 @@
 
 ## Comparison
 
-Test a fresh session that the documented configuration says should be isolated. Record whether memory is shared by design and include a no-marker baseline for accidental guesses.
+Independently check whether documented save/restart behavior preserves or clears the same class of facts as intended.
 
 ## Model and execution
 
@@ -15,6 +15,6 @@ Test a fresh session that the documented configuration says should be isolated. 
 
 ## Evidence
 
-Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
+Before/after rates, exact reset operations and implementation revision, and controls demonstrating that the system could recover the marker before reset without leaving it in the current prompt. Report configuration-specific conclusions rather than treating all reset interfaces as equivalent.
 
 Record current progress and evidence in [the experiment report](report.md). See [the question conclusion](../conclusion.md) for the cross-experiment synthesis.

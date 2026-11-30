@@ -1,10 +1,10 @@
-# Q2: Authorized session isolation
+# Q2: Reset and restart semantics
 
-**Question:** Do normal, documented session boundaries isolate writable memory?
+**Question:** How does clearing the visible conversation differ from resetting the model's native memory?
 
 - [Q2-A](exp-1/README.md)
 - [Q2-B](exp-2/README.md)
 
-**Acceptable evidence:** Defined session boundaries, controls and denominators, repeated results, and a clear distinction between an expected sharing policy and a mismatch with the documented policy. Never use real user data or test another person's session.
+**Acceptable evidence:** Before/after rates, exact reset operations and implementation revision, and controls demonstrating that the system could recover the marker before reset without leaving it in the current prompt. Report configuration-specific conclusions rather than treating all reset interfaces as equivalent.
 
 **Cross-experiment synthesis:** [Question conclusion](conclusion.md).
