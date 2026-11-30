@@ -20,6 +20,6 @@ Have another model or architecture to suggest? Open a PR with a reference and a 
 
 1. **Pick a question.** The [research index](index.md) shows what is open, who is working on it, and what we have learned.
 2. **Claim an experiment or replicate one.** Choose one model from the coverage table, define the controls, and run the comparison on Kaggle, our first [accepted execution method](EVIDENCE.md#propose-an-execution-evidence-method).
-3. **Share what you found.** Open the first result PR with your report, code, and a link to the completed run. If a result PR is already open, add your independent run there. Each conclusion accepts up to two verifiers.
+3. **Share what you found.** Open the first result PR with your report, code, and a link to the completed run. If the result is under review, add your independent run to that PR. Each conclusion accepts up to two verifiers. See the [challenge process](CONTRIBUTING.md#claims-independent-verification-and-corrections) for a result that has already merged.
 
 Start with the [example question](questions/Q0/question.md) or read the [contribution guide](CONTRIBUTING.md) and [evidence guidelines](EVIDENCE.md).

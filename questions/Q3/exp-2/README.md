@@ -1,4 +1,4 @@
-# Q3-B: Experiment 2
+# Q3-exp-2: Experiment 2
 
 **Status:** Proposed, unclaimed. No run results yet.
 
