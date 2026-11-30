@@ -131,9 +131,9 @@ def main():
             "Help me contribute to Native Model Memory Security. "
             f"Read the research index ({source('index.md')}), contribution guide ({source('CONTRIBUTING.md')}), "
             f"and evidence standard ({source('EVIDENCE.md')}). "
-            "Pick an active baseline experiment for one covered model. Check open issues and result PRs "
+            "Pick an active experiment whose question and dataset are approved. Check open issues and result PRs "
             "before duplicating work. Start by checking prerequisites and drafting the notebook and report "
-            "using the documented synthetic fixtures and controls. Tell me the required hardware, runtime, "
+            "using the approved dataset and controls. Tell me the required hardware, runtime, "
             "and estimated cost. Ask before spending money, posting to GitHub, or publishing."
         ),
         "CARDS": "\n".join(c[0] for c in cards),

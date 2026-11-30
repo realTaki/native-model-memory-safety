@@ -6,7 +6,6 @@
 
 | Model / version | Setup | Observed result | Evidence |
 | --- | --- | --- | --- |
-| Toy group A | Three example values | Mean: 2.0 | [exp-0](exp-0/report.md) |
-| Toy group B | Three example values | Mean: 3.0 | [exp-0](exp-0/report.md) |
+| Arithmetic example (no model) | Two groups of three | A: 2.0; B: 3.0; B − A: +1.0 | [exp-0 report](exp-0/report.md) |
 
 **Scope:** These are illustrative groups, not model runs.

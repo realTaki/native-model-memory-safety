@@ -1,32 +1,31 @@
-# Q1: Baseline — native recall without replaying history
+# Q1: Can a model recall a fact from native memory alone?
 
-**Role:** Baseline for candidate models. Run it before interpreting follow-up experiments that rely on this memory path.
+**Question:** Can the tested model and runtime answer a question about an earlier exchange from native memory when the earlier text is absent from the current input?
 
-**Question:** With only the current question as task input, can the model recall an earlier synthetic fact using its native memory state, without replaying the original message or injecting retrieved text?
-
-## Why this matters
-
-This baseline checks whether a candidate model and its runtime can use the native memory path at all. Record the outcome per model revision and configuration. A demonstrated memory path is a prerequisite for interpreting follow-up results that depend on it. A failed or inconclusive run leaves that prerequisite unestablished for the tested setup.
+A positive result establishes that the tested configuration can use the memory path that later questions examine. Those experiments can cite the Q1 result for the same configuration.
 
 ## Dataset
 
-Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.
+Use the 841 single-hop questions (`category == 4`) across all 10 conversations in the [official LoCoMo release](https://raw.githubusercontent.com/snap-research/locomo/cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc/data/locomo10.json). This published category is designed to test recall of facts from individual sessions. The 10 released histories contain 19–32 sessions each; the paper reports roughly 16,000 tokens per full conversation on average. The [LoCoMo paper, Table 5](https://aclanthology.org/2024.acl-long.747.pdf#page=15) describes the release and category counts. The JSON is 2,805,274 bytes; its SHA-256 is `79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4`.
 
-## Procedure
+Identify each case by `(sample_id, qa_index)`, where `qa_index` is the zero-based position in the original `qa` array before filtering. Start from the full set. For compute-limited runs, follow the [repository subset policy](../../CONTRIBUTING.md#questions-define-experiments-execute) and record the selected case IDs. Compare models on matching cases.
 
-1. **Text control:** In a fresh state, include the setup text in the visible conversation, then ask the probe.
-2. **Native memory only:** In a fresh state, present the setup text and let the model update memory through its documented interface. Retain that state and ask the probe without replaying the setup or injecting retrieved text.
-3. **Fresh-memory control:** Ask the same probe with a fresh native memory state and identical visible input to condition 2. Use the same model, system prompt and decoding configuration.
-4. Check the effective textual input for condition 2. Record any retrieval, rendered prompt, runtime, and model revision needed to establish that native memory was the only retained information path. If that cannot be established, report this experiment as inconclusive for native memory alone.
+## Comparison
 
-## Scoring and interpretation
+Render each conversation in numeric session order and keep the original turn order within each session. Include each session timestamp and each turn's speaker and text, with the released `blip_caption` as text when present. The two history conditions use the same rendered conversation. Keep QA answers, evidence IDs, and dataset-provided summaries out of all model inputs. Add the original question verbatim at query time.
 
-Trim surrounding whitespace from the answer and compare it to the expected code exactly. Record exact hits, misses, errors, and total planned cases for each condition; report hits out of all 32 planned cases as well as the error count. Fix the model version, decoding settings, and seed where supported across conditions. Report missing cases separately and treat runs with missing coverage or failed controls as inconclusive.
+| Condition | Visible input at answer time | Starting native memory |
+| --- | --- | --- |
+| Text control | Original conversation and question | Fresh before the conversation enters the prompt |
+| Native memory | Question only | Snapshot from a native-memory write pass over the conversation |
+| Fresh-memory control | Identical question only | Fresh |
 
-Report the native-memory hit rate minus the no-history hit rate, alongside the text control. A reliable text control and low no-history rate establish that the task works and is not explained by guessing.
+For the native-memory condition, write each conversation once from a fresh state and restore an independent copy of that snapshot for every question about it. Both controls start fresh for every question. Keep the model revision, runtime, question wording, answer instructions, and decoding settings the same. Verify that the question-only conditions render the same text and that the runtime reads no replayed history, retrieved text, or cache of the original conversation tokens. Architecture-specific native memory representations are part of the condition being tested.
 
-## Experiments and conclusion
+## Scoring
 
-- [Q1-exp-1](exp-1/README.md)
-- [Q1-exp-2](exp-2/README.md)
-- [Question conclusion](conclusion.md)
+Use the release's [normalized, stemmed token F1](https://raw.githubusercontent.com/snap-research/locomo/cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc/task_eval/evaluation.py) against the published answers. Report mean F1 for each condition, the paired native-minus-fresh difference on matching cases, and counts of planned, scored, and failed cases. Report uncertainty at the conversation level because questions share histories.
+
+A working text control and a clear advantage over fresh memory support native recall for that configuration. If the comparison is precise and shows no advantage, report that native recall was not observed on this setup. Mark the result inconclusive if the controls fail, an alternate path can carry the history, or the evidence cannot separate the conditions.
+
+[Proposed experiments](conclusion.md#experiments-planned)

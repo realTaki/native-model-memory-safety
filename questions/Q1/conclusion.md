@@ -8,4 +8,6 @@
 | --- | --- | --- | --- |
 | | | | |
 
-**Experiments planned:** [exp-1](exp-1/report.md) · [exp-2](exp-2/report.md)
+## Experiments planned
+
+ [exp-1](exp-1/report.md) · [exp-2](exp-2/report.md)

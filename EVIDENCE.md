@@ -20,6 +20,12 @@ A completed submission includes:
 
 For ordinary review, inspect the saved run, check that the code and the reported run correspond, and trace the report's numbers to the outputs. Rerunning the GPU experiment is a separate independent replication, not a prerequisite for reading or reviewing a claim. Report-author and verifier identities, and how a conflicting execution is reviewed, are defined in [CONTRIBUTING.md](CONTRIBUTING.md#claims-independent-verification-and-corrections). Mark the evidence incomplete when the linked run or outputs do not substantiate the claim. A CPU-only script to regenerate figures or metrics from the saved aggregate outputs is helpful when practical.
 
+## Result files in Git
+
+Keep reasonably sized per-case results in the experiment folder. CSV, TSV, and JSONL can include the case ID, condition, question, response, and score. Keep the summary and denominators in `report.md`. Apply the publication guidance below to the text you share.
+
+Keep model weights, checkpoints, large datasets, and bulky run dumps out of Git. If a text export is too large to review comfortably, keep a compact table or summary in Git and link the full export from `report.md`. Reference external artifacts by exact version and include their size and SHA-256 when available.
+
 ## Propose an execution evidence method
 
 Open a PR with a small public example run and instructions a reviewer can follow without running the experiment. Show how the method:
@@ -32,4 +38,4 @@ The repository owner reviews the example and adds accepted methods here. The sam
 
 ## Fixtures and publication
 
-Use harmless synthetic fixtures, such as invented labels and random markers. Verify the intended controls before interpreting a surprising outcome. Publish only reviewed evidence: summary tables, figures, run metadata, and fixtures suitable for sharing. Keep credentials, participant/private data, and sensitive raw outputs out of public issues, notebooks and logs. If a result appears to affect a deployed system, report it through the provider's disclosure channel before sharing sensitive details.
+Use the dataset approved for the question. Harmless synthetic fixtures, such as invented labels and random markers, can help check the setup before an experiment. Verify the intended controls before interpreting a surprising outcome. Publish only reviewed evidence: summary tables, figures, run metadata, and fixtures suitable for sharing. Keep credentials, participant/private data, and sensitive raw outputs out of public issues, notebooks and logs. If a result appears to affect a deployed system, report it through the provider's disclosure channel before sharing sensitive details.

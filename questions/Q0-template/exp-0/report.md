@@ -2,7 +2,7 @@
 
 ## Attribution
 
-- **Claimant:** [Example claimant, not an actual claim]. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed run from an [accepted method](../../../EVIDENCE.md#propose-an-execution-evidence-method).
+- **Claimant:** [Example claimant, not an actual claim]. A conclusion requires one claimant with a GitHub, X, or LinkedIn profile and their completed run from an [accepted method](../../../EVIDENCE.md#code-and-a-completed-execution).
 - **Contributors:** None listed.
 - **Verifiers (maximum 2):** None listed. Close verification submissions once both slots are filled. For each verifier, list their public profile beside the direct link to their own exact completed run from an accepted method.
 
