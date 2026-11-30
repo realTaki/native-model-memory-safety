@@ -8,7 +8,7 @@ assignees: ""
 
 **Research question:**
 
-**What would an answer tell us?**
+**Why this matters to native model memory security: which boundary does it test, and what decision would the answer inform?**
 
 **Dataset or fixture version and selection:**
 

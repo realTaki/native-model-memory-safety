@@ -2,6 +2,10 @@
 
 **Question:** Does a model preserve the documented separation between two synthetic sessions?
 
+## Why this matters
+
+Session isolation defines who may be affected by a writable memory state. Q3 tests whether information introduced in one synthetic session influences a different session that is intended to be separate. This helps determine when applications should use separate memory state. The result applies to the tested model and boundary, not to every deployment.
+
 ## Dataset
 
 Use [fixtures-v1.json](fixtures-v1.json), a fixed set of 32 synthetic key–code pairs. Each case supplies the setup text, probe, and expected code. Pin the fixture file to the experiment's Git commit. The harness supplies the expected code to the scorer only; the model receives it only in the specified setup conditions. Keep case state separate.
