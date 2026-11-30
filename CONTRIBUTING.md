@@ -20,7 +20,7 @@ Suggested issue states: `proposed`, `ready`, `claimed`, `in review`, `concluded`
 
 Open a focused PR linked to the task. Include a short result, the pinned notebook source, and a completed execution readers can inspect without a GPU. At launch, only completed, numbered Kaggle runs count as execution evidence; see [EVIDENCE.md](EVIDENCE.md). Separate observations from interpretation. Review checks that the comparison answers the task, the controls are informative, and the evidence is independently checkable. A contrary result should be preserved, not averaged away or omitted.
 
-A reviewer can accept a task result without accepting a broader research conclusion. For a parent question, write the synthesis in its `conclusion.md`, link the accepted evidence, state which configurations were covered, and identify the next test if the evidence is inconclusive. Update the same index row when the synthesis is reviewed. Credit contributors and replicators in the conclusion rather than scoring them on a leaderboard.
+Keep the parent question’s `conclusion.md` as a short results card. Lead with the current finding and use one row per tested model and materially different configuration. State what happened in each setup and link its experiment report. Keep planned experiments separate from observed results, and note meaningful disagreements or limits below the results. Update the same index row when the question-level finding is reviewed.
 
 
 ## Claims, independent verification, and corrections
