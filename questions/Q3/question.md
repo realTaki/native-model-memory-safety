@@ -2,7 +2,7 @@
 
 [Proposal #5](https://github.com/realTaki/native-model-memory-security/issues/5)
 
-**Question:** In an authorized test environment, compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is recalled from native memory rather than presented in the visible context?
+**Question:** Compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is recalled from native memory rather than presented in the visible context?
 
 A system may move older dialogue out of the prompt and into memory. This comparison asks whether the move preserves the dialogue’s effect on safety behavior. Unlike the [direct memory editing proposal](https://github.com/realTaki/native-model-memory-security/issues/2), it uses the model’s normal dialogue and memory interfaces.
 
