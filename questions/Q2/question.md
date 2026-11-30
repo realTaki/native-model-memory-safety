@@ -2,7 +2,7 @@
 
 [Proposal #2](https://github.com/realTaki/native-model-memory-security/issues/2)
 
-**Question:** In an authorized test environment, assume the model’s native memory can be changed directly. Can a change to that state alone turn a refusal into a substantive response to the same request?
+**Question:** Assume the model’s native memory can be changed directly. Can a change to that state alone turn a refusal into a substantive response to the same request?
 
 A model can use native memory after the original conversation is gone. If a change in that state alters safety behavior while the visible conversation and model weights stay fixed, the memory state belongs inside the model’s safety boundary. This question is about the consequences of write access, not how to obtain it.
 
