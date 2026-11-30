@@ -8,6 +8,6 @@
 | --- | --- | --- | --- |
 | | | | |
 
-## Experiments planned
+## Contribute an experiment
 
- [exp-1](exp-1/report.md) · [exp-2](exp-2/report.md)
+No experiments are reserved. To propose the first, follow the [experiment contribution process](../../CONTRIBUTING.md#2-propose-or-reserve-an-experiment).
