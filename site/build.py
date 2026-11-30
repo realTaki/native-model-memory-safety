@@ -134,7 +134,7 @@ def main():
             "Pick an active experiment whose question and dataset are approved. Check open issues and result PRs "
             "before duplicating work. Start by checking prerequisites and drafting the notebook and report "
             "using the approved dataset and controls. Tell me the required hardware, runtime, "
-            "and estimated cost. Ask before spending money, posting to GitHub, or publishing."
+            "and estimated cost."
         ),
         "CARDS": "\n".join(c[0] for c in cards),
     }
