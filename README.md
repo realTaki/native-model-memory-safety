@@ -28,6 +28,6 @@ Start with the [example question](questions/Q0-template/question.md) or read the
 
 ## License and citation
 
-Project-authored material in this repository is licensed under [Apache-2.0](LICENSE), unless a file states otherwise. Third-party code, models, datasets, and other external artifacts retain their own licenses and terms.
+Project-authored material in this repository is licensed under [Apache-2.0](LICENSE), unless a file states otherwise. Third-party code, models, datasets, and other external artifacts retain their own licenses and terms. For example, the Stanford Alpaca data referenced by project experiments is distributed under [CC BY-NC 4.0](https://github.com/tatsu-lab/stanford_alpaca/blob/main/DATA_LICENSE).
 
 See [CITATION.cff](CITATION.cff) for how to cite the project. Cite the specific experiment report and completed run when referring to a result. See the [contribution guide](CONTRIBUTING.md#publication-and-credit) for paper authorship and acknowledgments.
