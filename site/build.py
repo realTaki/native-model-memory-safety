@@ -134,14 +134,21 @@ def main():
         "RESULTS": str(sum(c[2] for c in cards)),
         "SOURCE": e(prefix),
         "BRIEF": e(
-            "Help me contribute to Native Model Memory Safety. "
-            f"Read the research index ({source('index.md')}), contribution guide ({source('CONTRIBUTING.md')}), "
-            f"and evidence standard ({source('EVIDENCE.md')}). "
-            "Choose an approved question and a model from the planned coverage table. Search open issues and "
-            "result PRs for that question and model. If work already exists, join it. Otherwise, use a draft name; "
-            "a maintainer assigns the experiment ID during result PR review. Draft the notebook and report "
-            "using the approved dataset and controls. Tell me the required hardware, runtime, "
-            "and estimated cost."
+            "Help me contribute to Native Model Memory Safety.\n"
+            f"Start with the contribution map ({source('AGENTS.md')}) and "
+            f"research index ({source('index.md')}). Choose the route that matches my goal:\n"
+            "1. Propose a new question: draft a research question issue.\n"
+            "2. Propose a new experiment: check the approved question and model coverage, "
+            "then draft a research task issue.\n"
+            "3. Revise an existing question: link it and draft a question revision issue.\n"
+            "4. Review or improve an existing experiment: find its report or result PR. "
+            "For code or evidence feedback, use the existing PR or a feedback issue; "
+            "for independent runs, follow the verification or challenge workflow.\n"
+            f"Check open issues and PRs before starting. Read the contribution guide "
+            f"({source('CONTRIBUTING.md')}) and evidence standard ({source('EVIDENCE.md')}) "
+            "for the selected route. No GPU is needed to propose or review. For a measured "
+            "run, state the model, expected hardware, runtime, cost and evidence method. "
+            "If my goal is unclear, show the four options and suggest a first step."
         ),
         "CARDS": "\n".join(c[0] for c in cards),
     }

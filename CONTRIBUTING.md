@@ -2,6 +2,8 @@
 
 Split each research question into experiments that people can run independently. Each experiment answers one question for one model. Use the question’s result card to compare what the experiments found.
 
+[Pick a contribution path](AGENTS.md) for a quick start. A question, experiment proposal, or review comment can be useful before any run.
+
 ## Close work at merge
 
 - A PR that delivers an issue's acceptance criteria targets `main` and says `Closes #123` in its description. Check that GitHub shows the closing link before merging, then verify the issue is closed as **Completed**. If automatic closure did not happen, close the resolved issue with a link to the merged PR.
