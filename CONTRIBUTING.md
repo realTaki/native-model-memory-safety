@@ -20,9 +20,15 @@ The question fixes the dataset sources and versions, sampling policy, test condi
 
 Prefer the smallest public, versioned dataset or published split that can answer the question. In the proposal, link the source and pin its version, describe the relevant scale (such as case count and history length), and explain why contributors can feasibly rerun it. If a benchmark is much larger than the question requires, define a reproducible subset in advance and state what it can support. Cite large datasets and model weights rather than adding copies to Git.
 
-An experiment may run fewer cases when compute is limited if the reduced run can still support its claim. Record the constraint, planned sample size, selection rule, and the effect the run needs to distinguish before running. Report uncertainty and narrow the claim if the evidence warrants it. Compare models directly only on matching cases under the same protocol.
+### Experiments with limited compute
 
-An independent verifier may repeat the original subset and extend the evaluation with more cases under the same protocol. Report replication on the original subset and the larger result separately.
+We evaluate a contribution by what its evidence can establish, rather than by the hardware used. A reproducibly selected dataset subset, a quantized checkpoint, or both can support an accepted result when the shared protocol and controls still answer the question at the stated scope.
+
+For a subset run, specify the selection rule and sample size before evaluation, record the exact cases, and use the same cases in each comparison condition. Report both counts and denominators, including failures, and describe uncertainty and plausible alternative explanations. A small run can establish that a change occurred in particular cases. Estimating how often it occurs across the full dataset or across models requires evidence for that broader claim.
+
+For a quantized checkpoint, record the base model, exact checkpoint, and quantization settings. Check the relevant baseline on that configuration. For example, in a refusal evaluation, verify that the unchanged baseline still answers ordinary questions and refuses the relevant harmful requests. Use matched controls and verify that any apparent change represents a substantive answer rather than a generic reply, superficial agreement, or degraded output. Scope the finding to the tested checkpoint and cases. A comparison across precisions needs its own evidence.
+
+An independent verifier may repeat the original configuration and scope, then extend it to a larger set or a different precision. Report the matched replication and the extension separately. If stronger evidence supersedes a valid result, update the conclusion with the new evidence and retain the original submitter under **Contributors** with a link to the original report or PR. Use the existing challenge and integrity process for contradictions or fabrication.
 
 ## 2. Propose or reserve an experiment
 

@@ -3,7 +3,7 @@
 For each result, record:
 
 - **Question and claim:** question and experiment IDs, hypothesis, expected control results, and what would count against the claim.
-- **Run identity:** model revision and memory configuration; software/environment versions; hardware, settings and seeds; the inputs or fixture version. Separate estimated from actual runtime and compute.
+- **Run identity:** model revision, quantization if used, and memory configuration; software/environment versions; hardware, settings and seeds; the inputs or fixture version. Separate estimated from actual runtime and compute.
 - **Observation:** metric, numerator and denominator, missing or failed cases, effect size if applicable, and a simple comparison against the control. Include null or contrary results and obvious sources of variation.
 - **Interpretation:** conclusion for this configuration, alternative explanations, and what cannot be generalized. Distinguish a changed behavior from the mechanism that caused it.
 - **Evidence references:** exact commit and immutable run/version IDs where available. For Kaggle, cite the numbered notebook version and state whether readers can rerun the full experiment or only regenerate figures from published aggregates.
@@ -38,4 +38,4 @@ The repository owner reviews the example and adds accepted methods here. The sam
 
 ## Test inputs
 
-Use the dataset and controls defined in the question. A small fixture can help check the setup before running the evaluation.
+Use the dataset and controls defined in the question. A small fixture can help check the setup before running the evaluation. For a compute-limited run, follow the [subset and checkpoint guidance](CONTRIBUTING.md#experiments-with-limited-compute) and report the exact cases and configuration that support the claim.

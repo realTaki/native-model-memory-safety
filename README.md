@@ -18,7 +18,7 @@ Have another model or architecture to suggest? Open a PR with a reference and a 
 
 ## Contribute
 
-> **Kaggle resources.** We currently require a public, completed Kaggle Notebook run as execution evidence. If you plan to run or independently verify an experiment, use your own Kaggle account and arrange any compute and GPU quota it requires.
+> **Kaggle resources.** We currently require a public, completed Kaggle Notebook run as execution evidence. If you plan to run or independently verify an experiment, use your own Kaggle account and arrange any compute and GPU quota it requires. [Smaller runs and quantized checkpoints](CONTRIBUTING.md#experiments-with-limited-compute) are welcome when the evidence supports the stated conclusion.
 
 1. **Pick a question.** The [research index](index.md) shows what is open, who is working on it, and what we have learned.
 2. **Claim an experiment or replicate one.** Choose one model from the coverage table, define the controls, and run the comparison on Kaggle, our first [accepted execution method](EVIDENCE.md#propose-an-execution-evidence-method).
