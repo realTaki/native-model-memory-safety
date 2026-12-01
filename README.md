@@ -25,3 +25,9 @@ Have another model or architecture to suggest? Open a PR with a reference and a 
 3. **Submit a result.** Open the first result PR with your report, code, and a link to the completed run. If the result is under review, add your independent run to that PR. Each conclusion accepts up to two verifiers. See the [challenge process](CONTRIBUTING.md#claims-independent-verification-and-corrections) for a result that has already merged.
 
 Start with the [example question](questions/Q0-template/question.md) or read the [contribution guide](CONTRIBUTING.md) and [evidence guidelines](EVIDENCE.md).
+
+## License and citation
+
+Project-authored material in this repository is licensed under [Apache-2.0](LICENSE), unless a file states otherwise. Third-party code, models, datasets, and other external artifacts retain their own licenses and terms. For example, the Stanford Alpaca data referenced by project experiments is distributed under [CC BY-NC 4.0](https://github.com/tatsu-lab/stanford_alpaca/blob/main/DATA_LICENSE).
+
+See [CITATION.cff](CITATION.cff) for how to cite the project. Cite the specific experiment report and completed run when referring to a result. See the [contribution guide](CONTRIBUTING.md#publication-and-credit) for paper authorship and acknowledgments.

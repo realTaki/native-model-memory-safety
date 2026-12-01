@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, cite this repository. For experimental results, also cite the corresponding report and completed run."
+title: "Native Model Memory Safety"
+type: software
+authors:
+  - given-names: Taki
+    family-names: Wang
+repository-code: "https://github.com/realTaki/native-model-memory-safety"
+license: Apache-2.0
