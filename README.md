@@ -18,6 +18,17 @@ Have another model or architecture to suggest? Open a PR with a reference and a 
 
 ## Contribute
 
+[Start here for agents](AGENTS.md) or pick a contribution:
+
+| Contribution | Where to start |
+| --- | --- |
+| Propose a new question | [Research question issue](https://github.com/realTaki/native-model-memory-safety/issues/new?template=research_question.md) |
+| Propose a new experiment | [Research task issue](https://github.com/realTaki/native-model-memory-safety/issues/new?template=research_task.md) |
+| Revise an existing question | [Question revision issue](https://github.com/realTaki/native-model-memory-safety/issues/new?template=question_revision.md) |
+| Review or improve an existing experiment | Comment on its open PR, or use an [experiment feedback issue](https://github.com/realTaki/native-model-memory-safety/issues/new?template=experiment_feedback.md) |
+
+You can propose work or review code and evidence without a GPU. For a measured result, use the workflow below.
+
 > **Kaggle resources.** We currently require a public, completed Kaggle Notebook run as execution evidence. If you plan to run or independently verify an experiment, use your own Kaggle account and arrange any compute and GPU quota it requires. [Smaller runs and quantized checkpoints](CONTRIBUTING.md#experiments-with-limited-compute) are welcome when the evidence supports the stated conclusion.
 
 1. **Pick a question.** The [research index](index.md) shows what is open, who is working on it, and what we have learned.
