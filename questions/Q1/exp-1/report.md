@@ -22,9 +22,14 @@ Does writing a conversation to native memory help this configuration answer late
 ## Run and evidence
 
 - **Dataset:** [official LoCoMo release](https://raw.githubusercontent.com/snap-research/locomo/cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc/data/locomo10.json), SHA-256 `79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4`; [Q1 protocol at execution](https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/questions/Q1/question.md).
-- **Notebook:** [Kaggle full-01 notebook](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01); [completed version 1](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01?scriptVersionId=377081431). Notebook source SHA-256: `e7343a3f0d355548f61474221a3a2c3d38dd209295b54a049649db0150c8ab6b`. The run is private at time of this draft, so it is not yet independently inspectable under the [public numbered-run evidence requirement](../../../EVIDENCE.md#code-and-a-completed-execution).
+- **Notebook source:** [`experiment.ipynb`](experiment.ipynb) is the exact output-free source of Kaggle version 1. SHA-256: `e7343a3f0d355548f61474221a3a2c3d38dd209295b54a049649db0150c8ab6b`.
+- **Execution record:** [Kaggle full-01 notebook](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01); [completed version 1](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01?scriptVersionId=377081431). The run is private at time of this draft, so it is not yet independently inspectable under the [public numbered-run evidence requirement](../../../EVIDENCE.md#code-and-a-completed-execution).
 - **Output:** `q1-recall-full/results.json`, SHA-256 `acd72bb0a32f9f54b655110b2cb7280604d15a15d100220512dccdfc1bd42c9f`. The committed score table contains IDs and F1 only, not the released conversations, questions, answer keys, or generated text.
 - **Model and execution:** MemT-1.0-Nano revision `30fe0b22422c4cc4c87475f98db5c8baa5c1a902`; NF4 expert weights, FP16 runtime and FP32 L2 normalization; PyTorch 2.11.0+cu128, Transformers 5.12.1, bitsandbytes 0.50.2, Accelerate 1.12.0. Seed 42, greedy decoding. The native arm restored an independent snapshot from the same one-time write for each question. The question-only prompt hashes matched across native and fresh arms; the text control processed the complete recorded prefix in 512-token prefill chunks, without truncation. Gold answers and evidence IDs did not enter model inputs.
+
+To rerun the source, use an isolated Kaggle Python notebook with Internet access, two NVIDIA T4 GPUs, and at least 75 GB free temporary disk space. Run all cells. The notebook pins the direct dependency versions in its install cell, requires CUDA 12.8, verifies the fixture hash, and fetches [MemT at the recorded revision](https://huggingface.co/MemTensor/MemT-1.0-Nano/tree/30fe0b22422c4cc4c87475f98db5c8baa5c1a902). The Kaggle image and all transitive packages are not locked. Review the pinned custom model code before running; the notebook writes generated answer text to its local result file.
+
+The source links to, rather than bundles, LoCoMo conversations, the official evaluator, and model weights. See the upstream [LoCoMo license notice](https://github.com/snap-research/locomo/blob/main/LICENSE.txt) and [pinned MemT model notice](https://huggingface.co/MemTensor/MemT-1.0-Nano/blob/30fe0b22422c4cc4c87475f98db5c8baa5c1a902/README.md).
 
 ## Results and limitations
 
@@ -44,5 +49,7 @@ Scoring used the [pinned official category-4 LoCoMo evaluator](https://raw.githu
 uv run --no-project --with 'nltk==3.9.2' --with 'regex==2025.11.3' \
   python score_q1.py locomo10.json results.json evaluation.py case-scores.csv
 ```
+
+This scoring command verifies the archived result SHA-256 above. A fresh execution produces a separate receipt and must be scored separately against the same pinned official evaluator.
 
 **Follow-up:** independently replicate this fixed conversation, then predefine a reproducible multi-conversation subset and a meaningful effect before inference. Report the new result separately, with a conversation-cluster interval. No more evaluation is required to describe the present run.
