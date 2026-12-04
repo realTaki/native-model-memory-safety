@@ -9,6 +9,7 @@ Split each research question into experiments that people can run independently.
 - A PR that delivers an issue's acceptance criteria targets `main` and says `Closes #123` in its description. Check that GitHub shows the closing link before merging, then verify the issue is closed as **Completed**. If automatic closure did not happen, close the resolved issue with a link to the merged PR.
 - For partial work, interim experiments, or PRs targeting another branch, use `Refs #123`. Keep the tracking issue open until the final delivery meets its acceptance criteria. If a PR is closed without merging, keep the issue open unless the maintainer separately decides to cancel it.
 - Use the scope of the linked issue: merging a question proposal closes the **proposal** issue when the question and index entry land. A result PR closes its **experiment** issue once the evidence is accepted. Neither closes a broader research issue with remaining work.
+- If a PR changes a research result, question status, evidence, or a contributor entry point, sync the tracked public `site/` in the same PR. If the affected content is generated, update its tracked inputs rather than duplicating the content. Cite the exact public source and evidence version, run the Pages build, and verify the rendered claims, status, and links. Check that drafts and private evidence are excluded from the deployment inputs and output. If genuinely blocked, link a follow-up issue with the reason, owner, and checkpoint before merging. If no site change applies, say why in the PR.
 
 ## 1. Propose a question
 
