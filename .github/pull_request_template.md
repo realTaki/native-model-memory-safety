@@ -6,6 +6,14 @@
 
 <!-- What was actually checked? For experiments, link the completed run and report. -->
 
+## Public site sync
+
+<!-- Choose one: Synced, Blocked (linked follow-up), or Not applicable (why).
+For affected results, question status, evidence, or contributor entry points, update tracked
+site/ or its tracked build inputs in this PR. Link the exact public sources, record the
+Pages build and output checks, and verify that no draft or private evidence is included.
+For a genuine blocker, link an issue with the reason, owner, and checkpoint. -->
+
 ## Issue
 
 <!-- Replace this comment with “Closes #123” if merging into main fully resolves the issue.
