@@ -1,4 +1,4 @@
-"""Apply the pinned LoCoMo category-4 evaluator; output IDs/scores, no source text."""
+"""Apply the pinned LoCoMo category-4 evaluator to saved predictions."""
 import ast
 import contextlib
 import csv
