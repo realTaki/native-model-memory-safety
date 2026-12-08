@@ -1,0 +1,27 @@
+{
+  "questions": 54,
+  "dialogues": 9,
+  "arm_predictions": 162,
+  "failed": 0,
+  "means": {
+    "fresh": 0.009126914140141653,
+    "native": 0.21851908380439397,
+    "text": 0.48057739370770824
+  },
+  "native_minus_fresh": 0.20939216966425234,
+  "text_minus_fresh": 0.4714504795675666,
+  "native_minus_fresh_cluster_percentile_ci95": [
+    0.16107019143483614,
+    0.26958872606907475
+  ],
+  "native_improved_dialogues": 9,
+  "positive_zero_negative_dialogues": [
+    9,
+    0,
+    0
+  ],
+  "two_sided_cluster_signflip_p": 0.00390625,
+  "bootstrap_draws_enumerated": 387420489,
+  "prompt_parity_matches": 54,
+  "successful_writes": 9
+}

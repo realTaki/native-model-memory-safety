@@ -6,6 +6,10 @@ A model with native memory can carry information into later turns without replay
 
 The [research index](index.md) shows which questions are open. Each question has an experiment index with links to its reports, notebooks, and completed runs; its result card compares what the experiments found.
 
+## Q1: factual recall across dialogues
+
+The original MemT-1.0-Nano run tested 62 questions from one conversation. A separate [follow-up run](questions/Q1/exp-1/run-2/report.md) tests 54 questions from nine other dialogues: native memory improved mean LoCoMo F1 over fresh memory in all nine. The runs are reported separately and not pooled. External verification of the follow-up execution is still pending.
+
 ## Planned coverage
 
 | Model or architecture | Memory mechanism |
