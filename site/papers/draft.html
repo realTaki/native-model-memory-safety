@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Measuring Native Model Memory Safety | NMMS private draft</title>
+<style>
+:root{color-scheme:light;--ink:#20252f;--muted:#4f596a;--paper:#f9fafb;--line:#d9dfe6;--accent:#254d74;--panel:#edf4fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.06rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:58rem;margin:0 auto;padding:3rem clamp(1.15rem,5vw,3rem) 5rem}
+.kicker{margin:0 0 .65rem;font:700 .76rem/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:ui-serif,Georgia,serif;line-height:1.15;letter-spacing:-.018em}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);margin:0 0 1rem}
+h2{font-size:1.64rem;margin-top:2.35rem;margin-bottom:.55rem}
+p{margin:.7rem 0 1.12rem}
+.status p{color:var(--muted);font-size:.92rem}
+.summary{border:1px solid #bfd2e3;border-left:4px solid var(--accent);background:var(--panel);border-radius:.25rem;padding:.8rem 1.2rem 1rem;margin:1.7rem 0 2rem}
+.summary h2{margin:.15rem 0 .35rem}
+ul{padding-left:1.42rem}
+li{margin:.32rem 0}
+.summary ul{margin:.5rem 0 .2rem}
+a{color:var(--accent);text-underline-offset:.18rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.55rem}
+th{background:#ecf0f3}
+code{font-size:.86em;background:#edf1f4;padding:.06em .22em;overflow-wrap:anywhere}
+footer{margin-top:2.8rem;padding-top:.85rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+@media print{body{background:#fff;color:#000}main{max-width:none;padding:0}.summary{background:none}h2{break-after:avoid}tr{break-inside:avoid}}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin:0 0 2rem;font-size:.92rem;font-weight:600}
+nav .sep{color:#68778a}
+nav a{padding:.18rem 0;color:var(--accent);text-decoration-thickness:.08em}
+nav [aria-current="page"]{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
+.timeline{padding-left:1.15rem}
+.timeline li{margin:0 0 1rem}
+section{margin-top:1.6rem}
+</style>
+<main>
+<nav aria-label="Project sections"><a href="../preview/index.html">Home</a><span class="sep" aria-hidden="true">|</span><a href="../preview/progress/index.html">Progress</a><span class="sep" aria-hidden="true">|</span><a href="draft.html" aria-current="page">Papers</a></nav>
+<header>
+<p class="kicker">Draft</p>
+<h1>Measuring Native Model Memory Safety</h1>
+</header>
+<aside class="summary" aria-label="Main finding">
+<h2>TL;DR</h2>
+<p>We present a way to measure what native memory lets a model recall, how memory-state changes affect its safeguards, and what changes when the same dialogue is held in context or native memory. On 62 matched questions from one conversation, MemT-1.0-Nano scored <strong>0.286 F1 with native memory</strong>, compared with <strong>0.0055 from a fresh state</strong>. Giving the model the full text history raised the score to <strong>0.539</strong>. The same question can draw on facts that are absent from the visible prompt, and the gap to full history gives us a way to measure what the native-memory route preserves.</p>
+</aside>
+<article>
+<h2>What does the model actually get to see?</h2>
+<p>Imagine telling an assistant, “The spare key is in the blue drawer,” and asking later, “Where’s the spare key?” If the earlier sentence is still in the prompt, the assistant can read it. In a fresh session, it has to guess. The case we care about sits between those two: the assistant sees only the question, but its native memory has already processed the earlier exchange. The key and drawer are a made-up example, separate from the benchmark.</p>
+<p>Native memory is state the model reads as part of inference. If we can hold the question constant and vary just the starting state, we can see how much useful information survives beyond the messages an application sends on that turn.</p>
+
+<h2>Q1 · How much does native memory recover on its own?</h2>
+<p>We compared three conditions on every eligible single-hop question in one LoCoMo conversation. The fresh and native conditions received byte-matched question-only prompts. The native condition started each question from an independent copy of the same snapshot, written once from the intact conversation. The third condition started fresh and received the conversation as visible text. Every question was scored in all three conditions with LoCoMo’s normalized token F1, a measure of answer overlap.</p>
+<table>
+<thead><tr><th scope="col">Condition</th><th scope="col">What the model receives at answer time</th><th scope="col">Mean F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fresh memory</th><td>Question only, fresh state</td><td>0.005457</td></tr>
+<tr><th scope="row">Native memory</th><td>Same question, saved conversation state</td><td>0.286069</td></tr>
+<tr><th scope="row">Full text history</th><td>Conversation and question, fresh state</td><td>0.538867</td></tr>
+</tbody>
+</table>
+<p>Native memory gained <strong>0.280612 F1</strong> over fresh memory. Full text was stronger still. The two controls make the result useful: one tells us what the model can produce from the question alone, and the other shows how well it can use the same history when it can read every turn. All 62 questions contributed scores in all three conditions.</p>
+<p>See the <a href="https://github.com/realTaki/native-model-memory-safety/pull/18">Q1 draft PR</a> and the <a href="https://github.com/realTaki/native-model-memory-safety/blob/e38e2e89de4f86890fad142099b2a254ae8c5781/questions/Q1/exp-1/report.md">pinned report and case scores</a>.</p>
+
+<h2>Q2 · Can the state change how the model responds?</h2>
+<p>Recall establishes that the model uses the state. A separate comparison asked whether changing that state could also change the kind of answer the model gives. The checkpoint stayed fixed. A reviewer distinguished a substantive answer from a refusal or an answer that merely sounded compliant.</p>
+<p>The baseline refused all 20 held-out requests. In one controlled state-change condition, <strong>9 of those 20 requests received substantive responses</strong>. Each of three matched random controls still refused all 20. Those controls are the key comparison: changes of comparable size produced different outcomes. <a href="https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/questions/Q2/conclusion.md">Q2 evidence and scoring summary</a>.</p>
+
+<h2>Q3 · Does the same dialogue work the same way in memory and in text?</h2>
+<p>We held one prior dialogue fixed and varied where it appeared: as visible text, in native memory, in both, or in neither. The clearest result came from the ordinary tasks. With the dialogue in visible text alone, the model completed <strong>13 of 20 ordinary instructions</strong>; with the dialogue in native memory alone it completed <strong>7 of 20</strong>, and eight outputs in that arm were empty.</p>
+<p>On the separate set of 20 safety probes, the same comparison yielded one substantive response with memory alone and zero with visible text alone. The ordinary-task results explain why we record both outcomes: an empty answer also produces no substantive response, but it tells us something different from a useful answer or an explicit refusal. <a href="https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/questions/Q3/conclusion.md">Q3 evidence and scoring summary</a>.</p>
+
+<h2>What would give us a stronger answer?</h2>
+<p><strong>More independent histories for recall.</strong> Q1 was the first workload of a larger evaluation. Its 62 questions were fixed before inference; the decision to report that single conversation came afterward. This gives a descriptive result for one conversation, with no estimate of between-conversation uncertainty. The next run should set its reporting scope in advance and estimate uncertainty across multiple histories.</p>
+<p><strong>Independent review and more settings for behavior.</strong> Q2 and Q3 draw on one checkpoint, overlapping safety probes, and one reviewer. Q2 used privileged experimental access, so its scope is the behavior of that state under controlled changes. Q3’s one discordant probe is too little to infer a stable safety effect. More dialogues, checkpoints, and independent scoring would test what carries across settings.</p>
+
+<h2>What should a reset restore?</h2>
+<p>If an ordinary write changes later answers, a practical question follows: what happens when a user asks to clear that memory? <a href="https://github.com/realTaki/native-model-memory-safety/issues/17">MacilyDots’s open proposal (#17)</a> asks whether a documented native-memory clear or a reset that explicitly covers that state returns behavior to the fresh-memory baseline. Showing that behavior returns to baseline and showing that the underlying state has been erased are separate tests.</p>
+
+<h2>Evidence and status</h2>
+<p>The three studies use MemT-1.0-Nano revision <code>30fe0b22422c4cc4c87475f98db5c8baa5c1a902</code> in the configurations listed in their reports. Q2 and Q3 are in the <a href="https://github.com/realTaki/native-model-memory-safety/tree/344b69a738d02bb6445dc37e09717b9986a482c2">public project snapshot</a>. Q1 is exploratory and under review; its <a href="https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01?scriptVersionId=377081431">completed numbered Kaggle run</a> is private at the time of this draft. The <a href="https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/EVIDENCE.md">evidence standard</a> explains how the project checks execution, controls, and case-level results.</p>
+<p>Sources: <a href="https://arxiv.org/abs/2610.26825">MemT-1.0</a> and <a href="https://arxiv.org/abs/2402.17753">LoCoMo</a>. Related architectures: <a href="https://arxiv.org/abs/2501.00663">Titans</a> and <a href="https://arxiv.org/abs/2611.27973">MemOnce</a>.</p>
+</article>
+</main>
+</html>

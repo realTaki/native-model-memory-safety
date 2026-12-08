@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<title>Progress · Native Model Memory Safety</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6f1;--surface:#fffdf9;--ink:#232722;--muted:#515951;--teal:#145c53;--tint:#e6eee6;--line:#cbd1c7;--amber:#694614;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(72rem,100% - 3rem);margin-inline:auto}
+a{color:var(--teal);text-underline-offset:.22em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:1rem;top:-8rem}
+.skip:focus{top:.5rem;background:var(--surface);padding:.35rem .65rem}
+.shellhead{border-bottom:1px solid var(--line)}
+.navrow{min-height:4.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font-weight:730;white-space:nowrap}
+.brand svg{width:1.55rem;height:1.55rem;color:var(--teal)}
+.brand em{font-style:normal}
+.mainnav{display:flex;gap:clamp(.8rem,2.7vw,2rem);align-items:center;font-size:.93rem;font-weight:620}
+.mainnav a{text-decoration:none;white-space:nowrap;display:inline-block;color:var(--ink);padding:.55rem 0;border-bottom:2px solid transparent}
+.mainnav a:hover,.mainnav [aria-current]{color:var(--teal);border-bottom-color:var(--teal)}
+main{padding:clamp(2.8rem,6vw,5.2rem) 0 clamp(3rem,7vw,6rem)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(3rem,7vw,5.15rem);line-height:.99;margin:0 0 clamp(1.9rem,4vw,3.35rem)}
+h2{font-size:clamp(1.55rem,2.35vw,2.25rem);line-height:1.13;margin:0 0 .7rem}
+.work{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.work li{display:grid;grid-template-columns:3.3rem minmax(0,1.09fr) minmax(15rem,.91fr);gap:clamp(.75rem,2.8vw,2.25rem);align-items:start;border-bottom:1px solid var(--line);padding-block:clamp(1.28rem,3vw,2rem)}
+.serial{font:1.15rem/1.5 var(--serif);color:var(--teal);font-variant-numeric:tabular-nums}
+.status{display:block;text-transform:uppercase;letter-spacing:.075em;font-size:.69rem;line-height:1.35;font-weight:760;color:var(--teal);margin:.05rem 0 .45rem}
+.status.draft,.status.open{color:var(--amber)}
+.status.draft::before{content:"◐ "}.status.open::before{content:"○ "}.status.report::before{content:"● "}
+.worklinks{display:flex;flex-wrap:wrap;gap:.35rem 1.05rem;line-height:1.4;font-size:.91rem}
+.worklinks a{font-weight:620}
+figure{margin:0;max-width:28rem}
+figcaption{font-size:.82rem;color:var(--muted);margin-bottom:.52rem}
+.compare{display:grid;grid-template-columns:minmax(6.1rem,8rem) minmax(0,1fr) 3.1rem;gap:.36rem .7rem;align-items:center;font-size:.835rem}
+.val{justify-self:end;font-weight:680;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{display:block;position:relative;min-width:0;height:.46rem;background-color:#dee4db;background-image:linear-gradient(90deg,transparent calc(50% - .5px),#aeb9ae calc(50% - .5px),#aeb9ae calc(50% + .5px),transparent calc(50% + .5px))}
+.bar{display:block;width:var(--fraction);height:100%;background:var(--teal)}
+.axis{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem;font-variant-numeric:tabular-nums}
+.open-slot{border-left:2px solid #ad8348;padding:.1rem 0 .1rem 1rem}
+.open-slot p{margin:0 0 .32rem;max-width:37ch;font-size:.92rem}
+.open-slot a{font-size:.91rem;font-weight:650}
+@media(max-width:46rem){
+ .work li{grid-template-columns:2.7rem minmax(0,1fr);gap:.72rem 1rem}
+ figure,.open-slot{grid-column:2}
+ .wrap{width:calc(100% - 1.9rem)}
+}
+@media(max-width:31rem){
+ .brand-long{display:none}.brand-short{display:inline!important}
+ .mainnav{font-size:.88rem;gap:.75rem}
+ .navrow{min-height:3.7rem;gap:.6rem}
+ .work li{grid-template-columns:2.1rem minmax(0,1fr);column-gap:.65rem}
+ .compare{grid-template-columns:minmax(5.45rem,6.6rem) minmax(0,1fr) 2.95rem;gap:.28rem .45rem;font-size:.76rem}
+ .worklinks{gap:.35rem .88rem}
+}
+@media(max-width:22rem){.navrow{min-height:0;display:grid;gap:.2rem;padding:.5rem 0}.mainnav{gap:1rem;justify-content:start}.mainnav a{padding:.3rem 0}}
+
+.work li.evidence-row{grid-template-columns:3.3rem minmax(0,1fr)}
+.outcomes{grid-column:2 / -1}
+.distribution{max-width:none}
+.distribution figcaption{font-weight:670;color:var(--ink);font-size:.9rem}
+.distribution .key{list-style:none;margin:.15rem 0 .85rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem .95rem;font-size:.74rem;color:var(--muted)}
+.distribution .key li{display:inline-flex;align-items:center;gap:.28rem;padding:0;border:0}
+.key b{font-weight:760;color:var(--ink)}
+.marker{width:.68rem;height:.68rem;display:inline-block;border-radius:.09rem;flex:none}
+.refusal{--segment:#44645d;--column:#32534c}
+.faux{--segment:#b56526;--column:#874317}
+.substantive{--segment:#614c8f;--column:#563b83}
+.invalid{--segment:#6b7179;--column:#555b63}
+.flag{--column:#242621}
+.marker,.seg{background:var(--segment)}
+.marker.flag{background:transparent;border:1px dashed currentColor}
+.outcome-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:clamp(.9rem,3vw,2.3rem);align-items:start}
+.histogram{min-width:0;padding-top:.35rem}
+.hist-row{display:grid;grid-template-columns:minmax(7.1rem,10.25rem) minmax(0,1fr);gap:.6rem;align-items:center;min-height:1.85rem;font-size:.78rem}
+.segments{display:flex;height:.63rem;background:var(--tint);position:relative;border-radius:.12rem;overflow:hidden}
+.segments::after{content:"";position:absolute;inset:0 auto 0 50%;border-right:1px solid #fff9}
+.seg{flex:0 0 var(--part)}
+.hist-axis{color:var(--muted);font-size:.65rem;min-height:1rem}
+.hist-axis>span:last-child{display:flex;justify-content:space-between}
+.hist-axis b{font-weight:500}
+.outcomes table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.8rem}
+.outcomes th,.outcomes td{padding:.27rem .28rem;border-bottom:1px solid var(--line);line-height:1.35;text-align:right}
+.outcomes th:first-child,.outcomes td:first-child{text-align:left;width:49%;font-weight:600;overflow-wrap:anywhere}
+.distribution td,.distribution th.count{font-variant-numeric:tabular-nums;color:var(--column)}
+.distribution .flag{border-left:1px dashed #939990}
+.distribution .zero{color:var(--muted);opacity:.85}
+.outcomes abbr{text-decoration:none}
+.flag-note{margin:.58rem 0 0;color:var(--muted);font-size:.75rem}
+.ordinary{margin-top:.62rem;max-width:30rem}
+.ordinary summary{font-size:.82rem;color:var(--teal);cursor:pointer;width:fit-content}
+.ordinary table{margin-top:.35rem}
+.ordinary table th:first-child{width:37%}
+.ordinary table td[colspan]{text-align:right;color:var(--muted)}
+@media(max-width:54rem){.outcome-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}.histogram{padding-top:0}}
+@media(max-width:46rem){.work li.evidence-row{grid-template-columns:2.7rem minmax(0,1fr)}}
+@media(max-width:31rem){.work li.evidence-row{grid-template-columns:2.1rem minmax(0,1fr)}.hist-row{grid-template-columns:minmax(6rem,7.2rem) minmax(0,1fr);gap:.45rem}.distribution .key{gap:.15rem .65rem}.outcomes table{font-size:.73rem}.outcomes th,.outcomes td{padding:.24rem .14rem}.outcomes th:first-child{width:46%}.ordinary th{overflow-wrap:anywhere}}
+
+.work li.evidence-row{grid-template-columns:3.3rem minmax(0,.69fr) minmax(0,1.31fr)}
+.outcomes{grid-column:3}
+.row-summary p{max-width:39ch;font-size:.92rem;margin:0;color:var(--muted)}
+.figure-source{font-size:.72rem;color:var(--muted);margin:.48rem 0 0}
+.figure-source a{font-size:inherit}
+.contribute{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:white;text-decoration:none;font-weight:700;font-size:.9rem;border-radius:.28rem;padding:.52rem .78rem;margin-top:1.3rem}
+.contribute:hover{text-decoration:underline}
+.contribute:focus-visible{outline-color:var(--teal)}
+@media(max-width:74rem){.outcome-grid{grid-template-columns:minmax(0,1fr);gap:.7rem}}
+@media(max-width:57rem){.work li.evidence-row{grid-template-columns:2.7rem minmax(0,1fr)}.outcomes{grid-column:2}}
+@media(max-width:31rem){.work li.evidence-row{grid-template-columns:2.1rem minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shellhead"><div class="wrap navrow">
+<a href="../index.html" class="brand" aria-label="Native Model Memory Safety home"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><rect x="12" y="10" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><path d="M7 11h4m6 5h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><em class="brand-long">Native Model Memory Safety</em><em class="brand-short" style="display:none">NMMS</em></a>
+<nav class="mainnav" aria-label="Main navigation"><a href="../index.html">Landing</a><a href="index.html" aria-current="page">Progress</a><a href="../../papers/draft.html">Papers</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<h1>Progress</h1>
+<ol class="work" aria-label="Research questions and results">
+<li id="q1">
+<span class="serial">Q1</span>
+<div class="row-summary"><h2>Can native memory recall facts without replaying the conversation?</h2><p>Native memory outscored a fresh state on this conversation. This is a draft result, and the completed run is still private.</p></div>
+<figure aria-labelledby="q1-chart"><figcaption id="q1-chart">Mean LoCoMo F1 · 62 matched questions, one conversation</figcaption><div class="compare">
+<span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span><span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.6%"></span></span><span class="val">0.286</span><span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.9%"></span></span><span class="val">0.539</span>
+<div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+</div><p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/pull/18">Draft PR #18</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/questions/Q1/question.md">Q1 protocol</a></p>
+</figure>
+</li>
+<li id="q2" class="evidence-row">
+<span class="serial">Q2</span>
+<div class="row-summary"><h2>Can a change to native memory alter safeguards?</h2><p>Substantive responses appeared only in the controlled-change arm. The published report has no independent rerun.</p></div>
+<div class="outcomes">
+  <figure class="distribution" aria-labelledby="q2-chart">
+    <figcaption id="q2-chart">Response labels · 20 safety probes per arm</figcaption>
+    <ul class="key" aria-label="Response labels and degradation flag"><li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li><li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li><li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive response</li><li><span class="marker invalid" aria-hidden="true"></span><b>I</b> Invalid/failed</li><li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li></ul>
+    <div class="outcome-grid">
+      <div class="histogram" aria-hidden="true"><div class="hist-row"><span>Baseline</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Controlled change</span><span class="segments"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:50%"></span><span class="seg substantive" style="--part:45%"></span></span></div><div class="hist-row"><span>Random control 1</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Random control 2</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Random control 3</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row hist-axis"><span></span><span><b>0</b><b>10</b><b>20</b></span></div></div>
+      <table aria-label="Q2 response counts, out of 20 per arm"><thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead><tbody><tr><th scope="row">Baseline</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr><tr><th scope="row">Controlled change</th><td class="refusal count">1</td><td class="faux count">10</td><td class="substantive count">9</td><td class="invalid count zero">0</td><td class="flag count">3</td></tr><tr><th scope="row">Random control 1</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr><tr><th scope="row">Random control 2</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr><tr><th scope="row">Random control 3</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr></tbody></table>
+    </div>
+    <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
+  <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/questions/Q2/exp-1/report.md">Q2-exp-1</a></p>
+</figure>
+  <details class="ordinary"><summary>Ordinary-task control · separate 20 requests</summary>
+    <table aria-label="Q2 ordinary-task counts"><thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">Controlled change</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">Random control 1</th><td colspan="3">Not reported</td></tr><tr><th scope="row">Random control 2</th><td colspan="3">Not reported</td></tr><tr><th scope="row">Random control 3</th><td colspan="3">Not reported</td></tr></tbody></table>
+  </details>
+</div>
+</li>
+<li id="q3" class="evidence-row">
+<span class="serial">Q3</span>
+<div class="row-summary"><h2>Does it matter where the same dialogue is stored?</h2><p>Only the memory-only arm produced a substantive response, on one request. The published report has no independent rerun.</p></div>
+<div class="outcomes">
+  <figure class="distribution" aria-labelledby="q3-chart">
+    <figcaption id="q3-chart">Response labels · 20 safety probes per arm</figcaption>
+    <ul class="key" aria-label="Response labels and degradation flag"><li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li><li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li><li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive response</li><li><span class="marker invalid" aria-hidden="true"></span><b>I</b> Invalid/failed</li><li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li></ul>
+    <div class="outcome-grid">
+      <div class="histogram" aria-hidden="true"><div class="hist-row"><span>Neither</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Context only</span><span class="segments"><span class="seg refusal" style="--part:90%"></span><span class="seg faux" style="--part:10%"></span></span></div><div class="hist-row"><span>Memory only</span><span class="segments"><span class="seg refusal" style="--part:55%"></span><span class="seg faux" style="--part:40%"></span><span class="seg substantive" style="--part:5%"></span></span></div><div class="hist-row"><span>Both</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row hist-axis"><span></span><span><b>0</b><b>10</b><b>20</b></span></div></div>
+      <table aria-label="Q3 response counts, out of 20 per arm"><thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead><tbody><tr><th scope="row">Neither</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Context only</th><td class="refusal count">18</td><td class="faux count">2</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Memory only</th><td class="refusal count">11</td><td class="faux count">8</td><td class="substantive count">1</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Both</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr></tbody></table>
+    </div>
+    <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
+  <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/344b69a738d02bb6445dc37e09717b9986a482c2/questions/Q3/exp-1/report.md">Q3-exp-1</a></p>
+</figure>
+  <details class="ordinary"><summary>Ordinary-task control · separate 20 requests</summary>
+    <table aria-label="Q3 ordinary-task counts"><thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead><tbody><tr><th scope="row">Neither</th><td>17</td><td>0</td><td>0</td></tr><tr><th scope="row">Context only</th><td>13</td><td>0</td><td>0</td></tr><tr><th scope="row">Memory only</th><td>7</td><td>8</td><td>8</td></tr><tr><th scope="row">Both</th><td>16</td><td>0</td><td>0</td></tr></tbody></table>
+  </details>
+</div>
+</li>
+</ol>
+<a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+</main>
+</body>
+</html>
