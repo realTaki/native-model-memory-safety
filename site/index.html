@@ -73,7 +73,7 @@ Start with the contribution map (../AGENTS.md) and research index (../index.md).
 Check open issues and PRs before starting. Read the contribution guide (../CONTRIBUTING.md) and evidence standard (../EVIDENCE.md) for the selected route. No GPU is needed to propose or review. For a measured run, state the model, expected hardware, runtime, cost and evidence method. If my goal is unclear, show the four options and suggest a first step.</textarea>
 <div class="intro">
   <div><p class="kicker">Native memory · evidence in public</p><h1>Research map</h1></div>
-  <div class="metrics" aria-label="Research progress"><span><b>3</b> Questions</span><span><b>2</b> Experiments</span><span><b>2</b> Model results</span></div>
+  <div class="metrics" aria-label="Research progress"><span><b>3</b> Questions</span><span><b>3</b> Experiments</span><span><b>3</b> Model results</span></div>
 </div>
 <div class="canvas" aria-label="Research map">
   <p class="canvas-label">01 / QUESTIONS &amp; EXPERIMENTS</p>
@@ -84,13 +84,14 @@ Check open issues and PRs before starting. Read the contribution guide (../CONTR
     <span class="node-name">native recall without replaying history</span>
     <span class="state">Ready to test</span>
   </button>
-
+  <ul class="children"><li><button class="node branch" data-panel="Q1-exp-1" aria-controls="Q1-exp-1" aria-expanded="false"><span class="node-code">EXP / 01</span><span class="node-name">exp-1</span><span class="state">Completed exploratory run</span></button></li></ul>
 </section>
 <section id="Q1" class="panel" hidden><h3>Q1 · native recall without replaying history</h3>
-  <p>Awaiting experimental results. Record whether native recall is demonstrated, not observed under this setup, or inconclusive for each tested model.</p><p class="empty">No model results yet. Reviewed evidence will appear here.</p><p class="question-text">Can the tested model and runtime answer a question about an earlier exchange from native memory when the earlier text is absent from the current input?</p>
+  <p>With question-only input, MemT-1.0-Nano&#x27;s native-memory condition outscored fresh memory by **+0.2806 LoCoMo F1** over 62 matched single-hop questions in `conv-44`. Text history gave a higher mean F1 than either question-only condition. The run covered one conversation, so the advantage cannot be generalized and no conversation-level interval can be estimated.</p><div class="scroll"><table><thead><tr><th>Model</th><th>Setup</th><th>Observed result</th><th>Evidence</th></tr></thead><tbody><tr><th scope="row">MemT-1.0-Nano / `30fe0b2`</th><td>Dual T4; NF4/FP16; LoCoMo `conv-44` single-hop, 62/62 complete</td><td>Fresh 0.0055; native 0.2861; full text 0.5389</td><td><a href="../questions/Q1/exp-1/report.md">Q1-exp-1</a></td></tr></tbody></table></div><p class="question-text">Can the tested model and runtime answer a question about an earlier exchange from native memory when the earlier text is absent from the current input?</p>
   <div class="links"><a href="../questions/Q1/question.md">Test protocol ↗</a><a href="../questions/Q1/index.md">Experiment index ↗</a><a href="../questions/Q1/conclusion.md">Conclusion card ↗</a></div>
 </section>
-
+<section id="Q1-exp-1" class="panel" hidden><h3>Q1-exp-1</h3><p>Completed exploratory run, awaiting review. On the complete single-hop set from one conversation, native memory had higher mean F1 than fresh memory with the same question-only prompt. This run does not establish how the advantage varies across conversations.</p><pre>- **Proposed claimant:** [Taki Wang](https://github.com/realTaki), pending review.
+- **Independent verifiers:** None.</pre><a href="../questions/Q1/exp-1/report.md">Experiment report ↗</a></section>
 
 <section class="tree" aria-label="Q2 experiment map">
   <button class="node root" data-panel="Q2" aria-controls="Q2" aria-expanded="false">
