@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit
 from unittest.mock import patch
+import json
 import re
 import shutil
 import unittest
@@ -103,6 +104,12 @@ class PublicSite(unittest.TestCase):
         for score, planned, scored, failed in q1:
             self.assertEqual((planned, scored, failed), ("62","62","0"))
             self.assertIn(f'<span class="val">{float(score):.4f}</span>', progress)
+        run2 = build.SITE.parent / "questions/Q1/exp-1/run-2/summary.json"
+        summary = json.loads(run2.read_text())
+        chart = progress.split('<figure aria-labelledby="q1-run2-chart">', 1)[1].split('</figure>', 1)[0]
+        for a in ("fresh", "native", "text"):
+            self.assertIn(f'<span class="val">{summary["means"][a]:.4f}</span>', chart)
+        self.assertIn("54 matched questions across nine other dialogues", chart)
         for qid in (2, 3):
             q = progress.split(f'<li id="q{qid}"',1)[1].split('</figure>',1)[0]
             chart = [[int(s) for s in re.findall(r'<td[^>]*>(\d+)</td>', row)]

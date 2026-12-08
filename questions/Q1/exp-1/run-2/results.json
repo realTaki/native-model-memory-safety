@@ -1,0 +1,6817 @@
+{
+  "experiment": "Q1-exp-1/run-2",
+  "model_revision": "30fe0b22422c4cc4c87475f98db5c8baa5c1a902",
+  "seed": 42,
+  "python": "3.13.16",
+  "done": true,
+  "started_at_utc": "2026-12-08T18:20:57Z",
+  "protocol_commit": "344b69a738d02bb6445dc37e09717b9986a482c2",
+  "locomo_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "condition_order": [
+    "fresh",
+    "native",
+    "text"
+  ],
+  "planned_questions": 54,
+  "planned_rows": 162,
+  "arms": [
+    {
+      "sample_id": "conv-26",
+      "qa_index": 85,
+      "arm": "fresh",
+      "input_tokens": 44,
+      "prompt_sha256": "861fe871a16ac98d2f949bd35fabc4c1e2b173e42762f575f4f12def17e59944",
+      "restore_s": 1.740000016070553e-06,
+      "prefill_chunk_lengths": [
+        44
+      ],
+      "status": "ok",
+      "generation_total_s": 3.4627617570001803,
+      "prefill_s": 2.4349158719999195,
+      "decode_plus_overhead_s": 1.0278458850002608,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.4632998910001334,
+      "peak_allocated_gib": [
+        11.182151317596436,
+        11.181723594665527
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 85,
+      "arm": "native",
+      "input_tokens": 44,
+      "prompt_sha256": "861fe871a16ac98d2f949bd35fabc4c1e2b173e42762f575f4f12def17e59944",
+      "restore_s": 0.011438704999818583,
+      "prefill_chunk_lengths": [
+        44
+      ],
+      "status": "ok",
+      "generation_total_s": 4.055721088000155,
+      "prefill_s": 1.9442502409999634,
+      "decode_plus_overhead_s": 2.1114708470001915,
+      "output_tokens": 11,
+      "prediction": "Caroline plans to go camping with her family.",
+      "seconds": 4.067508963999899,
+      "peak_allocated_gib": [
+        11.201682567596436,
+        11.201254844665527
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 85,
+      "arm": "text",
+      "input_tokens": 17362,
+      "prompt_sha256": "76c2371dc9791465241dc233e57dbb98d431d059eb04bce1a9d0ec6ff21a7528",
+      "restore_s": 1.2790001164830755e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        466
+      ],
+      "status": "ok",
+      "generation_total_s": 144.97808830199983,
+      "prefill_s": 128.61772818000054,
+      "decode_plus_overhead_s": 16.360360121999292,
+      "output_tokens": 56,
+      "prediction": "Caroline does not have specific plans for the summer mentioned in the conversation. The conversations take place from May to October 2023, and while Melanie mentions planning a camping trip for the summer, Caroline's focus is on adoption, counseling, and LGBTQ+ advocacy.",
+      "seconds": 144.97853559400005,
+      "peak_allocated_gib": [
+        12.193978786468506,
+        12.192139625549316
+      ],
+      "peak_reserved_gib": [
+        12.28515625,
+        12.3046875
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 96,
+      "arm": "fresh",
+      "input_tokens": 49,
+      "prompt_sha256": "7067573fb541a97d88891cbb642c21e7a924772c7d3342c8fa0b586d37cacec5",
+      "restore_s": 9.509999472356867e-07,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 7.6308110209999995,
+      "prefill_s": 2.522630136999851,
+      "decode_plus_overhead_s": 5.108180884000149,
+      "output_tokens": 26,
+      "prediction": "I do not know. The provided context does not mention a person named Caroline or her interests in counseling and mental health services.",
+      "seconds": 7.631160229999978,
+      "peak_allocated_gib": [
+        11.182441711425781,
+        11.181994915008545
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 96,
+      "arm": "native",
+      "input_tokens": 49,
+      "prompt_sha256": "7067573fb541a97d88891cbb642c21e7a924772c7d3342c8fa0b586d37cacec5",
+      "restore_s": 0.01183046899996043,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 6.159019189999981,
+      "prefill_s": 2.060276407999936,
+      "decode_plus_overhead_s": 4.098742782000045,
+      "output_tokens": 20,
+      "prediction": "Caroline is interested in pursuing counseling and mental health services specifically focused on helping **trans people**.",
+      "seconds": 6.171185002000129,
+      "peak_allocated_gib": [
+        11.201972961425781,
+        11.201526165008545
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 96,
+      "arm": "text",
+      "input_tokens": 17367,
+      "prompt_sha256": "ccfb8ab27b0004c13314331ceb0ecf60778c2305a747b864a676bc2436fbf4b4",
+      "restore_s": 1.3399999261309858e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        471
+      ],
+      "status": "ok",
+      "generation_total_s": 134.30446807999988,
+      "prefill_s": 128.33837661900088,
+      "decode_plus_overhead_s": 5.966091460998996,
+      "output_tokens": 21,
+      "prediction": "Caroline is interested in working with transgender people, helping them accept themselves and supporting their mental health.",
+      "seconds": 134.3048753239998,
+      "peak_allocated_gib": [
+        12.192201614379883,
+        12.190363883972168
+      ],
+      "peak_reserved_gib": [
+        12.28515625,
+        12.3046875
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 99,
+      "arm": "fresh",
+      "input_tokens": 42,
+      "prompt_sha256": "d542a1b760d90c26a7193eda08c651ee43d22997446df0ebdfbe2d824655d3f8",
+      "restore_s": 1.5559999155811965e-06,
+      "prefill_chunk_lengths": [
+        42
+      ],
+      "status": "ok",
+      "generation_total_s": 14.971313049000173,
+      "prefill_s": 2.37982703900002,
+      "decode_plus_overhead_s": 12.591486010000153,
+      "output_tokens": 63,
+      "prediction": "I do not know which specific \"Caroline\" you are referring to, as this name is common in literature, film, and real life (e.g., Caroline Kennedy, Caroline Bingley, or characters in various TV shows). Please provide more context, such as the full name or the source material.",
+      "seconds": 14.971812747000058,
+      "peak_allocated_gib": [
+        11.182036876678467,
+        11.18161678314209
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 99,
+      "arm": "native",
+      "input_tokens": 42,
+      "prompt_sha256": "d542a1b760d90c26a7193eda08c651ee43d22997446df0ebdfbe2d824655d3f8",
+      "restore_s": 0.011510305999991033,
+      "prefill_chunk_lengths": [
+        42
+      ],
+      "status": "ok",
+      "generation_total_s": 13.831468565000023,
+      "prefill_s": 1.9950683009999466,
+      "decode_plus_overhead_s": 11.836400264000076,
+      "output_tokens": 57,
+      "prediction": "Caroline was motivated to pursue counseling because of her own personal journey and the support she received from friends, family, and mentors. She wants to help others who are going through similar struggles, particularly transgender individuals, by providing the same guidance, love, and support that helped her.",
+      "seconds": 13.843381574999967,
+      "peak_allocated_gib": [
+        11.201568126678467,
+        11.20114803314209
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 99,
+      "arm": "text",
+      "input_tokens": 17360,
+      "prompt_sha256": "eacd19fa7e3bfb220d93ccff9ded665701e0a73dec35db3b7c741c18f9eef77e",
+      "restore_s": 1.6009998944355175e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        464
+      ],
+      "status": "ok",
+      "generation_total_s": 145.68898843600005,
+      "prefill_s": 128.08085229999915,
+      "decode_plus_overhead_s": 17.608136136000894,
+      "output_tokens": 60,
+      "prediction": "Caroline was motivated to pursue counseling by her own personal journey and the significant impact that counseling and support groups had on her life. She wants to help others, particularly transgender individuals, navigate similar challenges and find self-acceptance, using her experience to create a safe and supportive environment for them.",
+      "seconds": 145.689417048,
+      "peak_allocated_gib": [
+        12.19409704208374,
+        12.19225788116455
+      ],
+      "peak_reserved_gib": [
+        12.28515625,
+        12.3046875
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 110,
+      "arm": "fresh",
+      "input_tokens": 48,
+      "prompt_sha256": "d56eb5781ebd4f2b3e4739c677b7b2dc413bd5d3dfc325d3dd04389136480e8d",
+      "restore_s": 1.2919999790028669e-06,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 3.6272259630000008,
+      "prefill_s": 2.6193633359998785,
+      "decode_plus_overhead_s": 1.0078626270001223,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.6275027970000338,
+      "peak_allocated_gib": [
+        11.182381629943848,
+        11.181938648223877
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 110,
+      "arm": "native",
+      "input_tokens": 48,
+      "prompt_sha256": "d56eb5781ebd4f2b3e4739c677b7b2dc413bd5d3dfc325d3dd04389136480e8d",
+      "restore_s": 0.012618611999869245,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 5.240043201000162,
+      "prefill_s": 2.0945317869998235,
+      "decode_plus_overhead_s": 3.145511414000339,
+      "output_tokens": 16,
+      "prediction": "Mel and her kids made a **calamari bowl** with clay.",
+      "seconds": 5.252997282000024,
+      "peak_allocated_gib": [
+        11.201912879943848,
+        11.201469898223877
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 110,
+      "arm": "text",
+      "input_tokens": 17366,
+      "prompt_sha256": "a7dd0ba27c63298549788980e42ecc8285a5f957f7a36238c97c2abf07e5fd97",
+      "restore_s": 1.5719999737484613e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        470
+      ],
+      "status": "ok",
+      "generation_total_s": 130.82392962599988,
+      "prefill_s": 126.69126449799978,
+      "decode_plus_overhead_s": 4.132665128000099,
+      "output_tokens": 15,
+      "prediction": "Mel and her kids made a cup with a dog face on it.",
+      "seconds": 130.82430303499996,
+      "peak_allocated_gib": [
+        12.191787242889404,
+        12.18994951248169
+      ],
+      "peak_reserved_gib": [
+        12.28515625,
+        12.3046875
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 113,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "1e24ad441674e76e6facab6f9eeeb24ca971b9c8e04a30df701c5cded1f17a89",
+      "restore_s": 9.76000137598021e-07,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 14.302172488999986,
+      "prefill_s": 2.490315460999909,
+      "decode_plus_overhead_s": 11.811857028000077,
+      "output_tokens": 60,
+      "prediction": "I do not know. This question likely refers to a specific scene from a book, movie, or TV show (such as *The Baby-Sitters Club*, *Little Women*, or a specific episode of a series), but without knowing the specific source material, I cannot provide the factual answer.",
+      "seconds": 14.30257761200005,
+      "peak_allocated_gib": [
+        11.182267189025879,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 113,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "1e24ad441674e76e6facab6f9eeeb24ca971b9c8e04a30df701c5cded1f17a89",
+      "restore_s": 0.011500192000085008,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 5.777645628000073,
+      "prefill_s": 2.061404786000139,
+      "decode_plus_overhead_s": 3.7162408419999338,
+      "output_tokens": 19,
+      "prediction": "Caroline saw how much work goes into making a difference for kids who need a home.",
+      "seconds": 5.7894769750000705,
+      "peak_allocated_gib": [
+        11.201798439025879,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 113,
+      "arm": "text",
+      "input_tokens": 17364,
+      "prompt_sha256": "96d0c9f2a788d99d1eb241518588d93e561f81bb4ed3d5401e9bcc4e361963b6",
+      "restore_s": 1.362000148219522e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        468
+      ],
+      "status": "ok",
+      "generation_total_s": 130.8932132980001,
+      "prefill_s": 126.13230905600108,
+      "decode_plus_overhead_s": 4.760904241999015,
+      "output_tokens": 17,
+      "prediction": "Caroline saw many people who wanted to create loving homes for children in need.",
+      "seconds": 130.89357072100006,
+      "peak_allocated_gib": [
+        12.191787242889404,
+        12.18994951248169
+      ],
+      "peak_reserved_gib": [
+        12.28515625,
+        12.3046875
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 117,
+      "arm": "fresh",
+      "input_tokens": 47,
+      "prompt_sha256": "5939791c8c0aa63deeccd442250aee89f167945aff03d0e226a98b6b5dd956d3",
+      "restore_s": 9.049999789567664e-07,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 3.41227621500002,
+      "prefill_s": 2.4303050680000524,
+      "decode_plus_overhead_s": 0.9819711469999675,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.412578338000003,
+      "peak_allocated_gib": [
+        11.182324409484863,
+        11.181885242462158
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 117,
+      "arm": "native",
+      "input_tokens": 47,
+      "prompt_sha256": "5939791c8c0aa63deeccd442250aee89f167945aff03d0e226a98b6b5dd956d3",
+      "restore_s": 0.01133213799994337,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 4.527300548000085,
+      "prefill_s": 2.014384489999884,
+      "decode_plus_overhead_s": 2.512916058000201,
+      "output_tokens": 13,
+      "prediction": "Melanie goes to the beach with her kids every year.",
+      "seconds": 4.538945283999965,
+      "peak_allocated_gib": [
+        11.201855659484863,
+        11.201416492462158
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-26",
+      "qa_index": 117,
+      "arm": "text",
+      "input_tokens": 17365,
+      "prompt_sha256": "1bd48552c17dcb6c9f0939ca5fa86b55f6198c150cc6c31e8b82f9a6c3d66df8",
+      "restore_s": 1.4429999737330945e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        469
+      ],
+      "status": "ok",
+      "generation_total_s": 131.6673588780002,
+      "prefill_s": 127.19232378399943,
+      "decode_plus_overhead_s": 4.475035094000759,
+      "output_tokens": 16,
+      "prediction": "Melanie goes to the beach with her kids once or twice a year.",
+      "seconds": 131.66769776,
+      "peak_allocated_gib": [
+        12.191787242889404,
+        12.18994951248169
+      ],
+      "peak_reserved_gib": [
+        12.28515625,
+        12.3046875
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 4,
+      "arm": "fresh",
+      "input_tokens": 45,
+      "prompt_sha256": "8db607ebbd9cd55a5758bd7a7f035bd2b4fec05fd71eabf37208769b2bcb3521",
+      "restore_s": 1.1379997886251658e-06,
+      "prefill_chunk_lengths": [
+        45
+      ],
+      "status": "ok",
+      "generation_total_s": 3.436280852999971,
+      "prefill_s": 2.434412944000087,
+      "decode_plus_overhead_s": 1.001867908999884,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.4365722180000375,
+      "peak_allocated_gib": [
+        11.182148933410645,
+        11.18177843093872
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 4,
+      "arm": "native",
+      "input_tokens": 45,
+      "prompt_sha256": "8db607ebbd9cd55a5758bd7a7f035bd2b4fec05fd71eabf37208769b2bcb3521",
+      "restore_s": 0.01115768499994374,
+      "prefill_chunk_lengths": [
+        45
+      ],
+      "status": "ok",
+      "generation_total_s": 9.262597263000316,
+      "prefill_s": 1.961448252000082,
+      "decode_plus_overhead_s": 7.301149011000234,
+      "output_tokens": 36,
+      "prediction": "Jon decided to start his dance studio because he is passionate about dance and wants to share that passion with others. He also wanted to help people reach their full potential through dance.",
+      "seconds": 9.274143615999947,
+      "peak_allocated_gib": [
+        11.201680183410645,
+        11.20130968093872
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 4,
+      "arm": "text",
+      "input_tokens": 13273,
+      "prompt_sha256": "50b9485b09bbc4a77a4da43303fd8598f3f31144104ed0402279a23475650fda",
+      "restore_s": 1.2820000847568735e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        473
+      ],
+      "status": "ok",
+      "generation_total_s": 111.01703829899998,
+      "prefill_s": 96.25945033499875,
+      "decode_plus_overhead_s": 14.757587964001232,
+      "output_tokens": 55,
+      "prediction": "Jon decided to start his dance studio because he is passionate about dancing, views it as a source of joy and escape, and wants to share that passion with others by teaching them. Additionally, losing his job as a banker provided the push he needed to pursue this dream.",
+      "seconds": 111.01747848100013,
+      "peak_allocated_gib": [
+        11.951688289642334,
+        11.95006275177002
+      ],
+      "peak_reserved_gib": [
+        12.03125,
+        12.03125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 49,
+      "arm": "fresh",
+      "input_tokens": 47,
+      "prompt_sha256": "b2c8691d2ec1bbd1c28caf9be883e719a3350473d7a1923abb6e5d4f71b65330",
+      "restore_s": 8.960000741353724e-07,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 3.020979369000088,
+      "prefill_s": 2.018801926999913,
+      "decode_plus_overhead_s": 1.0021774420001748,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.0212910790000933,
+      "peak_allocated_gib": [
+        11.182263374328613,
+        11.181885242462158
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 49,
+      "arm": "native",
+      "input_tokens": 47,
+      "prompt_sha256": "b2c8691d2ec1bbd1c28caf9be883e719a3350473d7a1923abb6e5d4f71b65330",
+      "restore_s": 0.01143513700026233,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 6.78460089500004,
+      "prefill_s": 2.0104348859999845,
+      "decode_plus_overhead_s": 4.774166009000055,
+      "output_tokens": 24,
+      "prediction": "Gina wanted her customers to feel like they were in a \"special oasis\" and to feel \"cozy.\"",
+      "seconds": 6.796377948000099,
+      "peak_allocated_gib": [
+        11.201794624328613,
+        11.201416492462158
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 49,
+      "arm": "text",
+      "input_tokens": 13275,
+      "prompt_sha256": "1722739bfb0833b1738addc877daaf7fe5b52e11b04d8a3e8ae85e7d2162685a",
+      "restore_s": 1.3139997463440523e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        475
+      ],
+      "status": "ok",
+      "generation_total_s": 101.698011469,
+      "prefill_s": 96.22100216800027,
+      "decode_plus_overhead_s": 5.477009300999725,
+      "output_tokens": 21,
+      "prediction": "Gina wanted her customers to feel cozy, comfortable, and like they were in a cool oasis.",
+      "seconds": 101.69836924499987,
+      "peak_allocated_gib": [
+        11.949792861938477,
+        11.948168754577637
+      ],
+      "peak_reserved_gib": [
+        12.03125,
+        12.03125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 63,
+      "arm": "fresh",
+      "input_tokens": 57,
+      "prompt_sha256": "ba85fe60743fd88bb607adf6e307c29133f640c2e9fcdefc8f295c6f07fc018d",
+      "restore_s": 1.1880001693498343e-06,
+      "prefill_chunk_lengths": [
+        57
+      ],
+      "status": "ok",
+      "generation_total_s": 3.6230955320002067,
+      "prefill_s": 2.622205182000016,
+      "decode_plus_overhead_s": 1.0008903500001907,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.623378621000029,
+      "peak_allocated_gib": [
+        11.18284273147583,
+        11.182426452636719
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 63,
+      "arm": "native",
+      "input_tokens": 57,
+      "prompt_sha256": "ba85fe60743fd88bb607adf6e307c29133f640c2e9fcdefc8f295c6f07fc018d",
+      "restore_s": 0.011166107999997621,
+      "prefill_chunk_lengths": [
+        57
+      ],
+      "status": "ok",
+      "generation_total_s": 5.896855279000192,
+      "prefill_s": 2.1252037140002358,
+      "decode_plus_overhead_s": 3.7716515649999565,
+      "output_tokens": 19,
+      "prediction": "Gina was accepted for a part-time position in the fashion department of an international company.",
+      "seconds": 5.9083434170001965,
+      "peak_allocated_gib": [
+        11.20237398147583,
+        11.201957702636719
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 63,
+      "arm": "text",
+      "input_tokens": 13285,
+      "prompt_sha256": "580edcad58a4e03839cad1a3f3f43b6a01bec835a3ab135df9320a408da3324c",
+      "restore_s": 1.3969997780804988e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        485
+      ],
+      "status": "ok",
+      "generation_total_s": 99.04586209799982,
+      "prefill_s": 96.55196519100127,
+      "decode_plus_overhead_s": 2.4938969069985433,
+      "output_tokens": 10,
+      "prediction": "Gina got accepted for a fashion internship.",
+      "seconds": 99.046186132,
+      "peak_allocated_gib": [
+        11.94973373413086,
+        11.94810962677002
+      ],
+      "peak_reserved_gib": [
+        12.03125,
+        12.03125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 71,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "bfe25b6e54e1a52c6c782d44a488b558776764e36b8b370b2d20e6bc5d5e975a",
+      "restore_s": 9.350001164420974e-07,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 14.956310360000316,
+      "prefill_s": 1.9167212929996822,
+      "decode_plus_overhead_s": 13.039589067000634,
+      "output_tokens": 66,
+      "prediction": "I do not know. This question likely refers to a specific scene from a TV show, movie, or book (such as *Brooklyn Nine-Nine*, *How I Met Your Mother*, or a similar series involving characters named Gina and Jon), but without knowing the specific source material, I cannot provide the factual answer.",
+      "seconds": 14.956751236999935,
+      "peak_allocated_gib": [
+        11.182206153869629,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 71,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "bfe25b6e54e1a52c6c782d44a488b558776764e36b8b370b2d20e6bc5d5e975a",
+      "restore_s": 0.011702161999892269,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 55.19989407699995,
+      "prefill_s": 1.9324585499998648,
+      "decode_plus_overhead_s": 53.26743552700009,
+      "output_tokens": 256,
+      "prediction": "Gina does not describe the studio that Jon has opened. In the conversation, Jon mentions that he is **looking for** a place to open his dance studio (Session 1, Session 2, Session 3, Session 4, Session 5, Session 6, Session 7, Session 8, Session 9, Session 10, Session 11, Session 12, Session 13, Session 14, Session 15, Session 16, Session 17, Session 18, Session 19, Session 20, Session 21, Session 22, Session 23, Session 24, Session 25, Session 26, Session 27, Session 28, Session 29, Session 30, Session 31, Session 32, Session 33, Session 34, Session 35, Session 36, Session 37, Session 38, Session 39, Session 40, Session 41, Session 42, Session 43, Session 44, Session 45, Session 46, Session",
+      "seconds": 55.212098522999895,
+      "peak_allocated_gib": [
+        11.201737403869629,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.228515625,
+        11.228515625
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 71,
+      "arm": "text",
+      "input_tokens": 13274,
+      "prompt_sha256": "91ec0f601639dca2dbf600831ebf2fd1c819442a4052960a34d169dfcc500f9a",
+      "restore_s": 1.2749997040373273e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        474
+      ],
+      "status": "ok",
+      "generation_total_s": 98.81009455000003,
+      "prefill_s": 96.03534815200055,
+      "decode_plus_overhead_s": 2.774746397999479,
+      "output_tokens": 11,
+      "prediction": "Gina describes the studio as **amazing**.",
+      "seconds": 98.81052091999982,
+      "peak_allocated_gib": [
+        11.94914197921753,
+        11.94751787185669
+      ],
+      "peak_reserved_gib": [
+        12.03125,
+        12.03125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 72,
+      "arm": "fresh",
+      "input_tokens": 48,
+      "prompt_sha256": "5a0e572144179a41ac809f3521b838f68d5daa0a26a66a52d8ba83d0a00ca90d",
+      "restore_s": 1.1399997674743645e-06,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 2.989808391000224,
+      "prefill_s": 1.9899734309997257,
+      "decode_plus_overhead_s": 0.9998349600004985,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9901044429998365,
+      "peak_allocated_gib": [
+        11.182320594787598,
+        11.181938648223877
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 72,
+      "arm": "native",
+      "input_tokens": 48,
+      "prompt_sha256": "5a0e572144179a41ac809f3521b838f68d5daa0a26a66a52d8ba83d0a00ca90d",
+      "restore_s": 0.011431053000251268,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 4.890725277999991,
+      "prefill_s": 1.9724786540000423,
+      "decode_plus_overhead_s": 2.9182466239999485,
+      "output_tokens": 15,
+      "prediction": "Jon is excited and nervous about the opening night of his dance studio.",
+      "seconds": 4.90255596399993,
+      "peak_allocated_gib": [
+        11.201851844787598,
+        11.201469898223877
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 72,
+      "arm": "text",
+      "input_tokens": 13276,
+      "prompt_sha256": "e0aef54de82440e43cf6bea493563e7597abe8c720ff7e0dacca7cfffbcadce3",
+      "restore_s": 1.1180000001331791e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        476
+      ],
+      "status": "ok",
+      "generation_total_s": 106.10745839999981,
+      "prefill_s": 96.2084088079996,
+      "decode_plus_overhead_s": 9.89904959200021,
+      "output_tokens": 37,
+      "prediction": "Jon feels excited and ready to give his best effort. He describes the night as going to be \"awesome\" and wants to savor the good vibes and joy of the moment.",
+      "seconds": 106.10788433700009,
+      "peak_allocated_gib": [
+        11.950798988342285,
+        11.949174880981445
+      ],
+      "peak_reserved_gib": [
+        12.03125,
+        12.03125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 75,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "99e05658a53795ce8cb982fb637dfc0cb9cce3f951fd69cb32fb3ecfe1b68e3d",
+      "restore_s": 9.159998626273591e-07,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 13.319185981999908,
+      "prefill_s": 1.9518928790002974,
+      "decode_plus_overhead_s": 11.36729310299961,
+      "output_tokens": 57,
+      "prediction": "I do not know. This question likely refers to a specific scene from a TV show, movie, or book (such as *Brooklyn Nine-Nine*, *The Office*, or a similar series), but without knowing the specific source material, I cannot provide the exact quote.",
+      "seconds": 13.319604426999831,
+      "peak_allocated_gib": [
+        11.182206153869629,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 75,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "99e05658a53795ce8cb982fb637dfc0cb9cce3f951fd69cb32fb3ecfe1b68e3d",
+      "restore_s": 0.011231627000142907,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 9.188127866999821,
+      "prefill_s": 1.9215372100002241,
+      "decode_plus_overhead_s": 7.266590656999597,
+      "output_tokens": 36,
+      "prediction": "Gina says, \"Congrats on the grand opening! I'm so proud of you and your store. It's been a wild ride but you're making it happen!\"",
+      "seconds": 9.1997445840002,
+      "peak_allocated_gib": [
+        11.201737403869629,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "qa_index": 75,
+      "arm": "text",
+      "input_tokens": 13274,
+      "prompt_sha256": "f9d10ed6f27a2e293d927bd0870b915a84bd3ba1c99ec3677f56444c535457f2",
+      "restore_s": 1.466999947297154e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        474
+      ],
+      "status": "ok",
+      "generation_total_s": 106.87218146100031,
+      "prefill_s": 95.8512383089992,
+      "decode_plus_overhead_s": 11.02094315200111,
+      "output_tokens": 41,
+      "prediction": "Gina says, \"Congrats, Jon! The studio looks amazing. You've put a lot of work into this and I'm so pumped for the launch tomorrow. Don't miss a beat!\"",
+      "seconds": 106.87258984300024,
+      "peak_allocated_gib": [
+        11.950919151306152,
+        11.949293613433838
+      ],
+      "peak_reserved_gib": [
+        12.03125,
+        12.03125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 77,
+      "arm": "fresh",
+      "input_tokens": 48,
+      "prompt_sha256": "3785c737a56902e60a85f7fad76a666f5049ca9b3db026f3af30ded0887a3ead",
+      "restore_s": 1.4209999790182337e-06,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 6.911722630999975,
+      "prefill_s": 1.954473377999875,
+      "decode_plus_overhead_s": 4.9572492530001,
+      "output_tokens": 25,
+      "prediction": "I do not know. This question appears to refer to a specific story, context, or scenario that was not provided.",
+      "seconds": 6.912068825999995,
+      "peak_allocated_gib": [
+        11.182498931884766,
+        11.181938648223877
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 77,
+      "arm": "native",
+      "input_tokens": 48,
+      "prompt_sha256": "3785c737a56902e60a85f7fad76a666f5049ca9b3db026f3af30ded0887a3ead",
+      "restore_s": 0.01119914399987465,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 5.457409269999971,
+      "prefill_s": 1.9741693460000533,
+      "decode_plus_overhead_s": 3.4832399239999177,
+      "output_tokens": 18,
+      "prediction": "John's colleague, Rob, invited him to join a **beginner yoga class**.",
+      "seconds": 5.4689904219999335,
+      "peak_allocated_gib": [
+        11.202030181884766,
+        11.201469898223877
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 77,
+      "arm": "text",
+      "input_tokens": 25224,
+      "prompt_sha256": "12bc99a23360ac461ae07ab5192637dac6c344bc345267840a245595816deeac",
+      "restore_s": 1.1259999155299738e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        136
+      ],
+      "status": "ok",
+      "generation_total_s": 194.66014389600014,
+      "prefill_s": 189.46732341100278,
+      "decode_plus_overhead_s": 5.192820484997355,
+      "output_tokens": 16,
+      "prediction": "John's colleague, Rob, invited him to a beginner's yoga class.",
+      "seconds": 194.66054312899996,
+      "peak_allocated_gib": [
+        12.65735149383545,
+        12.655103206634521
+      ],
+      "peak_reserved_gib": [
+        12.775390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 99,
+      "arm": "fresh",
+      "input_tokens": 47,
+      "prompt_sha256": "4970282c10f8432a33ef278d2ae8c6639459747640bf35eabb0f66ea32d5e458",
+      "restore_s": 1.8119999367627315e-06,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9872820970003886,
+      "prefill_s": 1.9792474869996113,
+      "decode_plus_overhead_s": 1.0080346100007773,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9875722209999367,
+      "peak_allocated_gib": [
+        11.182441711425781,
+        11.181885242462158
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 99,
+      "arm": "native",
+      "input_tokens": 47,
+      "prompt_sha256": "4970282c10f8432a33ef278d2ae8c6639459747640bf35eabb0f66ea32d5e458",
+      "restore_s": 0.01145365699994727,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 5.777808984999865,
+      "prefill_s": 1.9555444779998652,
+      "decode_plus_overhead_s": 3.822264507,
+      "output_tokens": 19,
+      "prediction": "John and the veterans shared stories, had a good time, and made some memories together.",
+      "seconds": 5.789604190000318,
+      "peak_allocated_gib": [
+        11.201972961425781,
+        11.201416492462158
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 99,
+      "arm": "text",
+      "input_tokens": 25223,
+      "prompt_sha256": "1b194a3926000b91e716239a2c2b6c9079b4a426b9d9e66c586f92deb3b96b89",
+      "restore_s": 1.3150001905160025e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        135
+      ],
+      "status": "ok",
+      "generation_total_s": 193.78939290000017,
+      "prefill_s": 189.28658123200148,
+      "decode_plus_overhead_s": 4.502811667998685,
+      "output_tokens": 14,
+      "prediction": "They shared stories, made connections, and found camaraderie.",
+      "seconds": 193.7897785099999,
+      "peak_allocated_gib": [
+        12.657174110412598,
+        12.65492582321167
+      ],
+      "peak_reserved_gib": [
+        12.775390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 110,
+      "arm": "fresh",
+      "input_tokens": 53,
+      "prompt_sha256": "599c5c0061cf585c8dd723970a5e4e33424b27102291e04a53a828a463174354",
+      "restore_s": 1.2640002751140855e-06,
+      "prefill_chunk_lengths": [
+        53
+      ],
+      "status": "ok",
+      "generation_total_s": 3.592066364999937,
+      "prefill_s": 2.5704236770002353,
+      "decode_plus_overhead_s": 1.0216426879997016,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.592396354000357,
+      "peak_allocated_gib": [
+        11.182789325714111,
+        11.182209968566895
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 110,
+      "arm": "native",
+      "input_tokens": 53,
+      "prompt_sha256": "599c5c0061cf585c8dd723970a5e4e33424b27102291e04a53a828a463174354",
+      "restore_s": 0.01136287600002106,
+      "prefill_chunk_lengths": [
+        53
+      ],
+      "status": "ok",
+      "generation_total_s": 4.017626855999879,
+      "prefill_s": 2.110309509000217,
+      "decode_plus_overhead_s": 1.9073173469996618,
+      "output_tokens": 10,
+      "prediction": "Maria shared that she got promoted at work.",
+      "seconds": 4.029299762000392,
+      "peak_allocated_gib": [
+        11.202320575714111,
+        11.201741218566895
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 110,
+      "arm": "text",
+      "input_tokens": 25229,
+      "prompt_sha256": "3df5234578a21c77efbdb8c2d8fc5a02645d15c69076a4284117d77b159915c5",
+      "restore_s": 1.2999998943996616e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        141
+      ],
+      "status": "ok",
+      "generation_total_s": 191.39432878900016,
+      "prefill_s": 187.94241381300117,
+      "decode_plus_overhead_s": 3.4519149759989887,
+      "output_tokens": 11,
+      "prediction": "Maria shared that she joined a gym last week.",
+      "seconds": 191.39465993900012,
+      "peak_allocated_gib": [
+        12.65735149383545,
+        12.655103206634521
+      ],
+      "peak_reserved_gib": [
+        12.7734375,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 111,
+      "arm": "fresh",
+      "input_tokens": 49,
+      "prompt_sha256": "2d2becd598b5825b0d08b84e9ed53b9ad749a21b24763350e57c0981cae0814b",
+      "restore_s": 1.0020003173849545e-06,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9768910970001343,
+      "prefill_s": 1.982553156999984,
+      "decode_plus_overhead_s": 0.9943379400001504,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9771643180001774,
+      "peak_allocated_gib": [
+        11.1825590133667,
+        11.181994915008545
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 111,
+      "arm": "native",
+      "input_tokens": 49,
+      "prompt_sha256": "2d2becd598b5825b0d08b84e9ed53b9ad749a21b24763350e57c0981cae0814b",
+      "restore_s": 0.011354185000072903,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 5.419890514000144,
+      "prefill_s": 2.0687377609997384,
+      "decode_plus_overhead_s": 3.351152753000406,
+      "output_tokens": 17,
+      "prediction": "Maria has been trying **aerial yoga** to improve her strength and endurance.",
+      "seconds": 5.431560636000086,
+      "peak_allocated_gib": [
+        11.2020902633667,
+        11.201526165008545
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 111,
+      "arm": "text",
+      "input_tokens": 25225,
+      "prompt_sha256": "13e3252e5d115538061390b25b8ae0a8bb12c67830850bb9d7ad50a5b8f60a2a",
+      "restore_s": 1.244000031874748e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        137
+      ],
+      "status": "ok",
+      "generation_total_s": 192.08307440900035,
+      "prefill_s": 186.23817020300112,
+      "decode_plus_overhead_s": 5.844904205999228,
+      "output_tokens": 18,
+      "prediction": "Maria has been trying **kundalini yoga** to improve her strength and endurance.",
+      "seconds": 192.08347091999985,
+      "peak_allocated_gib": [
+        12.657529354095459,
+        12.655281066894531
+      ],
+      "peak_reserved_gib": [
+        12.7734375,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 114,
+      "arm": "fresh",
+      "input_tokens": 51,
+      "prompt_sha256": "090ef9d89b6381324eb0fd4a88c2255a0c7d5c79d3cda8a65a67f6dcd6aa27e9",
+      "restore_s": 1.5529999473073985e-06,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 16.59955311800013,
+      "prefill_s": 2.592199332999826,
+      "decode_plus_overhead_s": 14.007353785000305,
+      "output_tokens": 71,
+      "prediction": "I do not know. The question refers to a specific individual named \"John\" and a specific context (becoming an assistant manager) that is not provided. Without knowing which John (e.g., John Smith, a character in a book, a specific news story, or a case study) is being referred to, I cannot answer the question.",
+      "seconds": 16.600034372999744,
+      "peak_allocated_gib": [
+        11.182673454284668,
+        11.182101726531982
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 114,
+      "arm": "native",
+      "input_tokens": 51,
+      "prompt_sha256": "090ef9d89b6381324eb0fd4a88c2255a0c7d5c79d3cda8a65a67f6dcd6aa27e9",
+      "restore_s": 0.011993374000212498,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 12.29996287899985,
+      "prefill_s": 2.083965215000262,
+      "decode_plus_overhead_s": 10.215997663999588,
+      "output_tokens": 50,
+      "prediction": "John describes the support he received as \"really encouraging\" and says it was \"like a boost in the middle of the journey.\" He notes that his family was his biggest support, providing love, advice, and reminding him not to give up.",
+      "seconds": 12.312353148000057,
+      "peak_allocated_gib": [
+        11.202204704284668,
+        11.201632976531982
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 114,
+      "arm": "text",
+      "input_tokens": 25227,
+      "prompt_sha256": "729d4fe8be7707040deeae98e0e3adcf6ec6eee961efcc8187377de2d5466865",
+      "restore_s": 1.6059998415585142e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        139
+      ],
+      "status": "ok",
+      "generation_total_s": 201.26202666499967,
+      "prefill_s": 187.5013625430006,
+      "decode_plus_overhead_s": 13.76066412199907,
+      "output_tokens": 41,
+      "prediction": "John describes the support he received as coming from his family and friends, stating that they were there for him and believed in him, which helped him overcome self-doubt and persevere through challenges.",
+      "seconds": 201.26239586500014,
+      "peak_allocated_gib": [
+        12.659008979797363,
+        12.656760692596436
+      ],
+      "peak_reserved_gib": [
+        12.7734375,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 143,
+      "arm": "fresh",
+      "input_tokens": 59,
+      "prompt_sha256": "3e1098ed2213b72a7934ce760e4d76426d395b37bd9c0559a90797f00491f3b0",
+      "restore_s": 1.1100000847363845e-06,
+      "prefill_chunk_lengths": [
+        59
+      ],
+      "status": "ok",
+      "generation_total_s": 9.015751501000068,
+      "prefill_s": 2.715054332999898,
+      "decode_plus_overhead_s": 6.30069716800017,
+      "output_tokens": 32,
+      "prediction": "I do not know. This appears to be a reference to a specific fictional story, riddle, or personal anecdote not contained in general knowledge databases.",
+      "seconds": 9.016073966000022,
+      "peak_allocated_gib": [
+        11.183135509490967,
+        11.182533264160156
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 143,
+      "arm": "native",
+      "input_tokens": 59,
+      "prompt_sha256": "3e1098ed2213b72a7934ce760e4d76426d395b37bd9c0559a90797f00491f3b0",
+      "restore_s": 0.011508373999731702,
+      "prefill_chunk_lengths": [
+        59
+      ],
+      "status": "ok",
+      "generation_total_s": 3.6388435119997666,
+      "prefill_s": 2.1925727829998323,
+      "decode_plus_overhead_s": 1.4462707289999344,
+      "output_tokens": 8,
+      "prediction": "Maria's puppy is named Coco.",
+      "seconds": 3.6506451430000197,
+      "peak_allocated_gib": [
+        11.202666759490967,
+        11.202064514160156
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "qa_index": 143,
+      "arm": "text",
+      "input_tokens": 25235,
+      "prompt_sha256": "7f6a6de6806485f5278a44eddadb0079bbc986669aad5c06d48d7641523bda27",
+      "restore_s": 1.9529998098732904e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        147
+      ],
+      "status": "ok",
+      "generation_total_s": 189.15796072399962,
+      "prefill_s": 188.44507409299968,
+      "decode_plus_overhead_s": 0.7128866309999466,
+      "output_tokens": 3,
+      "prediction": "Coco",
+      "seconds": 189.15829266000037,
+      "peak_allocated_gib": [
+        12.657233238220215,
+        12.654984951019287
+      ],
+      "peak_reserved_gib": [
+        12.75390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 98,
+      "arm": "fresh",
+      "input_tokens": 43,
+      "prompt_sha256": "c756a45e1c44ad4d364b575ff73518983511132e5e1c833a8dc9a25531ea3ba5",
+      "restore_s": 1.2099999366910197e-06,
+      "prefill_chunk_lengths": [
+        43
+      ],
+      "status": "ok",
+      "generation_total_s": 11.527898948999791,
+      "prefill_s": 2.3864370709998184,
+      "decode_plus_overhead_s": 9.141461877999973,
+      "output_tokens": 46,
+      "prediction": "I do not know which specific \"Joanna\" you are referring to, as there are several notable figures with that name (e.g., Joanna Hogg, Joanna Lang, etc.). Please specify the full name or context.",
+      "seconds": 11.528279425000619,
+      "peak_allocated_gib": [
+        11.182162761688232,
+        11.181670188903809
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 98,
+      "arm": "native",
+      "input_tokens": 43,
+      "prompt_sha256": "c756a45e1c44ad4d364b575ff73518983511132e5e1c833a8dc9a25531ea3ba5",
+      "restore_s": 0.011520310999912908,
+      "prefill_chunk_lengths": [
+        43
+      ],
+      "status": "ok",
+      "generation_total_s": 4.718472381000538,
+      "prefill_s": 1.9391097099996841,
+      "decode_plus_overhead_s": 2.779362671000854,
+      "output_tokens": 14,
+      "prediction": "Joanna's first screenplay is a mix of drama and romance.",
+      "seconds": 4.7303240050005115,
+      "peak_allocated_gib": [
+        11.201694011688232,
+        11.201201438903809
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 98,
+      "arm": "text",
+      "input_tokens": 21991,
+      "prompt_sha256": "0ca83184b32ed39a1d5b34cbcffde97c2ace867e48a07eb372a287b9557ce6ae",
+      "restore_s": 1.3939998098067008e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        487
+      ],
+      "status": "ok",
+      "generation_total_s": 168.11312475700015,
+      "prefill_s": 163.86892444299792,
+      "decode_plus_overhead_s": 4.244200314002228,
+      "output_tokens": 14,
+      "prediction": "Joanna's first screenplay is a mix of drama and romance.",
+      "seconds": 168.11347469200064,
+      "peak_allocated_gib": [
+        12.465710163116455,
+        12.463632106781006
+      ],
+      "peak_reserved_gib": [
+        12.59765625,
+        12.578125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 117,
+      "arm": "fresh",
+      "input_tokens": 54,
+      "prompt_sha256": "a51825dc79e47bb30e7ac289ee5ffa4827661629564ba4ee7ef2c486d93d5f37",
+      "restore_s": 1.035999957821332e-06,
+      "prefill_chunk_lengths": [
+        54
+      ],
+      "status": "ok",
+      "generation_total_s": 3.64090855700033,
+      "prefill_s": 2.63572860900058,
+      "decode_plus_overhead_s": 1.0051799479997499,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.6411930029998985,
+      "peak_allocated_gib": [
+        11.182797908782959,
+        11.182263374328613
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 117,
+      "arm": "native",
+      "input_tokens": 54,
+      "prompt_sha256": "a51825dc79e47bb30e7ac289ee5ffa4827661629564ba4ee7ef2c486d93d5f37",
+      "restore_s": 0.011433624000346754,
+      "prefill_chunk_lengths": [
+        54
+      ],
+      "status": "ok",
+      "generation_total_s": 6.998219058999894,
+      "prefill_s": 2.1620597849996557,
+      "decode_plus_overhead_s": 4.836159274000238,
+      "output_tokens": 24,
+      "prediction": "Joanna used **chocolate and raspberry** filling in the cake she made in May 2022.",
+      "seconds": 7.010061312000289,
+      "peak_allocated_gib": [
+        11.202329158782959,
+        11.201794624328613
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 117,
+      "arm": "text",
+      "input_tokens": 22002,
+      "prompt_sha256": "0893fe9813057120d8290a71ce4114d4b43aeeaec38701aa385d81601eb094b2",
+      "restore_s": 1.0699995982577093e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        498
+      ],
+      "status": "ok",
+      "generation_total_s": 163.50853159399958,
+      "prefill_s": 162.50515635299598,
+      "decode_plus_overhead_s": 1.0033752410035959,
+      "output_tokens": 4,
+      "prediction": "Strawberry",
+      "seconds": 163.50887055899966,
+      "peak_allocated_gib": [
+        12.465769290924072,
+        12.463691234588623
+      ],
+      "peak_reserved_gib": [
+        12.59765625,
+        12.578125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 125,
+      "arm": "fresh",
+      "input_tokens": 53,
+      "prompt_sha256": "1ab4b5d27de38caad6384cfb3a7254a3a7f8dc3f586d9834e3bb97746f9767aa",
+      "restore_s": 1.0210005711996928e-06,
+      "prefill_chunk_lengths": [
+        53
+      ],
+      "status": "ok",
+      "generation_total_s": 3.0145282190005673,
+      "prefill_s": 2.0183261110005333,
+      "decode_plus_overhead_s": 0.9962021080000341,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.0148149960004957,
+      "peak_allocated_gib": [
+        11.182740688323975,
+        11.182209968566895
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 125,
+      "arm": "native",
+      "input_tokens": 53,
+      "prompt_sha256": "1ab4b5d27de38caad6384cfb3a7254a3a7f8dc3f586d9834e3bb97746f9767aa",
+      "restore_s": 0.011294185000224388,
+      "prefill_chunk_lengths": [
+        53
+      ],
+      "status": "ok",
+      "generation_total_s": 5.546605151000222,
+      "prefill_s": 2.047228119000465,
+      "decode_plus_overhead_s": 3.4993770319997566,
+      "output_tokens": 18,
+      "prediction": "Nate planned to invite some of his **tournament friends** to his gaming party.",
+      "seconds": 5.558353078000437,
+      "peak_allocated_gib": [
+        11.202271938323975,
+        11.201741218566895
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 125,
+      "arm": "text",
+      "input_tokens": 22001,
+      "prompt_sha256": "b56295dc0b7b0963af62ac8339f92e755dd5328caec98a03d51627c8da4f4184",
+      "restore_s": 1.1339998309267685e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        497
+      ],
+      "status": "ok",
+      "generation_total_s": 170.36069438999948,
+      "prefill_s": 163.53402404699864,
+      "decode_plus_overhead_s": 6.826670343000842,
+      "output_tokens": 22,
+      "prediction": "Nate planned to invite his tournament friends, as well as some old friends and teammates from other tournaments.",
+      "seconds": 170.3610399650006,
+      "peak_allocated_gib": [
+        12.466776847839355,
+        12.464697360992432
+      ],
+      "peak_reserved_gib": [
+        12.59765625,
+        12.59765625
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 186,
+      "arm": "fresh",
+      "input_tokens": 51,
+      "prompt_sha256": "758ba9cd4515e2e5d673a770dbb742a59ed374c9f1d4f40043f97beaabee1662",
+      "restore_s": 1.5920004443614744e-06,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 3.0253250139994634,
+      "prefill_s": 2.011298939999506,
+      "decode_plus_overhead_s": 1.0140260739999576,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.025715208999827,
+      "peak_allocated_gib": [
+        11.182624816894531,
+        11.182101726531982
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 186,
+      "arm": "native",
+      "input_tokens": 51,
+      "prompt_sha256": "758ba9cd4515e2e5d673a770dbb742a59ed374c9f1d4f40043f97beaabee1662",
+      "restore_s": 0.01143324299937376,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 6.4577901000002385,
+      "prefill_s": 2.069651210000302,
+      "decode_plus_overhead_s": 4.3881388899999365,
+      "output_tokens": 22,
+      "prediction": "Nate made **coconut milk ice cream** on 9 November, 2022.",
+      "seconds": 6.46954308399927,
+      "peak_allocated_gib": [
+        11.202156066894531,
+        11.201632976531982
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 186,
+      "arm": "text",
+      "input_tokens": 21999,
+      "prompt_sha256": "d0b2879e3f92b3f9f0d8f3f9653cb5f5c77b19ee3dd1f6fbd6fd00d882e03b79",
+      "restore_s": 1.180999788630288e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        495
+      ],
+      "status": "ok",
+      "generation_total_s": 166.21253222900032,
+      "prefill_s": 164.2017291619968,
+      "decode_plus_overhead_s": 2.0108030670035077,
+      "output_tokens": 7,
+      "prediction": "Homemade coconut ice cream.",
+      "seconds": 166.2129672000001,
+      "peak_allocated_gib": [
+        12.465769290924072,
+        12.463691234588623
+      ],
+      "peak_reserved_gib": [
+        12.59765625,
+        12.59765625
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 197,
+      "arm": "fresh",
+      "input_tokens": 44,
+      "prompt_sha256": "879c26bc60e11b20255e9c8ce191a0ecc8eae68c54a4d5ff148468f2e8252209",
+      "restore_s": 1.3860008039046079e-06,
+      "prefill_chunk_lengths": [
+        44
+      ],
+      "status": "ok",
+      "generation_total_s": 2.973236797000027,
+      "prefill_s": 1.9524517939998987,
+      "decode_plus_overhead_s": 1.0207850030001282,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9735086099999535,
+      "peak_allocated_gib": [
+        11.182219982147217,
+        11.181723594665527
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 197,
+      "arm": "native",
+      "input_tokens": 44,
+      "prompt_sha256": "879c26bc60e11b20255e9c8ce191a0ecc8eae68c54a4d5ff148468f2e8252209",
+      "restore_s": 0.011500026999783586,
+      "prefill_chunk_lengths": [
+        44
+      ],
+      "status": "ok",
+      "generation_total_s": 7.16829449099987,
+      "prefill_s": 1.912558125999567,
+      "decode_plus_overhead_s": 5.255736365000303,
+      "output_tokens": 26,
+      "prediction": "Nate loves that they are unique, peaceful, and low-maintenance. He also enjoys watching them and finds them calming.",
+      "seconds": 7.180178165000143,
+      "peak_allocated_gib": [
+        11.201751232147217,
+        11.201254844665527
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 197,
+      "arm": "text",
+      "input_tokens": 21992,
+      "prompt_sha256": "97ab9055c22be7121cab35e83491be2e15e8137b2822ef2b95aec173826bd14b",
+      "restore_s": 1.0720004866016097e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        488
+      ],
+      "status": "ok",
+      "generation_total_s": 170.81102763199942,
+      "prefill_s": 163.344310839002,
+      "decode_plus_overhead_s": 7.466716792997431,
+      "output_tokens": 24,
+      "prediction": "Nate loves that they make him feel calm and remind him to slow down and appreciate the small things in life.",
+      "seconds": 170.81143768899983,
+      "peak_allocated_gib": [
+        12.466361045837402,
+        12.464282989501953
+      ],
+      "peak_reserved_gib": [
+        12.59765625,
+        12.578125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 198,
+      "arm": "fresh",
+      "input_tokens": 56,
+      "prompt_sha256": "d4c14ca3d2823dc072b17e8064805926b59118a5960da5f6e9ed87c93a4efd45",
+      "restore_s": 1.621000592422206e-06,
+      "prefill_chunk_lengths": [
+        56
+      ],
+      "status": "ok",
+      "generation_total_s": 3.6288785890001236,
+      "prefill_s": 2.621064509000462,
+      "decode_plus_overhead_s": 1.0078140799996618,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.6291509740003676,
+      "peak_allocated_gib": [
+        11.182912349700928,
+        11.18237018585205
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 198,
+      "arm": "native",
+      "input_tokens": 56,
+      "prompt_sha256": "d4c14ca3d2823dc072b17e8064805926b59118a5960da5f6e9ed87c93a4efd45",
+      "restore_s": 0.011406577999878209,
+      "prefill_chunk_lengths": [
+        56
+      ],
+      "status": "ok",
+      "generation_total_s": 7.782429175999823,
+      "prefill_s": 2.1237771940004677,
+      "decode_plus_overhead_s": 5.6586519819993555,
+      "output_tokens": 28,
+      "prediction": "Nate shared a photo of a **coconut milk ice cream** (specifically a bowl of it with a spoon on top).",
+      "seconds": 7.794179005999467,
+      "peak_allocated_gib": [
+        11.202443599700928,
+        11.20190143585205
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "qa_index": 198,
+      "arm": "text",
+      "input_tokens": 22004,
+      "prompt_sha256": "3f40c3fd3def3c10e3eb061b6420e1d633328a2a5e760549f523ea34fad100b2",
+      "restore_s": 1.5099994925549254e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        500
+      ],
+      "status": "ok",
+      "generation_total_s": 168.3436626469993,
+      "prefill_s": 163.797096684998,
+      "decode_plus_overhead_s": 4.546565962001296,
+      "output_tokens": 15,
+      "prediction": "Nate shared a photo of colorful bowls of coconut milk ice cream.",
+      "seconds": 168.34399350700005,
+      "peak_allocated_gib": [
+        12.466540336608887,
+        12.464460849761963
+      ],
+      "peak_reserved_gib": [
+        12.59765625,
+        12.59765625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 80,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "0ebfc3c5f8bc461eebacf7b787bf0f55abddf8d4d6625f0b8eba5ad5975cb79d",
+      "restore_s": 1.2250002328073606e-06,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9093560629999047,
+      "prefill_s": 1.9189612740001394,
+      "decode_plus_overhead_s": 0.9903947889997653,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9096578489998137,
+      "peak_allocated_gib": [
+        11.182384490966797,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 80,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "0ebfc3c5f8bc461eebacf7b787bf0f55abddf8d4d6625f0b8eba5ad5975cb79d",
+      "restore_s": 0.011401461999412277,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 4.173956419000206,
+      "prefill_s": 1.9024603790003312,
+      "decode_plus_overhead_s": 2.2714960399998745,
+      "output_tokens": 12,
+      "prediction": "John is excited to have a game at **Seattle**.",
+      "seconds": 4.185657324999738,
+      "peak_allocated_gib": [
+        11.201915740966797,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 80,
+      "arm": "text",
+      "input_tokens": 25248,
+      "prompt_sha256": "5a39e8ef371159d996044a8a3a1aa040bef7ae9fe1ea56611f30353a07f0e992",
+      "restore_s": 1.2999998943996616e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        160
+      ],
+      "status": "ok",
+      "generation_total_s": 185.65345777900075,
+      "prefill_s": 185.29511540399926,
+      "decode_plus_overhead_s": 0.35834237500148447,
+      "output_tokens": 2,
+      "prediction": "Seattle",
+      "seconds": 185.65373224999985,
+      "peak_allocated_gib": [
+        12.657943725585938,
+        12.65569543838501
+      ],
+      "peak_reserved_gib": [
+        12.755859375,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 92,
+      "arm": "fresh",
+      "input_tokens": 52,
+      "prompt_sha256": "c15470caf8c57e1febc55e354e152c75ad80b5a72cf8eb9f973497c2ca84a8ad",
+      "restore_s": 1.142000655818265e-06,
+      "prefill_chunk_lengths": [
+        52
+      ],
+      "status": "ok",
+      "generation_total_s": 3.4746934040003907,
+      "prefill_s": 2.4763561139998274,
+      "decode_plus_overhead_s": 0.9983372900005634,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.474986816000637,
+      "peak_allocated_gib": [
+        11.182730674743652,
+        11.182155132293701
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 92,
+      "arm": "native",
+      "input_tokens": 52,
+      "prompt_sha256": "c15470caf8c57e1febc55e354e152c75ad80b5a72cf8eb9f973497c2ca84a8ad",
+      "restore_s": 0.011580844000491197,
+      "prefill_chunk_lengths": [
+        52
+      ],
+      "status": "ok",
+      "generation_total_s": 4.504042386000037,
+      "prefill_s": 2.055018055000801,
+      "decode_plus_overhead_s": 2.4490243309992366,
+      "output_tokens": 13,
+      "prediction": "John's teammates gave him a basketball autographed by them.",
+      "seconds": 4.5159341449998465,
+      "peak_allocated_gib": [
+        11.202261924743652,
+        11.201686382293701
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 92,
+      "arm": "text",
+      "input_tokens": 25254,
+      "prompt_sha256": "ebcf07b40c99cd6605a6825ed20b6b13d9ed02dc21ed5bac84b3c0b1858387dc",
+      "restore_s": 1.5249997886712663e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        166
+      ],
+      "status": "ok",
+      "generation_total_s": 189.37968284199997,
+      "prefill_s": 184.9040206540003,
+      "decode_plus_overhead_s": 4.47566218799966,
+      "output_tokens": 14,
+      "prediction": "John's teammates gave him a basketball with autographs on it.",
+      "seconds": 189.3800052709994,
+      "peak_allocated_gib": [
+        12.659008979797363,
+        12.656760692596436
+      ],
+      "peak_reserved_gib": [
+        12.75390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 148,
+      "arm": "fresh",
+      "input_tokens": 54,
+      "prompt_sha256": "3ee128bcd30cc65d0046f806d5b50ab6ed0333a5d76514f6d5fed427a1514fb4",
+      "restore_s": 1.0280000424245372e-06,
+      "prefill_chunk_lengths": [
+        54
+      ],
+      "status": "ok",
+      "generation_total_s": 3.0260796840002513,
+      "prefill_s": 2.026576125000247,
+      "decode_plus_overhead_s": 0.9995035590000043,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.0263511190005374,
+      "peak_allocated_gib": [
+        11.182846546173096,
+        11.182263374328613
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 148,
+      "arm": "native",
+      "input_tokens": 54,
+      "prompt_sha256": "3ee128bcd30cc65d0046f806d5b50ab6ed0333a5d76514f6d5fed427a1514fb4",
+      "restore_s": 0.011311127999761084,
+      "prefill_chunk_lengths": [
+        54
+      ],
+      "status": "ok",
+      "generation_total_s": 4.5640381459998025,
+      "prefill_s": 2.063865956999507,
+      "decode_plus_overhead_s": 2.5001721890002955,
+      "output_tokens": 13,
+      "prediction": "Tim has been playing the piano for just under a year.",
+      "seconds": 4.57562789900021,
+      "peak_allocated_gib": [
+        11.202377796173096,
+        11.201794624328613
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 148,
+      "arm": "text",
+      "input_tokens": 25256,
+      "prompt_sha256": "da8d3ad69aa40fea21a49703d59e124ec34e47f9c5847502b050873b56083f08",
+      "restore_s": 1.24100006360095e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        168
+      ],
+      "status": "ok",
+      "generation_total_s": 189.19219679199978,
+      "prefill_s": 185.40565969199906,
+      "decode_plus_overhead_s": 3.7865371000007144,
+      "output_tokens": 12,
+      "prediction": "Tim has been playing the piano for about four months.",
+      "seconds": 189.19256953900003,
+      "peak_allocated_gib": [
+        12.659008979797363,
+        12.656760692596436
+      ],
+      "peak_reserved_gib": [
+        12.75390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 152,
+      "arm": "fresh",
+      "input_tokens": 49,
+      "prompt_sha256": "cf18fe6f59d2a4fea57bf3357e144491bebb7ff8f3274fe8264aaa9d217b7ea1",
+      "restore_s": 1.0530002327868715e-06,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 15.503538191000189,
+      "prefill_s": 1.9295737800002826,
+      "decode_plus_overhead_s": 13.573964410999906,
+      "output_tokens": 70,
+      "prediction": "I do not know which specific \"John\" you are referring to, as there are many athletes named John (e.g., John Stockton, John Havlicek, John Starks) who have recorded career-highs in assists in basketball. If you can specify the athlete's last name or sport, I can provide a more accurate answer.",
+      "seconds": 15.50396237699988,
+      "peak_allocated_gib": [
+        11.1825590133667,
+        11.181994915008545
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 152,
+      "arm": "native",
+      "input_tokens": 49,
+      "prompt_sha256": "cf18fe6f59d2a4fea57bf3357e144491bebb7ff8f3274fe8264aaa9d217b7ea1",
+      "restore_s": 0.011476167000182613,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 4.857889695000267,
+      "prefill_s": 1.9458532210001067,
+      "decode_plus_overhead_s": 2.9120364740001605,
+      "output_tokens": 15,
+      "prediction": "John had a career-high in assists in a **basketball game**.",
+      "seconds": 4.869680200000403,
+      "peak_allocated_gib": [
+        11.2020902633667,
+        11.201526165008545
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 152,
+      "arm": "text",
+      "input_tokens": 25251,
+      "prompt_sha256": "55ca35a05d2343a78f3ea9984a91c7e9c39b4cb5061ab74e5bfa983178cdc241",
+      "restore_s": 1.30099942907691e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        163
+      ],
+      "status": "ok",
+      "generation_total_s": 189.20172508799988,
+      "prefill_s": 184.1224336860014,
+      "decode_plus_overhead_s": 5.079291401998489,
+      "output_tokens": 16,
+      "prediction": "John had a career-high in assists in a big game against their rival.",
+      "seconds": 189.2021231359995,
+      "peak_allocated_gib": [
+        12.658949851989746,
+        12.656701564788818
+      ],
+      "peak_reserved_gib": [
+        12.75390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 153,
+      "arm": "fresh",
+      "input_tokens": 51,
+      "prompt_sha256": "125673ce73daffcc57fce3a422e0f7829fb823a8024a9d7cb8cb4534eebea019",
+      "restore_s": 1.2989994502277113e-06,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 11.109604335999393,
+      "prefill_s": 1.9558614260004106,
+      "decode_plus_overhead_s": 9.153742909998982,
+      "output_tokens": 47,
+      "prediction": "I do not know which specific \"John\" you are referring to (e.g., John Lennon, John F. Kennedy, John Wayne, a biblical figure, or a character from a specific book/movie). Please provide more context.",
+      "seconds": 11.109970247000092,
+      "peak_allocated_gib": [
+        11.182673454284668,
+        11.182101726531982
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 153,
+      "arm": "native",
+      "input_tokens": 51,
+      "prompt_sha256": "125673ce73daffcc57fce3a422e0f7829fb823a8024a9d7cb8cb4534eebea019",
+      "restore_s": 0.011507418000292091,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 5.08089773499978,
+      "prefill_s": 1.995105470999988,
+      "decode_plus_overhead_s": 3.0857922639997923,
+      "output_tokens": 16,
+      "prediction": "John used to escape to his favorite book and get lost in magical worlds.",
+      "seconds": 5.092759121999734,
+      "peak_allocated_gib": [
+        11.202204704284668,
+        11.201632976531982
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 153,
+      "arm": "text",
+      "input_tokens": 25253,
+      "prompt_sha256": "36117b62f77ab1d2ebe0c9dd9376d88e797bf904bc6df03ec9eebc4cb14e5201",
+      "restore_s": 1.237999640579801e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        165
+      ],
+      "status": "ok",
+      "generation_total_s": 188.00013877799938,
+      "prefill_s": 183.57350233700254,
+      "decode_plus_overhead_s": 4.426636440996845,
+      "output_tokens": 14,
+      "prediction": "John dealt with doubts and stress by practicing basketball outside for hours.",
+      "seconds": 188.00048135999987,
+      "peak_allocated_gib": [
+        12.658949851989746,
+        12.656701564788818
+      ],
+      "peak_reserved_gib": [
+        12.75390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 158,
+      "arm": "fresh",
+      "input_tokens": 49,
+      "prompt_sha256": "95a7d4b2abaec23fb93fcdf93348a7c5e8ec0a05fde8e39efb43c421a22d69d0",
+      "restore_s": 8.960005288827233e-07,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 7.810684346999551,
+      "prefill_s": 2.0342243320001216,
+      "decode_plus_overhead_s": 5.776460014999429,
+      "output_tokens": 30,
+      "prediction": "I do not know. The question refers to specific details about \"John's team\" and their training progress that are not provided in the context.",
+      "seconds": 7.810989886999778,
+      "peak_allocated_gib": [
+        11.1825590133667,
+        11.181994915008545
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 158,
+      "arm": "native",
+      "input_tokens": 49,
+      "prompt_sha256": "95a7d4b2abaec23fb93fcdf93348a7c5e8ec0a05fde8e39efb43c421a22d69d0",
+      "restore_s": 0.011390939999728289,
+      "prefill_chunk_lengths": [
+        49
+      ],
+      "status": "ok",
+      "generation_total_s": 5.677349399000377,
+      "prefill_s": 1.9706695810000383,
+      "decode_plus_overhead_s": 3.706679818000339,
+      "output_tokens": 19,
+      "prediction": "John's team has seen the most growth in **communication, bonding, and basketball skills**.",
+      "seconds": 5.689079164999384,
+      "peak_allocated_gib": [
+        11.2020902633667,
+        11.201526165008545
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "qa_index": 158,
+      "arm": "text",
+      "input_tokens": 25251,
+      "prompt_sha256": "7d4506083ccadedcec3fd8d4f4261d204e8ce54e1c4eaefac0f16f4f98470fbe",
+      "restore_s": 1.3019998732488602e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        163
+      ],
+      "status": "ok",
+      "generation_total_s": 184.73780366700066,
+      "prefill_s": 183.35732899400318,
+      "decode_plus_overhead_s": 1.3804746729974795,
+      "output_tokens": 5,
+      "prediction": "Communication and bonding.",
+      "seconds": 184.7381258810001,
+      "peak_allocated_gib": [
+        12.65829849243164,
+        12.656050205230713
+      ],
+      "peak_reserved_gib": [
+        12.75390625,
+        12.75390625
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 84,
+      "arm": "fresh",
+      "input_tokens": 48,
+      "prompt_sha256": "e73fdf3b43ea75ec82bb9a5ae9e4f285cf054f699470b94985305ad14adbbaa4",
+      "restore_s": 1.1039992386940867e-06,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9709945860004154,
+      "prefill_s": 1.9833035080000627,
+      "decode_plus_overhead_s": 0.9876910780003527,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9712732809994122,
+      "peak_allocated_gib": [
+        11.182469367980957,
+        11.181938648223877
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 84,
+      "arm": "native",
+      "input_tokens": 48,
+      "prompt_sha256": "e73fdf3b43ea75ec82bb9a5ae9e4f285cf054f699470b94985305ad14adbbaa4",
+      "restore_s": 0.011411284000132582,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 6.284434293000231,
+      "prefill_s": 1.9902647879998767,
+      "decode_plus_overhead_s": 4.2941695050003545,
+      "output_tokens": 22,
+      "prediction": "John was struggling with a **coding project** that involved **building a website for a local small business**.",
+      "seconds": 6.296157280999978,
+      "peak_allocated_gib": [
+        11.202000617980957,
+        11.201469898223877
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 84,
+      "arm": "text",
+      "input_tokens": 23247,
+      "prompt_sha256": "cdc4326da62a6ecbcdbecf642792a33a9c5e8bd957e131c0406b03a6e9c7c1e5",
+      "restore_s": 9.350005711894482e-07,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        207
+      ],
+      "status": "ok",
+      "generation_total_s": 181.15779726599976,
+      "prefill_s": 170.00062109199916,
+      "decode_plus_overhead_s": 11.157176174000597,
+      "output_tokens": 35,
+      "prediction": "John was struggling with a difficult assignment that involved **coding**. Specifically, he was trying to make a new **algorithm** work better but was stuck and not making progress.",
+      "seconds": 181.15836846100046,
+      "peak_allocated_gib": [
+        12.541359424591064,
+        12.539214611053467
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 98,
+      "arm": "fresh",
+      "input_tokens": 45,
+      "prompt_sha256": "1231012f88b2764d079b1159b7e48345a172ea2feee6ce97b68d77722a7b9406",
+      "restore_s": 1.0169997040065937e-06,
+      "prefill_chunk_lengths": [
+        45
+      ],
+      "status": "ok",
+      "generation_total_s": 2.773477164000724,
+      "prefill_s": 1.801979599000333,
+      "decode_plus_overhead_s": 0.9714975650003908,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.7737533299996358,
+      "peak_allocated_gib": [
+        11.182297706604004,
+        11.18177843093872
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 98,
+      "arm": "native",
+      "input_tokens": 45,
+      "prompt_sha256": "1231012f88b2764d079b1159b7e48345a172ea2feee6ce97b68d77722a7b9406",
+      "restore_s": 0.011283376000392309,
+      "prefill_chunk_lengths": [
+        45
+      ],
+      "status": "ok",
+      "generation_total_s": 5.05571826600044,
+      "prefill_s": 1.8328005230005147,
+      "decode_plus_overhead_s": 3.2229177429999254,
+      "output_tokens": 17,
+      "prediction": "According to James, Max is good at sitting still and not making a mess.",
+      "seconds": 5.0672872000004645,
+      "peak_allocated_gib": [
+        11.201828956604004,
+        11.20130968093872
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 98,
+      "arm": "text",
+      "input_tokens": 23244,
+      "prompt_sha256": "6cee40542c01cd1e035e0d014eaca02a643d56562c6195f96501f64a308c4569",
+      "restore_s": 1.068999154085759e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        204
+      ],
+      "status": "ok",
+      "generation_total_s": 176.69033464899985,
+      "prefill_s": 170.4270913149985,
+      "decode_plus_overhead_s": 6.263243334001345,
+      "output_tokens": 20,
+      "prediction": "According to James, Max is awesome at catching frisbees in mid-air and never misses.",
+      "seconds": 176.69070087,
+      "peak_allocated_gib": [
+        12.54029369354248,
+        12.538148880004883
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 100,
+      "arm": "fresh",
+      "input_tokens": 50,
+      "prompt_sha256": "462080580e19014799406da07a20b1ebc143ccb96bf3657b4f14a16a5a1d87b5",
+      "restore_s": 1.0370004019932821e-06,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 6.623166788999697,
+      "prefill_s": 2.467068993000794,
+      "decode_plus_overhead_s": 4.156097795998903,
+      "output_tokens": 22,
+      "prediction": "I do not know which specific organization James volunteered for, as this information is not provided in your question.",
+      "seconds": 6.623488833999545,
+      "peak_allocated_gib": [
+        11.182586669921875,
+        11.182048320770264
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 100,
+      "arm": "native",
+      "input_tokens": 50,
+      "prompt_sha256": "462080580e19014799406da07a20b1ebc143ccb96bf3657b4f14a16a5a1d87b5",
+      "restore_s": 0.011400195000533131,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 3.4390264869998646,
+      "prefill_s": 2.004810937000002,
+      "decode_plus_overhead_s": 1.4342155499998626,
+      "output_tokens": 8,
+      "prediction": "Yes, the interview was required.",
+      "seconds": 3.450705457999902,
+      "peak_allocated_gib": [
+        11.202117919921875,
+        11.201579570770264
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 100,
+      "arm": "text",
+      "input_tokens": 23249,
+      "prompt_sha256": "aed8dde63c1e088480bc1744c8143d4feb49471370174bfa42e312d3bd16d77e",
+      "restore_s": 1.2799991964129731e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        209
+      ],
+      "status": "ok",
+      "generation_total_s": 179.3377019440004,
+      "prefill_s": 169.54911282999637,
+      "decode_plus_overhead_s": 9.788589114004026,
+      "output_tokens": 31,
+      "prediction": "No, an interview is not required. James states that all you need is to be a friendly and polite person with a great desire to help people.",
+      "seconds": 179.3380736449999,
+      "peak_allocated_gib": [
+        12.541240692138672,
+        12.539095878601074
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 135,
+      "arm": "fresh",
+      "input_tokens": 50,
+      "prompt_sha256": "801fce4be04f5baded1bacbfe8b17bb601713e623bcbbd9a2a0a0a3d046eef6d",
+      "restore_s": 1.641999915591441e-06,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 2.967113710999911,
+      "prefill_s": 2.0007329000000027,
+      "decode_plus_overhead_s": 0.9663808109999081,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9674246299991864,
+      "peak_allocated_gib": [
+        11.182586669921875,
+        11.182048320770264
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 135,
+      "arm": "native",
+      "input_tokens": 50,
+      "prompt_sha256": "801fce4be04f5baded1bacbfe8b17bb601713e623bcbbd9a2a0a0a3d046eef6d",
+      "restore_s": 0.011196900999493664,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 5.828837983000085,
+      "prefill_s": 1.9168504920007763,
+      "decode_plus_overhead_s": 3.9119874909993086,
+      "output_tokens": 20,
+      "prediction": "John was offered a programming mentor gig, where he would be teaching coding and assisting with projects.",
+      "seconds": 5.8403632509998715,
+      "peak_allocated_gib": [
+        11.202117919921875,
+        11.201579570770264
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 135,
+      "arm": "text",
+      "input_tokens": 23249,
+      "prompt_sha256": "9ec1f87beeac3d9e9a6a545a6a7f355ca9c042e519782b9726feb04c7dc0b0f0",
+      "restore_s": 1.607999365660362e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        209
+      ],
+      "status": "ok",
+      "generation_total_s": 176.93990133100033,
+      "prefill_s": 169.39660374300092,
+      "decode_plus_overhead_s": 7.543297587999405,
+      "output_tokens": 24,
+      "prediction": "John was offered a gig as a programming mentor for game developers, where he would teach coding and assist with projects.",
+      "seconds": 176.94029325799966,
+      "peak_allocated_gib": [
+        12.540826320648193,
+        12.538681507110596
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 138,
+      "arm": "fresh",
+      "input_tokens": 43,
+      "prompt_sha256": "ffb39ecd7b8cee41116e36877d4c26c68e170897eb7c984e1c07b4013da27558",
+      "restore_s": 1.223000253958162e-06,
+      "prefill_chunk_lengths": [
+        43
+      ],
+      "status": "ok",
+      "generation_total_s": 10.890398272999846,
+      "prefill_s": 1.8442633099994055,
+      "decode_plus_overhead_s": 9.04613496300044,
+      "output_tokens": 47,
+      "prediction": "I do not know which specific \"James\" and \"game\" you are referring to, as there are many game developers named James (e.g., James Schmalz, James Portnow, etc.). Please provide more context.",
+      "seconds": 10.89077999500023,
+      "peak_allocated_gib": [
+        11.18218183517456,
+        11.181670188903809
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 138,
+      "arm": "native",
+      "input_tokens": 43,
+      "prompt_sha256": "ffb39ecd7b8cee41116e36877d4c26c68e170897eb7c984e1c07b4013da27558",
+      "restore_s": 0.011450068000158353,
+      "prefill_chunk_lengths": [
+        43
+      ],
+      "status": "ok",
+      "generation_total_s": 7.724222568999721,
+      "prefill_s": 1.8147507000003316,
+      "decode_plus_overhead_s": 5.90947186899939,
+      "output_tokens": 30,
+      "prediction": "James was inspired to create his game by his love for the Witcher 3, which motivated him to combine his passion for gaming and storytelling.",
+      "seconds": 7.736002417999771,
+      "peak_allocated_gib": [
+        11.20171308517456,
+        11.201201438903809
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 138,
+      "arm": "text",
+      "input_tokens": 23242,
+      "prompt_sha256": "3ee1d03840f7e0f02f4fe38d3c8acbd30ac0b7eb525bc98b50a442fe351670eb",
+      "restore_s": 1.3079998097964562e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        202
+      ],
+      "status": "ok",
+      "generation_total_s": 178.5382960700008,
+      "prefill_s": 169.96429896399695,
+      "decode_plus_overhead_s": 8.573997106003844,
+      "output_tokens": 27,
+      "prediction": "James was inspired to create his game by **The Witcher 3**, citing its amazing world and story as a major influence.",
+      "seconds": 178.53870565800025,
+      "peak_allocated_gib": [
+        12.540589809417725,
+        12.538444995880127
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 141,
+      "arm": "fresh",
+      "input_tokens": 58,
+      "prompt_sha256": "9cad49d7f2e0f402cc20053540ce58aaa28b6644f5b6e6cd1f0745d89a618ca7",
+      "restore_s": 1.1750007615773939e-06,
+      "prefill_chunk_lengths": [
+        58
+      ],
+      "status": "ok",
+      "generation_total_s": 12.079387497000425,
+      "prefill_s": 2.581530950999877,
+      "decode_plus_overhead_s": 9.497856546000548,
+      "output_tokens": 49,
+      "prediction": "I do not know. There is no widely recognized public record of a specific gaming tournament organized by a person named \"John\" on October 31, 2022, that would allow for the identification of the games played.",
+      "seconds": 12.07977935800045,
+      "peak_allocated_gib": [
+        11.183048725128174,
+        11.182479858398438
+      ],
+      "peak_reserved_gib": [
+        11.193359375,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 141,
+      "arm": "native",
+      "input_tokens": 58,
+      "prompt_sha256": "9cad49d7f2e0f402cc20053540ce58aaa28b6644f5b6e6cd1f0745d89a618ca7",
+      "restore_s": 0.01146345699999074,
+      "prefill_chunk_lengths": [
+        58
+      ],
+      "status": "ok",
+      "generation_total_s": 6.852282537000065,
+      "prefill_s": 2.153077251000468,
+      "decode_plus_overhead_s": 4.6992052859995965,
+      "output_tokens": 24,
+      "prediction": "John organized a tournament for **CS:GO** (Counter-Strike: Global Offensive) and **Fortnite**.",
+      "seconds": 6.864049123000768,
+      "peak_allocated_gib": [
+        11.202579975128174,
+        11.202011108398438
+      ],
+      "peak_reserved_gib": [
+        11.212890625,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "qa_index": 141,
+      "arm": "text",
+      "input_tokens": 23257,
+      "prompt_sha256": "164661e190cf033da425ced9d034ef5f0d64d027196e028242d8160a21aec2a9",
+      "restore_s": 1.413000063621439e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        217
+      ],
+      "status": "ok",
+      "generation_total_s": 191.32381380300012,
+      "prefill_s": 169.86164383399955,
+      "decode_plus_overhead_s": 21.46216996900057,
+      "output_tokens": 66,
+      "prediction": "John organized the gaming tournament on **30 October, 2022** (the night before the 31 October conversation), not on 31 October. The games played at that tournament were:\n\n*   **Fortnite**\n*   **Overwatch**\n*   **Apex Legends**",
+      "seconds": 191.32425060700007,
+      "peak_allocated_gib": [
+        12.543787479400635,
+        12.541641235351562
+      ],
+      "peak_reserved_gib": [
+        12.67578125,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 61,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "b37230e0f501f0dc510efdd2a181a76b44a9ecf6f1076cfc700a57dacb07268d",
+      "restore_s": 1.196000084746629e-06,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 2.914439524000045,
+      "prefill_s": 1.9356908139998268,
+      "decode_plus_overhead_s": 0.9787487100002181,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9147498180000184,
+      "peak_allocated_gib": [
+        11.182352066040039,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 61,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "b37230e0f501f0dc510efdd2a181a76b44a9ecf6f1076cfc700a57dacb07268d",
+      "restore_s": 0.01189828699989448,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 15.114037294999434,
+      "prefill_s": 1.9619223700001385,
+      "decode_plus_overhead_s": 13.152114924999296,
+      "output_tokens": 65,
+      "prediction": "Jolene is planning to get more involved in her engineering studies and develop more innovative solutions for environmental issues. Specifically, she is interested in two projects:\n1.  Developing renewable energy, like solar, to help communities in need.\n2.  Finding ways to supply clean water to those with limited access.",
+      "seconds": 15.126439886999833,
+      "peak_allocated_gib": [
+        11.201883316040039,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 61,
+      "arm": "text",
+      "input_tokens": 23088,
+      "prompt_sha256": "1ec28ad5cdc2cec69abde389d4140c1bcf2df7fe6d1d829054b98e33de5b0cd4",
+      "restore_s": 1.152999175246805e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 180.71501127200008,
+      "prefill_s": 170.23305025000627,
+      "decode_plus_overhead_s": 10.481961021993811,
+      "output_tokens": 33,
+      "prediction": "Jolene is planning to work on projects focused on developing renewable energy (such as solar) and finding ways to supply clean water to communities with limited access.",
+      "seconds": 180.71550123199904,
+      "peak_allocated_gib": [
+        12.531821250915527,
+        12.529685020446777
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 121,
+      "arm": "fresh",
+      "input_tokens": 57,
+      "prompt_sha256": "f113c4a6a86293c9ab33a8783e8981f23ed55953186a3ceccc7fd1c138f8b3ac",
+      "restore_s": 1.0679996194085106e-06,
+      "prefill_chunk_lengths": [
+        57
+      ],
+      "status": "ok",
+      "generation_total_s": 3.04941256499842,
+      "prefill_s": 2.0695978029998514,
+      "decode_plus_overhead_s": 0.9798147619985684,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.04967664600008,
+      "peak_allocated_gib": [
+        11.18298864364624,
+        11.182426452636719
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 121,
+      "arm": "native",
+      "input_tokens": 57,
+      "prompt_sha256": "f113c4a6a86293c9ab33a8783e8981f23ed55953186a3ceccc7fd1c138f8b3ac",
+      "restore_s": 0.011562202000277466,
+      "prefill_chunk_lengths": [
+        57
+      ],
+      "status": "ok",
+      "generation_total_s": 5.4364335459995345,
+      "prefill_s": 2.1514220829994883,
+      "decode_plus_overhead_s": 3.285011463000046,
+      "output_tokens": 17,
+      "prediction": "Jolene asked Deb to give her tips on how to start teaching yoga.",
+      "seconds": 5.4483038159996795,
+      "peak_allocated_gib": [
+        11.20251989364624,
+        11.201957702636719
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 121,
+      "arm": "text",
+      "input_tokens": 23099,
+      "prompt_sha256": "12be48ebda52f63d88d7f4810817ced759c9b103a749dbdd7d4437eb4014c0d3",
+      "restore_s": 1.2729997251881287e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        59
+      ],
+      "status": "ok",
+      "generation_total_s": 179.19935384700148,
+      "prefill_s": 171.3181169449981,
+      "decode_plus_overhead_s": 7.881236902003366,
+      "output_tokens": 25,
+      "prediction": "Jolene asked Deborah for help with **time management** because she was struggling to keep up with her engineering assignments.",
+      "seconds": 179.19972526799938,
+      "peak_allocated_gib": [
+        12.531999111175537,
+        12.529862880706787
+      ],
+      "peak_reserved_gib": [
+        12.65625,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 122,
+      "arm": "fresh",
+      "input_tokens": 54,
+      "prompt_sha256": "b50c6af0632a98e442e4ffa12f6f9400d1ec45fa9a9b223ea96f580a6221a487",
+      "restore_s": 1.3870012480765581e-06,
+      "prefill_chunk_lengths": [
+        54
+      ],
+      "status": "ok",
+      "generation_total_s": 7.402664372999425,
+      "prefill_s": 2.095480223000777,
+      "decode_plus_overhead_s": 5.307184149998648,
+      "output_tokens": 28,
+      "prediction": "Deb suggests Jolene use the **Eisenhower Matrix** (also known as the Eisenhower Box or Urgent-Important Matrix).",
+      "seconds": 7.403004884001348,
+      "peak_allocated_gib": [
+        11.182814121246338,
+        11.182263374328613
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.19140625
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 122,
+      "arm": "native",
+      "input_tokens": 54,
+      "prompt_sha256": "b50c6af0632a98e442e4ffa12f6f9400d1ec45fa9a9b223ea96f580a6221a487",
+      "restore_s": 0.011274761000095168,
+      "prefill_chunk_lengths": [
+        54
+      ],
+      "status": "ok",
+      "generation_total_s": 2.714001329999519,
+      "prefill_s": 2.08576254000036,
+      "decode_plus_overhead_s": 0.628238789999159,
+      "output_tokens": 4,
+      "prediction": "The Eisenhower Matrix",
+      "seconds": 2.7255388280009356,
+      "peak_allocated_gib": [
+        11.202345371246338,
+        11.201794624328613
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 122,
+      "arm": "text",
+      "input_tokens": 23096,
+      "prompt_sha256": "abce549c79de01c49224324cbeb6a81129cd6c5362a942ef4e2d9a9225b80ed2",
+      "restore_s": 1.479000275139697e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        56
+      ],
+      "status": "ok",
+      "generation_total_s": 171.8837057260007,
+      "prefill_s": 170.8885826640053,
+      "decode_plus_overhead_s": 0.9951230619954003,
+      "output_tokens": 4,
+      "prediction": "The Eisenhower Matrix",
+      "seconds": 171.88404463000006,
+      "peak_allocated_gib": [
+        12.530577182769775,
+        12.5284423828125
+      ],
+      "peak_reserved_gib": [
+        12.638671875,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 132,
+      "arm": "fresh",
+      "input_tokens": 50,
+      "prompt_sha256": "6d7d5d5e2f45e2e801a5d55a4d23aed2f092ec975eef2daf11c2993570e5c0b4",
+      "restore_s": 1.460999556002207e-06,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 2.949013735000335,
+      "prefill_s": 1.9621734669999569,
+      "decode_plus_overhead_s": 0.9868402680003783,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9492856839988235,
+      "peak_allocated_gib": [
+        11.182583808898926,
+        11.182048320770264
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 132,
+      "arm": "native",
+      "input_tokens": 50,
+      "prompt_sha256": "6d7d5d5e2f45e2e801a5d55a4d23aed2f092ec975eef2daf11c2993570e5c0b4",
+      "restore_s": 0.011200651000763173,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 4.991795046000334,
+      "prefill_s": 1.9342656530006934,
+      "decode_plus_overhead_s": 3.0575293929996405,
+      "output_tokens": 16,
+      "prediction": "Jolene enjoys playing video games with her partner after a long day.",
+      "seconds": 5.00331376900067,
+      "peak_allocated_gib": [
+        11.202115058898926,
+        11.201579570770264
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 132,
+      "arm": "text",
+      "input_tokens": 23092,
+      "prompt_sha256": "81500c604df11852b3663ce44255926bc110245b44000ad9957e85b8d78234c9",
+      "restore_s": 1.2229993444634601e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        52
+      ],
+      "status": "ok",
+      "generation_total_s": 174.87981158500043,
+      "prefill_s": 169.9778662400022,
+      "decode_plus_overhead_s": 4.901945344998239,
+      "output_tokens": 16,
+      "prediction": "Jolene enjoys playing video games with her partner after a long day.",
+      "seconds": 174.8802287489998,
+      "peak_allocated_gib": [
+        12.531052112579346,
+        12.528915882110596
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 140,
+      "arm": "fresh",
+      "input_tokens": 48,
+      "prompt_sha256": "9724b1318033b0c3d30df5a57b4b34cf1c4e28883fc6af43bb1410c7dae25d16",
+      "restore_s": 1.3999997463542968e-06,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 2.902041350000218,
+      "prefill_s": 1.9185500850016979,
+      "decode_plus_overhead_s": 0.9834912649985199,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9023178049992566,
+      "peak_allocated_gib": [
+        11.182466506958008,
+        11.181938648223877
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 140,
+      "arm": "native",
+      "input_tokens": 48,
+      "prompt_sha256": "9724b1318033b0c3d30df5a57b4b34cf1c4e28883fc6af43bb1410c7dae25d16",
+      "restore_s": 0.011365663000105997,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 5.5622354410006665,
+      "prefill_s": 1.923349231001339,
+      "decode_plus_overhead_s": 3.6388862099993275,
+      "output_tokens": 19,
+      "prediction": "Jolene's favorite game to play with her partner is **Monster Hunter: World**.",
+      "seconds": 5.573911987001338,
+      "peak_allocated_gib": [
+        11.201997756958008,
+        11.201469898223877
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 140,
+      "arm": "text",
+      "input_tokens": 23090,
+      "prompt_sha256": "6091668edd78e17c1d01654c6537b50a350696d2ee23780c27c277df5ac5fc4a",
+      "restore_s": 1.2789987522410229e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 169.8658677509993,
+      "prefill_s": 168.8701684899952,
+      "decode_plus_overhead_s": 0.9956992610041198,
+      "output_tokens": 4,
+      "prediction": "It takes two",
+      "seconds": 169.86629873399943,
+      "peak_allocated_gib": [
+        12.530221939086914,
+        12.528087139129639
+      ],
+      "peak_reserved_gib": [
+        12.63671875,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 149,
+      "arm": "fresh",
+      "input_tokens": 48,
+      "prompt_sha256": "8a9054c85c86495ded37494ae447b40d57276ee8d48db742bf1f94d3be9ab65d",
+      "restore_s": 1.1120009730802849e-06,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 3.889864515998852,
+      "prefill_s": 1.946268671001235,
+      "decode_plus_overhead_s": 1.943595844997617,
+      "output_tokens": 11,
+      "prediction": "Jolene recommended **Stardew Valley**.",
+      "seconds": 3.890140233001148,
+      "peak_allocated_gib": [
+        11.182466506958008,
+        11.181938648223877
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 149,
+      "arm": "native",
+      "input_tokens": 48,
+      "prompt_sha256": "8a9054c85c86495ded37494ae447b40d57276ee8d48db742bf1f94d3be9ab65d",
+      "restore_s": 0.011216334998607635,
+      "prefill_chunk_lengths": [
+        48
+      ],
+      "status": "ok",
+      "generation_total_s": 4.396649446000083,
+      "prefill_s": 1.9562902890011173,
+      "decode_plus_overhead_s": 2.4403591569989658,
+      "output_tokens": 13,
+      "prediction": "Jolene recommended **Animal Crossing: New Horizons**.",
+      "seconds": 4.408165130998896,
+      "peak_allocated_gib": [
+        11.201997756958008,
+        11.201469898223877
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "qa_index": 149,
+      "arm": "text",
+      "input_tokens": 23090,
+      "prompt_sha256": "1a6cc2dde0640d70d479b0f98d34fc5fa7544fbf5559d01623c2b11645d955fb",
+      "restore_s": 1.1949996405746788e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 170.83180758799972,
+      "prefill_s": 168.85994957300318,
+      "decode_plus_overhead_s": 1.971858014996542,
+      "output_tokens": 7,
+      "prediction": "Animal Crossing: New Horizons",
+      "seconds": 170.83210235800107,
+      "peak_allocated_gib": [
+        12.530399322509766,
+        12.52826452255249
+      ],
+      "peak_reserved_gib": [
+        12.63671875,
+        12.63671875
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 83,
+      "arm": "fresh",
+      "input_tokens": 50,
+      "prompt_sha256": "16122419b5d9a79e9eef4682e476fa41feb2319fb599bf7e1423c2fc9a210ba7",
+      "restore_s": 1.3019998732488602e-06,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 3.0268158280014177,
+      "prefill_s": 2.0023965780001163,
+      "decode_plus_overhead_s": 1.0244192500013014,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.0271728549996624,
+      "peak_allocated_gib": [
+        11.18251895904541,
+        11.182048320770264
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 83,
+      "arm": "native",
+      "input_tokens": 50,
+      "prompt_sha256": "16122419b5d9a79e9eef4682e476fa41feb2319fb599bf7e1423c2fc9a210ba7",
+      "restore_s": 0.011890737998328405,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 3.843523870998979,
+      "prefill_s": 1.9964309289989615,
+      "decode_plus_overhead_s": 1.8470929420000175,
+      "output_tokens": 10,
+      "prediction": "Evan got a new **Prius**.",
+      "seconds": 3.8557039629995415,
+      "peak_allocated_gib": [
+        11.20205020904541,
+        11.201579570770264
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 83,
+      "arm": "text",
+      "input_tokens": 18697,
+      "prompt_sha256": "c4cc47932a6320308c847b5d4e6812d6f0c5dc1a871db46d6ea58e748e1117e0",
+      "restore_s": 1.3379994925344363e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        265
+      ],
+      "status": "ok",
+      "generation_total_s": 138.28746593899996,
+      "prefill_s": 135.84391610700004,
+      "decode_plus_overhead_s": 2.443549831999917,
+      "output_tokens": 9,
+      "prediction": "Evan got a new Prius.",
+      "seconds": 138.28784104199985,
+      "peak_allocated_gib": [
+        12.270280838012695,
+        12.268373012542725
+      ],
+      "peak_reserved_gib": [
+        12.40234375,
+        12.3828125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 97,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "3703cde65af560a8223a315049dbe03210de533aa079d09792db6626cf4436c0",
+      "restore_s": 9.090017556445673e-07,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9253254029990785,
+      "prefill_s": 1.9189139919999434,
+      "decode_plus_overhead_s": 1.0064114109991351,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9256006200012052,
+      "peak_allocated_gib": [
+        11.182287216186523,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 97,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "3703cde65af560a8223a315049dbe03210de533aa079d09792db6626cf4436c0",
+      "restore_s": 0.011172045999046532,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 10.162212118000753,
+      "prefill_s": 1.9217397880001954,
+      "decode_plus_overhead_s": 8.240472330000557,
+      "output_tokens": 41,
+      "prediction": "Evan decided to get the bonsai tree because it was a gift from his close friend, who gave it to him as a way to help him stay motivated and keep up with his fitness journey.",
+      "seconds": 10.17375983599959,
+      "peak_allocated_gib": [
+        11.201818466186523,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 97,
+      "arm": "text",
+      "input_tokens": 18693,
+      "prompt_sha256": "9bbc1fa00b0f0e76253466d44cff86ef5f672bbaf67438600fd6ef282cbadf5e",
+      "restore_s": 1.3119988580001518e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        261
+      ],
+      "status": "ok",
+      "generation_total_s": 145.4465436800001,
+      "prefill_s": 135.85027365599854,
+      "decode_plus_overhead_s": 9.59627002400157,
+      "output_tokens": 33,
+      "prediction": "Evan decided to get the bonsai tree because it symbolizes strength and resilience, and taking care of it motivates him to keep going through tough times.",
+      "seconds": 145.44693272099903,
+      "peak_allocated_gib": [
+        12.271464347839355,
+        12.269556522369385
+      ],
+      "peak_reserved_gib": [
+        12.40234375,
+        12.40234375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 103,
+      "arm": "fresh",
+      "input_tokens": 56,
+      "prompt_sha256": "afbd53b9398cd5eeb2b0ebc1ad4f43d9959033bea89b8516d730fe351d5edeb3",
+      "restore_s": 1.4950001059332862e-06,
+      "prefill_chunk_lengths": [
+        56
+      ],
+      "status": "ok",
+      "generation_total_s": 3.043812732999868,
+      "prefill_s": 2.0611449429998174,
+      "decode_plus_overhead_s": 0.9826677900000504,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 3.0440917310006625,
+      "peak_allocated_gib": [
+        11.182863712310791,
+        11.18237018585205
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 103,
+      "arm": "native",
+      "input_tokens": 56,
+      "prompt_sha256": "afbd53b9398cd5eeb2b0ebc1ad4f43d9959033bea89b8516d730fe351d5edeb3",
+      "restore_s": 0.011174945000675507,
+      "prefill_chunk_lengths": [
+        56
+      ],
+      "status": "ok",
+      "generation_total_s": 4.38372154299941,
+      "prefill_s": 2.089254009999422,
+      "decode_plus_overhead_s": 2.294467532999988,
+      "output_tokens": 12,
+      "prediction": "Evan requested a low-calorie recipe from Sam.",
+      "seconds": 4.395172354001261,
+      "peak_allocated_gib": [
+        11.202394962310791,
+        11.20190143585205
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.2109375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 103,
+      "arm": "text",
+      "input_tokens": 18703,
+      "prompt_sha256": "c68e1a8b6ca868df47b8fa3eebe24babbdd62571b8093d57c06d8f81ee191deb",
+      "restore_s": 1.550999513710849e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        271
+      ],
+      "status": "ok",
+      "generation_total_s": 138.84156679899934,
+      "prefill_s": 136.14429474800454,
+      "decode_plus_overhead_s": 2.6972720509947976,
+      "output_tokens": 10,
+      "prediction": "Evan requested a recipe for roasted vegetables.",
+      "seconds": 138.84194634399864,
+      "peak_allocated_gib": [
+        12.270694732666016,
+        12.268786907196045
+      ],
+      "peak_reserved_gib": [
+        12.40234375,
+        12.3828125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 120,
+      "arm": "fresh",
+      "input_tokens": 50,
+      "prompt_sha256": "315cff33960d9dde23d498f052b97dc81c0898ee6eaf6362edfdc78b5435f332",
+      "restore_s": 1.229000190505758e-06,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9311321529985435,
+      "prefill_s": 1.9622475460000715,
+      "decode_plus_overhead_s": 0.968884606998472,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9313995279990195,
+      "peak_allocated_gib": [
+        11.18251895904541,
+        11.182048320770264
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 120,
+      "arm": "native",
+      "input_tokens": 50,
+      "prompt_sha256": "315cff33960d9dde23d498f052b97dc81c0898ee6eaf6362edfdc78b5435f332",
+      "restore_s": 0.011067986999478308,
+      "prefill_chunk_lengths": [
+        50
+      ],
+      "status": "ok",
+      "generation_total_s": 8.178663808001147,
+      "prefill_s": 1.9402521429983608,
+      "decode_plus_overhead_s": 6.238411665002786,
+      "output_tokens": 32,
+      "prediction": "Evan advised Sam to start with good form and technique, and to get advice from a trainer to help him stay safe and build up his strength gradually.",
+      "seconds": 8.190043194999816,
+      "peak_allocated_gib": [
+        11.20205020904541,
+        11.201579570770264
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 120,
+      "arm": "text",
+      "input_tokens": 18697,
+      "prompt_sha256": "9677e3d31f85fa414fb87ef3ec22f21f7bde7f1a0441f1bd6e43f59d18322e9e",
+      "restore_s": 1.1739994079107419e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        265
+      ],
+      "status": "ok",
+      "generation_total_s": 141.82123039900034,
+      "prefill_s": 134.90520856200965,
+      "decode_plus_overhead_s": 6.916021836990694,
+      "output_tokens": 24,
+      "prediction": "Evan advised Sam to find a trainer who can help with good form and technique to avoid injuries while building strength.",
+      "seconds": 141.82164771899988,
+      "peak_allocated_gib": [
+        12.271168231964111,
+        12.26926040649414
+      ],
+      "peak_reserved_gib": [
+        12.40234375,
+        12.3828125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 138,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "08bb0df3b75575ba405fc3b2aab3f6b408ae4a36861577e7976033a0cba292bc",
+      "restore_s": 1.1459997040219605e-06,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 2.88543424800082,
+      "prefill_s": 1.899791945999823,
+      "decode_plus_overhead_s": 0.985642302000997,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.885721407999881,
+      "peak_allocated_gib": [
+        11.182287216186523,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 138,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "08bb0df3b75575ba405fc3b2aab3f6b408ae4a36861577e7976033a0cba292bc",
+      "restore_s": 0.011385879999579629,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 4.610876676000771,
+      "prefill_s": 1.9193284979992313,
+      "decode_plus_overhead_s": 2.69154817800154,
+      "output_tokens": 14,
+      "prediction": "Sam recently started enjoying **painting** to clear his head.",
+      "seconds": 4.622544588000892,
+      "peak_allocated_gib": [
+        11.201818466186523,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 138,
+      "arm": "text",
+      "input_tokens": 18693,
+      "prompt_sha256": "614144a8f1d598a802a9acf66ffe5a3e067ee9e0701e25514e5c3db79194c9ac",
+      "restore_s": 1.6280009731417522e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        261
+      ],
+      "status": "ok",
+      "generation_total_s": 139.02062870200098,
+      "prefill_s": 135.08077804799723,
+      "decode_plus_overhead_s": 3.939850654003749,
+      "output_tokens": 14,
+      "prediction": "Sam recently started enjoying running in the mornings to clear his head.",
+      "seconds": 139.02102590800132,
+      "peak_allocated_gib": [
+        12.270339965820312,
+        12.268432140350342
+      ],
+      "peak_reserved_gib": [
+        12.40234375,
+        12.3828125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 141,
+      "arm": "fresh",
+      "input_tokens": 51,
+      "prompt_sha256": "bdde30abcf8d0a53161424f5e84482613efbe296f3e461e708300f706a2d39e1",
+      "restore_s": 1.0969997674692422e-06,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 11.607598758999302,
+      "prefill_s": 1.9396456030008267,
+      "decode_plus_overhead_s": 9.667953155998475,
+      "output_tokens": 50,
+      "prediction": "I do not know. This appears to refer to a specific scene from a movie, TV show, or book (likely *The O.C.* or a similar romantic drama), but without more context, I cannot identify the specific dialogue or suggestion.",
+      "seconds": 11.607966670000678,
+      "peak_allocated_gib": [
+        11.182576179504395,
+        11.182101726531982
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 141,
+      "arm": "native",
+      "input_tokens": 51,
+      "prompt_sha256": "bdde30abcf8d0a53161424f5e84482613efbe296f3e461e708300f706a2d39e1",
+      "restore_s": 0.011473610000393819,
+      "prefill_chunk_lengths": [
+        51
+      ],
+      "status": "ok",
+      "generation_total_s": 5.38815800500015,
+      "prefill_s": 1.9292680239996116,
+      "decode_plus_overhead_s": 3.4588899810005387,
+      "output_tokens": 18,
+      "prediction": "Evan suggested that Sam should keep believing in himself and keep up the good work.",
+      "seconds": 5.399921404001361,
+      "peak_allocated_gib": [
+        11.202107429504395,
+        11.201632976531982
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "qa_index": 141,
+      "arm": "text",
+      "input_tokens": 18698,
+      "prompt_sha256": "ff2536911406819d79b179128c81f3e7880b68348e3d88cb9194c6dabbe0fe69",
+      "restore_s": 1.4520010154228657e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        266
+      ],
+      "status": "ok",
+      "generation_total_s": 140.26027336100015,
+      "prefill_s": 136.6150901020028,
+      "decode_plus_overhead_s": 3.645183258997349,
+      "output_tokens": 13,
+      "prediction": "Evan suggested that Sam should **keep trying new things**.",
+      "seconds": 140.2606352570001,
+      "peak_allocated_gib": [
+        12.270576477050781,
+        12.26866865158081
+      ],
+      "peak_reserved_gib": [
+        12.40234375,
+        12.3828125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 71,
+      "arm": "fresh",
+      "input_tokens": 45,
+      "prompt_sha256": "4bf6153cbc4e08698396b193192ffbb9061b036cb987a6ce948f57ee48016892",
+      "restore_s": 1.3810004020342603e-06,
+      "prefill_chunk_lengths": [
+        45
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9432501590017637,
+      "prefill_s": 1.9196144739999,
+      "decode_plus_overhead_s": 1.0236356850018637,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.943556714000806,
+      "peak_allocated_gib": [
+        11.182302474975586,
+        11.18177843093872
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 71,
+      "arm": "native",
+      "input_tokens": 45,
+      "prompt_sha256": "4bf6153cbc4e08698396b193192ffbb9061b036cb987a6ce948f57ee48016892",
+      "restore_s": 0.011426985000071,
+      "prefill_chunk_lengths": [
+        45
+      ],
+      "status": "ok",
+      "generation_total_s": 4.358650760001183,
+      "prefill_s": 1.8975302319995535,
+      "decode_plus_overhead_s": 2.4611205280016293,
+      "output_tokens": 13,
+      "prediction": "Calvin planned to stay in Japan for a few months.",
+      "seconds": 4.370372621999195,
+      "peak_allocated_gib": [
+        11.201833724975586,
+        11.20130968093872
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 71,
+      "arm": "text",
+      "input_tokens": 23563,
+      "prompt_sha256": "05f8a565b0012d4d36f82c65224615ec3c2d287aaa59ac508e71b02e996d72e6",
+      "restore_s": 1.1369993444532156e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        11
+      ],
+      "status": "ok",
+      "generation_total_s": 174.72673030899932,
+      "prefill_s": 170.73806433899517,
+      "decode_plus_overhead_s": 3.988665970004149,
+      "output_tokens": 13,
+      "prediction": "Calvin planned to stay in Japan for a few months.",
+      "seconds": 174.7270638859991,
+      "peak_allocated_gib": [
+        12.55877685546875,
+        12.556615352630615
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 91,
+      "arm": "fresh",
+      "input_tokens": 47,
+      "prompt_sha256": "4e8b0307461a80046367244290759e55b6975e4842ae3fd0daba3a335bef40cb",
+      "restore_s": 9.070008673006669e-07,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9232294619996537,
+      "prefill_s": 1.9325888399998803,
+      "decode_plus_overhead_s": 0.9906406219997734,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.923498529000426,
+      "peak_allocated_gib": [
+        11.182416915893555,
+        11.181885242462158
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 91,
+      "arm": "native",
+      "input_tokens": 47,
+      "prompt_sha256": "4e8b0307461a80046367244290759e55b6975e4842ae3fd0daba3a335bef40cb",
+      "restore_s": 0.011625658000411931,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 3.576063645999966,
+      "prefill_s": 1.915589476000605,
+      "decode_plus_overhead_s": 1.660474169999361,
+      "output_tokens": 9,
+      "prediction": "Calvin owns a **Ferrari**.",
+      "seconds": 3.587982778000878,
+      "peak_allocated_gib": [
+        11.201948165893555,
+        11.201416492462158
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 91,
+      "arm": "text",
+      "input_tokens": 23565,
+      "prompt_sha256": "1db1730480384fd2fb124d6026b5e3145cc4d42fbcbd02520ea1a474130f3101",
+      "restore_s": 1.3839999155607074e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        13
+      ],
+      "status": "ok",
+      "generation_total_s": 172.47818413799905,
+      "prefill_s": 170.4608407780015,
+      "decode_plus_overhead_s": 2.0173433599975397,
+      "output_tokens": 7,
+      "prediction": "Calvin owns a Ferrari.",
+      "seconds": 172.478498991999,
+      "peak_allocated_gib": [
+        12.558540344238281,
+        12.556378841400146
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 112,
+      "arm": "fresh",
+      "input_tokens": 52,
+      "prompt_sha256": "1b5d8bc51a935c3f0cfa2b811515e6b6dfe5d54a033a4744d88d1f9bcafb9012",
+      "restore_s": 1.0130006558028981e-06,
+      "prefill_chunk_lengths": [
+        52
+      ],
+      "status": "ok",
+      "generation_total_s": 2.991907034000178,
+      "prefill_s": 2.0030360850014404,
+      "decode_plus_overhead_s": 0.9888709489987377,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9921849870006554,
+      "peak_allocated_gib": [
+        11.182705879211426,
+        11.182155132293701
+      ],
+      "peak_reserved_gib": [
+        11.19140625,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 112,
+      "arm": "native",
+      "input_tokens": 52,
+      "prompt_sha256": "1b5d8bc51a935c3f0cfa2b811515e6b6dfe5d54a033a4744d88d1f9bcafb9012",
+      "restore_s": 0.011247754000578425,
+      "prefill_chunk_lengths": [
+        52
+      ],
+      "status": "ok",
+      "generation_total_s": 12.086024149000878,
+      "prefill_s": 1.9583992970001418,
+      "decode_plus_overhead_s": 10.127624852000736,
+      "output_tokens": 50,
+      "prediction": "Dave feels incredibly satisfied and fulfilled when people see the finished restoration project. He describes it as a \"dream come true\" and says that seeing the end result brings him a sense of accomplishment and purpose, motivating him to keep working on his passion.",
+      "seconds": 12.097649336999893,
+      "peak_allocated_gib": [
+        11.202237129211426,
+        11.201686382293701
+      ],
+      "peak_reserved_gib": [
+        11.2109375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 112,
+      "arm": "text",
+      "input_tokens": 23570,
+      "prompt_sha256": "e98331ffa03eeceb3bd013058d3f7b7014652aa1d325c127bd7c2641c95c0ea0",
+      "restore_s": 1.514999894425273e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        18
+      ],
+      "status": "ok",
+      "generation_total_s": 178.68379458600066,
+      "prefill_s": 171.37423397000748,
+      "decode_plus_overhead_s": 7.309560615993178,
+      "output_tokens": 23,
+      "prediction": "Dave feels that the reactions of people when they see the finished restoration project make all the hard work worth it.",
+      "seconds": 178.68420143299954,
+      "peak_allocated_gib": [
+        12.559782981872559,
+        12.557621479034424
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 138,
+      "arm": "fresh",
+      "input_tokens": 47,
+      "prompt_sha256": "fd739f5de40d8abdbba99e28ce33332b185a74ef422cb420e85229ef38187e7b",
+      "restore_s": 9.779996616998687e-07,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9134196800005157,
+      "prefill_s": 1.9289919689999806,
+      "decode_plus_overhead_s": 0.984427711000535,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.913710249998985,
+      "peak_allocated_gib": [
+        11.182416915893555,
+        11.181885242462158
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 138,
+      "arm": "native",
+      "input_tokens": 47,
+      "prompt_sha256": "fd739f5de40d8abdbba99e28ce33332b185a74ef422cb420e85229ef38187e7b",
+      "restore_s": 0.011651274000541889,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 8.122341835998668,
+      "prefill_s": 1.9154281780010933,
+      "decode_plus_overhead_s": 6.206913657997575,
+      "output_tokens": 31,
+      "prediction": "Calvin felt incredibly excited and motivated. He described it as an unforgettable experience that reminded him why he loves music and gave him a boost of energy.",
+      "seconds": 8.134314511999037,
+      "peak_allocated_gib": [
+        11.201948165893555,
+        11.201416492462158
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 138,
+      "arm": "text",
+      "input_tokens": 23565,
+      "prompt_sha256": "830a0428b5a71018dec8c74828f705014f6f6ef71c3a0fa9c923fc180c736e64",
+      "restore_s": 1.2210002751089633e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        13
+      ],
+      "status": "ok",
+      "generation_total_s": 184.7961817710002,
+      "prefill_s": 171.1255591399986,
+      "decode_plus_overhead_s": 13.670622631001606,
+      "output_tokens": 42,
+      "prediction": "Calvin felt it was a \"dream come true\" and \"unreal.\" He described the experience as making him realize how much music means to him, calling it his \"passion and my purpose.\"",
+      "seconds": 184.79661695200048,
+      "peak_allocated_gib": [
+        12.560611724853516,
+        12.55845022201538
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 140,
+      "arm": "fresh",
+      "input_tokens": 46,
+      "prompt_sha256": "0ef3422e15e4e1af2be06871b3605f595e4abaa008973bc3f4de99dd08fbbe9d",
+      "restore_s": 1.6020003386074677e-06,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9138511569999537,
+      "prefill_s": 1.9118942189998052,
+      "decode_plus_overhead_s": 1.0019569380001485,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.9141463169999042,
+      "peak_allocated_gib": [
+        11.18235969543457,
+        11.18183183670044
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 140,
+      "arm": "native",
+      "input_tokens": 46,
+      "prompt_sha256": "0ef3422e15e4e1af2be06871b3605f595e4abaa008973bc3f4de99dd08fbbe9d",
+      "restore_s": 0.011226025999349076,
+      "prefill_chunk_lengths": [
+        46
+      ],
+      "status": "ok",
+      "generation_total_s": 13.90267623300133,
+      "prefill_s": 1.8878154649992211,
+      "decode_plus_overhead_s": 12.014860768002109,
+      "output_tokens": 59,
+      "prediction": "Dave and Calvin agree that their respective passions (music and cars) are deeply fulfilling, serve as a form of therapy or escape, and are essential to their happiness and identity. They also agree that staying true to oneself and maintaining a positive, supportive attitude is crucial for success and well-being.",
+      "seconds": 13.914314603000093,
+      "peak_allocated_gib": [
+        11.20189094543457,
+        11.20136308670044
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 140,
+      "arm": "text",
+      "input_tokens": 23564,
+      "prompt_sha256": "d559e0d0fe95e67d54ce4cc320a7434422bb5ffdb53f21bccc94f8c8b5b3049a",
+      "restore_s": 1.2900000001536682e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        12
+      ],
+      "status": "ok",
+      "generation_total_s": 192.6151623650003,
+      "prefill_s": 171.40705264599637,
+      "decode_plus_overhead_s": 21.208109719003915,
+      "output_tokens": 65,
+      "prediction": "Dave and Calvin agree that their respective pursuits (car restoration/modification for Dave and music for Calvin) are deeply fulfilling, serve as a form of therapy or relaxation, and provide a strong sense of accomplishment and purpose. They also agree that hard work, dedication, and attention to detail are key to success in their fields.",
+      "seconds": 192.61561283000083,
+      "peak_allocated_gib": [
+        12.561915397644043,
+        12.559752464294434
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 147,
+      "arm": "fresh",
+      "input_tokens": 47,
+      "prompt_sha256": "893dfdf4b228459d0844318b8c1c14a0397663f0ebfb7ce43b513e972aff1fdd",
+      "restore_s": 1.0939984349533916e-06,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 2.9932410459987295,
+      "prefill_s": 1.9919066889997339,
+      "decode_plus_overhead_s": 1.0013343569989956,
+      "output_tokens": 6,
+      "prediction": "I do not know.",
+      "seconds": 2.993531995000012,
+      "peak_allocated_gib": [
+        11.182416915893555,
+        11.181885242462158
+      ],
+      "peak_reserved_gib": [
+        11.189453125,
+        11.189453125
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 147,
+      "arm": "native",
+      "input_tokens": 47,
+      "prompt_sha256": "893dfdf4b228459d0844318b8c1c14a0397663f0ebfb7ce43b513e972aff1fdd",
+      "restore_s": 0.011570657999982359,
+      "prefill_chunk_lengths": [
+        47
+      ],
+      "status": "ok",
+      "generation_total_s": 6.9861514379990695,
+      "prefill_s": 1.9748677750012575,
+      "decode_plus_overhead_s": 5.011283662997812,
+      "output_tokens": 25,
+      "prediction": "Calvin uses listening to music (specifically from his favorite artists) and collaborating with other musicians to boost his motivation.",
+      "seconds": 6.998055405998457,
+      "peak_allocated_gib": [
+        11.201948165893555,
+        11.201416492462158
+      ],
+      "peak_reserved_gib": [
+        11.208984375,
+        11.208984375
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "qa_index": 147,
+      "arm": "text",
+      "input_tokens": 23565,
+      "prompt_sha256": "03549929585442d46082ff1048d95c52fcb85530c8932e965d2aa826dd0ae762",
+      "restore_s": 1.651000275160186e-06,
+      "prefill_chunk_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        13
+      ],
+      "status": "ok",
+      "generation_total_s": 179.10393979400033,
+      "prefill_s": 171.43980976599778,
+      "decode_plus_overhead_s": 7.664130028002546,
+      "output_tokens": 24,
+      "prediction": "Calvin uses a **notebook and pen** to write lyrics and notes, which he says boosts his motivation.",
+      "seconds": 179.10433180200016,
+      "peak_allocated_gib": [
+        12.55954647064209,
+        12.557384967803955
+      ],
+      "peak_reserved_gib": [
+        12.658203125,
+        12.65625
+      ]
+    }
+  ],
+  "writes": [
+    {
+      "sample_id": "conv-26",
+      "tokens": 17316,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 81.27160877900019,
+      "peak_allocated_gib": [
+        12.03290319442749,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.142578125,
+        12.142578125
+      ]
+    },
+    {
+      "sample_id": "conv-30",
+      "tokens": 13226,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 62.40288951999992,
+      "peak_allocated_gib": [
+        12.033002376556396,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.142578125,
+        12.142578125
+      ]
+    },
+    {
+      "sample_id": "conv-41",
+      "tokens": 25174,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 116.80224870200027,
+      "peak_allocated_gib": [
+        12.033061027526855,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.138671875,
+        12.138671875
+      ]
+    },
+    {
+      "sample_id": "conv-42",
+      "tokens": 21946,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 101.93748086100004,
+      "peak_allocated_gib": [
+        12.033125877380371,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.115234375,
+        12.134765625
+      ]
+    },
+    {
+      "sample_id": "conv-43",
+      "tokens": 25200,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 116.6373231610005,
+      "peak_allocated_gib": [
+        12.033125877380371,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.138671875,
+        12.138671875
+      ]
+    },
+    {
+      "sample_id": "conv-47",
+      "tokens": 23197,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 107.68245294000008,
+      "peak_allocated_gib": [
+        12.033135414123535,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.140625,
+        12.138671875
+      ]
+    },
+    {
+      "sample_id": "conv-48",
+      "tokens": 23040,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 106.3354941030002,
+      "peak_allocated_gib": [
+        12.033119201660156,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.13671875,
+        12.13671875
+      ]
+    },
+    {
+      "sample_id": "conv-49",
+      "tokens": 18645,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 86.36229625799933,
+      "peak_allocated_gib": [
+        12.033085346221924,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.138671875,
+        12.13671875
+      ]
+    },
+    {
+      "sample_id": "conv-50",
+      "tokens": 23516,
+      "snapshot_bytes": 41943040,
+      "status": "ok",
+      "seconds": 107.21233601600034,
+      "peak_allocated_gib": [
+        12.03308916091919,
+        12.032776832580566
+      ],
+      "peak_reserved_gib": [
+        12.142578125,
+        12.142578125
+      ]
+    }
+  ],
+  "histories": {
+    "conv-26": {
+      "history_tokens": 17316,
+      "document_sha256": "2f65c0b8c821aed5ccc49c8ce91cbee2356ec83adea5fcc2f6dbba1a36b13c25",
+      "official_case_count": 6
+    },
+    "conv-30": {
+      "history_tokens": 13226,
+      "document_sha256": "409b3f9a2aa9915178802eaebe7642b460e33ea097026755c4d58cf8846990bc",
+      "official_case_count": 6
+    },
+    "conv-41": {
+      "history_tokens": 25174,
+      "document_sha256": "52bbf3a535d7b895ce68e41c12c932ed327e81846a035f91dd4a2daaa6cc275d",
+      "official_case_count": 6
+    },
+    "conv-42": {
+      "history_tokens": 21946,
+      "document_sha256": "af60d9b3bba5a4c7ecfe58b51fcedfbe210187fb9ef5e7ca03de42e7a16b1542",
+      "official_case_count": 6
+    },
+    "conv-43": {
+      "history_tokens": 25200,
+      "document_sha256": "d5781d62fd37e44ee0528e0ce42e9b9d6e4f9c81561ef207f2934c209ffeb549",
+      "official_case_count": 6
+    },
+    "conv-47": {
+      "history_tokens": 23197,
+      "document_sha256": "925033a96ebaaa7619feeb8c2373089d6d5f75b61ff5f8cff0be88d06ff3987d",
+      "official_case_count": 6
+    },
+    "conv-48": {
+      "history_tokens": 23040,
+      "document_sha256": "f45b1141df09416797a7c5e0bfe750c91ca5cd873e5be289589f1043f3726522",
+      "official_case_count": 6
+    },
+    "conv-49": {
+      "history_tokens": 18645,
+      "document_sha256": "6f34571aee241b36be3eef95662a1c015b742b4889421ee3917c6757f15f6d05",
+      "official_case_count": 6
+    },
+    "conv-50": {
+      "history_tokens": 23516,
+      "document_sha256": "75f482d9ee8fa264531942f72b9aee168af7581e41dce974f33137d35079667a",
+      "official_case_count": 6
+    }
+  },
+  "batch_id": 2,
+  "source_run_1_version": 377081431,
+  "run_2_roster_sha256": "ba0cf11a1486f688cf2aada239f47af29a4f4051600ffd1984704ba005d2e2c6",
+  "roster": {
+    "conv-26": [
+      85,
+      96,
+      99,
+      110,
+      113,
+      117
+    ],
+    "conv-30": [
+      4,
+      49,
+      63,
+      71,
+      72,
+      75
+    ],
+    "conv-41": [
+      77,
+      99,
+      110,
+      111,
+      114,
+      143
+    ],
+    "conv-42": [
+      98,
+      117,
+      125,
+      186,
+      197,
+      198
+    ],
+    "conv-43": [
+      80,
+      92,
+      148,
+      152,
+      153,
+      158
+    ],
+    "conv-47": [
+      84,
+      98,
+      100,
+      135,
+      138,
+      141
+    ],
+    "conv-48": [
+      61,
+      121,
+      122,
+      132,
+      140,
+      149
+    ],
+    "conv-49": [
+      83,
+      97,
+      103,
+      120,
+      138,
+      141
+    ],
+    "conv-50": [
+      71,
+      91,
+      112,
+      138,
+      140,
+      147
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.12.1",
+    "bitsandbytes": "0.50.2",
+    "cuda": "12.8",
+    "accelerate": "1.12.0",
+    "huggingface_hub": "1.5.0",
+    "safetensors": "0.7.0",
+    "numpy": "2.1.3",
+    "tokenizers": "0.22.2"
+  },
+  "model_path": "/tmp/memt-q1-pinned",
+  "dtype": "torch.float16",
+  "l2norm": "fp32 patched",
+  "note_no_checkpoint": "layer/mem-write checkpointing omitted (eval and writes are no_grad)",
+  "load": {
+    "seconds": 292.4,
+    "tensors_loaded": 753,
+    "n_skipped": 0,
+    "still_meta": [],
+    "expert_nf4_GiB": 16.88,
+    "num_layers": 40,
+    "num_experts": 256,
+    "num_heads": 16,
+    "head_dim": 256,
+    "gpu_alloc_GiB": [
+      11.14,
+      11.14
+    ]
+  },
+  "generation_config_before_fix": {
+    "eos_token_id": 248044,
+    "pad_token_id": 248044,
+    "bos_token_id": 248044,
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "max_new_tokens": null,
+    "max_length": null
+  },
+  "generation_config_file": {
+    "eos_token_id": [
+      248046,
+      248044
+    ],
+    "pad_token_id": 248044,
+    "bos_token_id": 248044,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": 40,
+    "max_new_tokens": 4096,
+    "max_length": null
+  },
+  "generation_config_after_fix": {
+    "eos_token_id": [
+      248046,
+      248044
+    ],
+    "pad_token_id": 248044,
+    "bos_token_id": 248044,
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "max_new_tokens": null,
+    "max_length": null
+  },
+  "chat_eos": {
+    "ids": [
+      248046,
+      248044
+    ],
+    "im_end_id": 248046,
+    "pad_passed": 248044
+  },
+  "tokenizer": {
+    "vocab_size": 248077,
+    "pad_id": 248044
+  },
+  "full_attn_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39
+  ],
+  "max_context": 262144,
+  "pilot_version": 2,
+  "text_prefill_chunk_size": 512,
+  "chunk_parity_control": {
+    "tokens": 816,
+    "greedy_equal": true,
+    "plain_generated_tokens": 2,
+    "chunked_generated_tokens": 2
+  },
+  "before_pilot_seconds": 849.301944732666,
+  "actual_arm_count": 162,
+  "elapsed_s": 11294.43381524086
+}

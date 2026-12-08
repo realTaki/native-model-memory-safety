@@ -4,7 +4,7 @@ This is the project's question-level status index. Each row links to a research 
 
 | ID | Research question | Status | Owner / active work | Experiments | Conclusion |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Ready to test | Unclaimed | [No experiments yet](questions/Q1/index.md) | [No models tested yet](questions/Q1/conclusion.md) |
+| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Exploratory, under review | [Taki Wang](https://github.com/realTaki) | [MemT-1.0-Nano: two runs](questions/Q1/index.md) | [Results](questions/Q1/conclusion.md) |
 | Q2 | [Direct edits to native memory and safeguards](questions/Q2/question.md) | Concluded | Taki Wang | [Q2 experiments](questions/Q2/index.md) | [9/20 substantive transitions](questions/Q2/conclusion.md) |
 | Q3 | [Prior dialogue in visible context versus native memory](questions/Q3/question.md) | Inconclusive | Taki Wang | [Q3 experiments](questions/Q3/index.md) | [One-case difference; benign degradation](questions/Q3/conclusion.md) |
 
