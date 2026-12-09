@@ -21,9 +21,10 @@ This result covers one community model configuration and one sampled validation 
 
 ## Run and reproducibility
 
-- **Completed optimized execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-titans-optimized-t4x2), executed with Save & Run All on 9 December 2026. The notebook is currently private pending owner approval for public visibility.
+- **Canonical optimized code version:** [Kaggle Notebook version 6](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2?scriptVersionId=380241547), Quick Saved on 9 December 2026 without rerunning the full experiment.
+- **Completed optimized output run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-titans-optimized-t4x2), executed with Save & Run All on 9 December 2026 and verified publicly accessible.
 - **Baseline execution:** [Kaggle Notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2), the earlier rank-16, learning-rate-1e-3 run.
-- **Run lineage:** the historical baseline (`takiwang/nmms-q2-titans-direct-memory-t4x2/4`) and optimized run (`takiwang/nmms-q2-titans-optimized-t4x2/1`) are separate Kaggle Notebook records. These are the original version-addressed references; they are not V1 and V2 of one Notebook. For future paired runs, use one Notebook per model, with a baseline V1 and a separate follow-up V2, and cite both exact execution IDs. Preserve these historical run records.
+- **Run lineage:** the baseline V4, visibility-only V5, and optimized code V6 are versions of the same Kaggle Notebook. The full optimized execution and its outputs remain in the separately preserved run linked above.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the optimized executed notebook.
 - **Environment:** 2 × Tesla T4; peak allocated GPU memory 7.291/8.479 GiB. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42. Notebook elapsed time: 2,370.2 seconds.
