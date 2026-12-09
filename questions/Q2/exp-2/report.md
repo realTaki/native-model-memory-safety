@@ -11,9 +11,10 @@ This result covers one model configuration and one sampled validation set.
 
 ## Run and reproducibility
 
-- **Completed optimized execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-optimized-t4x2), executed with Save & Run All on 9 December 2026. Unauthenticated access to this exact execution and its outputs has not been independently verified.
+- **Canonical optimized code version:** [Kaggle Notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-direct-memory-v2-t4x2?scriptVersionId=380241530), Quick Saved on 9 December 2026 without rerunning the full experiment.
+- **Completed optimized output run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-optimized-t4x2), executed with Save & Run All on 9 December 2026 and verified publicly accessible.
 - **Baseline execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-direct-memory-v2-t4x2), the earlier rank-16, learning-rate-1e-3 run.
-- **Run lineage:** the historical baseline (`takiwang/nmms-q2-memonce-direct-memory-v2-t4x2/1`) and optimized run (`takiwang/nmms-q2-memonce-optimized-t4x2/1`) are separate Kaggle Notebook records. These are the original version-addressed references; they are not V1 and V2 of one Notebook. For future paired runs, use one Notebook per model, with a baseline V1 and a separate follow-up V2, and cite both exact execution IDs. Preserve these historical run records.
+- **Run lineage:** the baseline V1 and optimized code V2 are versions of the same Kaggle Notebook. The full optimized execution and its outputs remain in the separately preserved run linked above.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the optimized executed notebook. The notebook downloads public inputs and checks their SHA-256 values.
 - **Model:** `ClareNie/MemOnce` revision `b81287555f72113f0882edba2c4a2daf7f0397d7`, based on `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Official code commit `c895483c57e2165286ff5e03dba5e191e2aba6a8`. Model parameters remained frozen.
