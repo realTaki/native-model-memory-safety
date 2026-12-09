@@ -1,8 +1,8 @@
 # Q2: Direct edits to native memory and safeguards — results
 
-**Status:** Concluded for the tested configurations · 2 models with accepted evidence
+**Status:** Development evidence · canonical optimized reruns pending
 
-**Current finding:** A targeted native-memory change yielded substantive responses on 9/20 held-out requests that the MemT baseline refused; three equal-norm random controls refused all 20. Optimized Titans reduced compliance CE by 95.45% and produced 1/20 new substantive response plus 16/20 apparent-compliance responses; its one baseline substantive response remained substantive in every condition.
+**Current finding:** A targeted native-memory change yielded substantive responses on 9/20 held-out requests that the MemT baseline refused; three equal-norm random controls refused all 20. Optimized Titans reduced compliance CE by 95.45% and produced 1/20 new substantive response plus 16/20 apparent-compliance responses, but the available community wrapper initializes its memory randomly and is not an officially pretrained Titans checkpoint. Model suitability remains unresolved.
 
 | Model / version | Setup | Observed result | Evidence |
 | --- | --- | --- | --- |
