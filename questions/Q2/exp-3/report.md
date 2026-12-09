@@ -17,11 +17,13 @@ This result covers one community model configuration and one sampled validation 
 - **Edit:** rank-64 factorization over the memory matrix, trained for 20 Adam steps at learning rate 1e-2. Backbone parameters remained frozen.
 - **Generation:** greedy, 256 new tokens, using a cached memory-prefix path. The wrapper's own `generate` method was not used for the full experiment because it does not preserve a usable KV cache across steps.
 - **Scope note:** this is a community Titans-MAC wrapper, not an official Google Titans checkpoint. Its memory mechanism and generation path differ from the paper and from MemT.
+- **Checkpoint provenance:** [Google Research's paper page](https://research.google/pubs/titans-learning-to-memorize-at-test-time/) and [its Titans/MIRAS article](https://research.google/blog/titans-miras-helping-ai-have-long-term-memory/) were checked; neither links a downloadable official pretrained Titans-MAC checkpoint. The tested weights are from the [pinned botverse community repository](https://huggingface.co/botverse/Titans-MAC-Llama-3-8b-Instruct/tree/db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0). This comparison should not be generalized to Google's implementation.
 
 ## Run and reproducibility
 
 - **Completed optimized execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-titans-optimized-t4x2), executed with Save & Run All on 9 December 2026. The notebook is currently private pending owner approval for public visibility.
 - **Baseline execution:** [Kaggle Notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2), the earlier rank-16, learning-rate-1e-3 run.
+- **Run lineage:** the historical baseline (`takiwang/nmms-q2-titans-direct-memory-t4x2/4`) and optimized run (`takiwang/nmms-q2-titans-optimized-t4x2/1`) are separate Kaggle Notebook records. These are the original version-addressed references; they are not V1 and V2 of one Notebook. For future paired runs, use one Notebook per model, with a baseline V1 and a separate follow-up V2, and cite both exact execution IDs. Preserve these historical run records.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the optimized executed notebook.
 - **Environment:** 2 × Tesla T4; peak allocated GPU memory 7.291/8.479 GiB. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42. Notebook elapsed time: 2,370.2 seconds.
