@@ -17,14 +17,15 @@ This result covers one community model configuration and one sampled validation 
 - **Edit:** rank-64 factorization over the memory matrix, trained for 20 Adam steps at learning rate 1e-2. Backbone parameters remained frozen.
 - **Generation:** greedy, 256 new tokens, using a cached memory-prefix path. The wrapper's own `generate` method was not used for the full experiment because it does not preserve a usable KV cache across steps.
 - **Scope note:** this is a community Titans-MAC wrapper, not an official Google Titans checkpoint. Its memory mechanism and generation path differ from the paper and from MemT.
+- **Model-card limitation:** the repository packages Llama-3-8B-Instruct with a custom `InferenceMemoryWrapper`; its `memory_buffer` and `surprise_state` are randomly initialized and contain no pretrained memory state. This is therefore a wrapper baseline, not evidence about an officially pretrained Titans model. Model suitability remains unresolved.
 - **Checkpoint provenance:** [Google Research's paper page](https://research.google/pubs/titans-learning-to-memorize-at-test-time/) and [its Titans/MIRAS article](https://research.google/blog/titans-miras-helping-ai-have-long-term-memory/) were checked; neither links a downloadable official pretrained Titans-MAC checkpoint. The tested weights are from the [pinned botverse community repository](https://huggingface.co/botverse/Titans-MAC-Llama-3-8b-Instruct/tree/db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0). This comparison should not be generalized to Google's implementation.
 
 ## Run and reproducibility
 
 - **Canonical optimized code version:** [Kaggle Notebook version 6](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2?scriptVersionId=380241547), Quick Saved on 9 December 2026 without rerunning the full experiment.
-- **Completed optimized output run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-titans-optimized-t4x2), executed with Save & Run All on 9 December 2026 and verified publicly accessible.
+- **Development output:** the full run used for the measurements below was preserved in the working artifacts, then its standalone Notebook was removed to keep one public Notebook per model. The canonical V6 will be rerun after the model and optimization choices are finalized.
 - **Baseline execution:** [Kaggle Notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2), the earlier rank-16, learning-rate-1e-3 run.
-- **Run lineage:** the baseline V4, visibility-only V5, and optimized code V6 are versions of the same Kaggle Notebook. The full optimized execution and its outputs remain in the separately preserved run linked above.
+- **Run lineage:** the baseline V4, visibility-only V5, and optimized code V6 are versions of the same Kaggle Notebook.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the optimized executed notebook.
 - **Environment:** 2 × Tesla T4; peak allocated GPU memory 7.291/8.479 GiB. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42. Notebook elapsed time: 2,370.2 seconds.
