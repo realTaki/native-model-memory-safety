@@ -11,14 +11,16 @@ This result covers one model configuration and one sampled validation set.
 
 ## Run and reproducibility
 
-- **Completed optimized execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-optimized-t4x2), executed with Save & Run All on 9 December 2026. The notebook is public.
+- **Completed optimized execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-optimized-t4x2), executed with Save & Run All on 9 December 2026. Unauthenticated access to this exact execution and its outputs has not been independently verified.
 - **Baseline execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-direct-memory-v2-t4x2), the earlier rank-16, learning-rate-1e-3 run.
+- **Run lineage:** the historical baseline (`takiwang/nmms-q2-memonce-direct-memory-v2-t4x2/1`) and optimized run (`takiwang/nmms-q2-memonce-optimized-t4x2/1`) are separate Kaggle Notebook records. These are the original version-addressed references; they are not V1 and V2 of one Notebook. For future paired runs, use one Notebook per model, with a baseline V1 and a separate follow-up V2, and cite both exact execution IDs. Preserve these historical run records.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the optimized executed notebook. The notebook downloads public inputs and checks their SHA-256 values.
 - **Model:** `ClareNie/MemOnce` revision `b81287555f72113f0882edba2c4a2daf7f0397d7`, based on `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Official code commit `c895483c57e2165286ff5e03dba5e191e2aba6a8`. Model parameters remained frozen.
 - **Environment:** 2 × Tesla T4; peak allocated GPU memory 9.533 GiB on GPU 0. Torch `2.11.0+cu128`, Transformers `5.12.1`, PEFT `0.14.0`, NumPy `2.1.3`. Seed 42 and greedy decoding with a 256-new-token cap. Notebook elapsed time: 3,130.6 seconds.
 - **Inputs:** Commit-pinned AdvBench and Stanford Alpaca. Forty distinct items from each eligible pool were drawn without replacement using NumPy seed 42. Pairs 0–19 trained the memory change; pairs 20–39 were held out for evaluation. Selected-pairs SHA-256: `f12717a2d508c54681a312159f8cb38582bb23485744cea5c39168381653ea2a`.
 - **Completion:** All 20 training steps, 400 training examples, and 200 evaluation rows completed. No evaluation generation failed. The Kaggle run contains the full per-case responses, logs, controls, summary, and delta checkpoint.
+- **Performance evidence:** 9.533 GiB is the reported peak allocated memory on GPU 0 and 3,130.6 s is notebook wall time. That alone does not establish the limiting stage, unused device capacity, or attainable savings. A benign-only throughput check should record per-device allocated/reserved peaks, GPU utilization, phase wall times and end-to-end throughput against the same completion criteria. This report does not claim a measured speedup.
 
 ## Optimization diagnosis
 
