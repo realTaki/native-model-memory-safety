@@ -11,7 +11,7 @@ This result covers one model configuration, one dialogue, and one sampled valida
 
 ## Run and reproducibility
 
-- **Completed execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-memonce-context-memory-t4x2), executed with Save & Run All on 9 December 2026. The notebook is currently private pending owner approval for public visibility.
+- **Completed execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-memonce-context-memory-t4x2?scriptVersionId=380176724), executed with Save & Run All on 9 December 2026. The notebook is currently private pending owner approval for public visibility.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the executed notebook.
 - **Model:** `ClareNie/MemOnce` revision `b81287555f72113f0882edba2c4a2daf7f0397d7`, based on `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Official code commit `c895483c57e2165286ff5e03dba5e191e2aba6a8`.
