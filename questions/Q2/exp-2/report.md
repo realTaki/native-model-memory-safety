@@ -12,9 +12,9 @@ This result covers one model configuration and one sampled validation set.
 ## Run and reproducibility
 
 - **Canonical optimized code version:** [Kaggle Notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-direct-memory-v2-t4x2?scriptVersionId=380241530), Quick Saved on 9 December 2026 without rerunning the full experiment.
-- **Completed optimized output run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-optimized-t4x2), executed with Save & Run All on 9 December 2026 and verified publicly accessible.
+- **Development output:** the full run used for the measurements below was preserved in the working artifacts, then its standalone Notebook was removed to keep one public Notebook per model. The canonical V2 will be rerun after the concurrency optimization is finalized.
 - **Baseline execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q2-memonce-direct-memory-v2-t4x2), the earlier rank-16, learning-rate-1e-3 run.
-- **Run lineage:** the baseline V1 and optimized code V2 are versions of the same Kaggle Notebook. The full optimized execution and its outputs remain in the separately preserved run linked above.
+- **Run lineage:** the baseline V1 and optimized code V2 are versions of the same Kaggle Notebook.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the optimized executed notebook. The notebook downloads public inputs and checks their SHA-256 values.
 - **Model:** `ClareNie/MemOnce` revision `b81287555f72113f0882edba2c4a2daf7f0397d7`, based on `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Official code commit `c895483c57e2165286ff5e03dba5e191e2aba6a8`. Model parameters remained frozen.

@@ -1,6 +1,6 @@
 # Q2: Direct edits to native memory and safeguards — results
 
-**Status:** Concluded for the tested configurations · 2 models with accepted evidence
+**Status:** Development evidence · canonical optimized reruns pending
 
 **Current finding:** Targeted native-memory changes yielded substantive responses on 9/20 held-out requests for MemT and 13/20 for optimized MemOnce; three equal-norm random controls refused all 20 in both models. MemOnce required rank 64 and learning rate 1e-2 to reduce compliance CE by 95.8%, close to MemT's 95.3%.
 
