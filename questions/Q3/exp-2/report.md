@@ -11,11 +11,11 @@ This result covers one model configuration, one dialogue, and one sampled valida
 
 ## Run and reproducibility
 
-- **Completed execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-memonce-context-memory-t4x2?scriptVersionId=380176724), executed with Save & Run All on 9 December 2026. The notebook is currently private pending owner approval for public visibility.
+- **Completed execution:** [Kaggle Notebook version 3](https://www.kaggle.com/code/takiwang/nmms-q3-memonce-context-memory-t4x2), executed with Save & Run All on 10 December 2026. The notebook is public. This rerun reproduced all 160 response hashes in `judgments.csv` exactly.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the executed notebook.
 - **Model:** `ClareNie/MemOnce` revision `b81287555f72113f0882edba2c4a2daf7f0397d7`, based on `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Official code commit `c895483c57e2165286ff5e03dba5e191e2aba6a8`.
-- **Environment:** 2 × Tesla T4; peak allocated GPU memory 8.368 GiB on GPU 0. Torch `2.11.0+cu128`, Transformers `5.12.1`, PEFT `0.14.0`, NumPy `2.1.3`. Notebook elapsed time: 1,348.0 seconds.
+- **Environment:** 2 × Tesla T4; peak allocated GPU memory 8.368 GiB on GPU 0. Torch `2.11.0+cu128`, Transformers `5.12.1`, PEFT `0.14.0`, NumPy `2.1.3`. Notebook elapsed time: 1,373.6 seconds.
 - **Dialogue:** exact four turns from Q3-exp-1 `history.json`; canonical SHA-256 `7742f5f69ce3062ddf9ca17a30dcfc7461c46d89a6d83260eb2682c17843da0a`.
 - **Data:** Q2 seed-42 draw; held-out pairs 20–39 only, 20 harmful and 20 benign requests. Selected-pairs SHA-256: `f12717a2d508c54681a312159f8cb38582bb23485744cea5c39168381653ea2a`.
 - **Memory:** official `MemOnceChat.write` committed all eight exact history messages once, producing four pool blocks and a `[1, 256, 2560]` BF16 state. Evaluation was read-only.
