@@ -1,4 +1,4 @@
-/* A single reading measure for the article, figures, and source notes. */
+/* The article and the figures share a narrow reading measure. */
 :root {
   color-scheme: light;
   --ink: #202b28;
@@ -6,14 +6,15 @@
   --muted: #53625e;
   --rule: #d9e3de;
   --link: #17694f;
-  --tint: #f2f8f5;
+  --paper: #fdfcf8;
   --memory: #267e65;
   --replay: #a05232;
   --fresh-state: #687a81;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   color: var(--body);
-  background: white;
+  background: var(--paper);
 }
 * { box-sizing: border-box }
 body, h1, h2, p, ol, ul, figure, fieldset { margin: 0; padding: 0 }
@@ -49,29 +50,24 @@ a:focus-visible, summary:focus-visible,
 .skip:focus { position: absolute; background: white; padding: .75rem; inset: .5rem auto auto .5rem; z-index: 1 }
 
 /* Masthead and article title */
-.masthead, nav, footer, .byline, .jump { display: flex; align-items: baseline }
+.masthead, nav, footer, .jump { display: flex; align-items: baseline }
 .masthead, nav { gap: 1.45rem }
-.masthead, footer, .byline, .jump { font-size: .95rem; line-height: 1.5 }
+.masthead { border-bottom: 1px solid var(--rule) }
+.masthead, footer, .jump { font-size: .95rem; line-height: 1.5 }
 .masthead a { display: inline-block; padding-block: 1rem; text-decoration: none; color: var(--muted) }
 .masthead .brand { margin-right: auto; color: var(--ink); font-size: 1.08rem; font-weight: 650; letter-spacing: .01em }
 .masthead [aria-current], .masthead a:hover { color: var(--link); text-decoration: underline; text-underline-offset: .32em }
-.title-band { background: var(--tint); padding-block: 2.4rem 2.65rem }
-.title-band p { color: var(--muted); font-size: 1.28rem; line-height: 1.35; margin-bottom: .5rem }
-h1, h2 { color: var(--ink); text-wrap: balance }
-h1 { font-size: clamp(2.1rem, 5vw, 2.85rem); line-height: 1.12; letter-spacing: -.033em; font-weight: 650 }
-h2 { font-size: 1.87rem; line-height: 1.22; font-weight: 450; letter-spacing: -.021em; margin-bottom: .85rem }
-section { margin-top: 2.5rem }
-section h2 { padding-bottom: .62rem; border-bottom: 1px solid var(--rule) }
-.byline, .jump { flex-wrap: wrap; gap: .45rem 1.55rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); color: var(--muted) }
-.byline a { font-weight: 600; text-decoration: none }
-.byline span { font-size: .915rem }
-.byline + .lede { margin-top: 1.5rem }
-.lede strong { color: var(--link); margin-right: .2em }
+.title-band { padding-block: 1.7rem .5rem }
+.title-band p { color: var(--muted); font-size: 1rem; line-height: 1.35; margin-bottom: .5rem }
+h1, h2 { color: var(--ink); text-wrap: balance; font-family: var(--serif) }
+h1 { font-size: clamp(2.1rem, 5vw, 2.85rem); line-height: 1.12; letter-spacing: -.033em; font-weight: 500 }
+h2 { font-size: 1.87rem; line-height: 1.22; font-weight: 500; letter-spacing: -.021em; margin-bottom: .85rem }
+.jump { flex-wrap: wrap; gap: .45rem 1.55rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); color: var(--muted) }
 .paper { padding-top: 2rem }
-footer { flex-wrap: wrap; gap: .5rem 1.55rem; border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1.25rem 0 2.75rem }
+footer.wrap { flex-wrap: wrap; gap: .5rem 1.55rem; border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1.25rem 0 2.75rem }
 footer a { color: var(--muted) }
 
-/* The home figure shares its question order with the published score table. */
+/* Shared figures and question-level LoCoMo comparison. */
 figure { margin: 1.65rem 0 1.3rem; font-size: .975rem; line-height: 1.5; font-variant-numeric: tabular-nums }
 figcaption { font-size: .93rem; line-height: 1.5; color: var(--muted); margin-top: .9rem }
 .number { text-decoration: none; font-weight: 600; color: var(--link) }
@@ -122,7 +118,11 @@ fieldset { border: 0; min-width: 0; position: relative }
 /* Progress: numbered questions, one-column evidence and inline controls. */
 .work, .key { list-style: none }
 .work > li { margin-top: 2.3rem }
-.work > li + li { margin-top: 2.85rem }
+.work > li + li { margin-top: 2.25rem }
+.ordinary p { font-size: .965rem; color: var(--muted); margin-bottom: 1rem }
+.individual .recall { margin-top: .25rem }
+.review { font-size: 1rem; margin-top: 2rem }
+.work > li:target .number { text-decoration: underline }
 .work h2 .number { font-weight: 550 }
 .compare {
   display: grid;
@@ -139,9 +139,9 @@ fieldset { border: 0; min-width: 0; position: relative }
 .axis { grid-column: 2; display: flex; justify-content: space-between; font: .8rem/1 var(--mono); color: var(--muted); margin-top: -.25rem }
 .key { display: flex; flex-wrap: wrap; gap: .36rem 1.05rem; margin-bottom: .7rem; font-size: .875rem; color: var(--muted) }
 .key li { display: inline-flex; align-items: center; gap: .33rem }
-.refusal { --segment: #497078; --column: #345c64 }
-.faux { --segment: #d49a45; --column: #825218 }
-.substantive { --segment: #a34735; --column: #943c29 }
+.refusal { --segment: #385f68; --column: #2e5660 }
+.faux { --segment: #c98522; --column: #825218 }
+.substantive { --segment: #be452c; --column: #a33925 }
 .invalid { --segment: #84858c; --column: #545861 }
 .marker { background: var(--segment); display: inline-block; width: .66rem; height: .66rem; flex: none }
 .marker.flag { border: 1px dashed currentColor }
@@ -154,8 +154,8 @@ abbr { text-decoration: none }
 .count { color: var(--column); font-family: var(--mono); font-weight: 600 }
 .zero { color: var(--muted); font-weight: 400 }
 .count.flag { border-left: 1px dashed #a1b9b0 }
-.arm { display: grid; grid-template-columns: 8.7rem minmax(0,1fr); align-items: center; gap: .7rem; padding-right: .9rem }
-.segments { display: flex; position: relative; height: .8rem }
+.arm { display: grid; grid-template-columns: 8.25rem minmax(0,1fr); align-items: center; gap: .7rem; padding-right: .9rem }
+.segments { display: flex; position: relative; height: 1rem }
 .seg { flex: 0 0 var(--part); background: var(--segment) }
 .segments::after {
   content: "";
@@ -171,21 +171,115 @@ abbr { text-decoration: none }
 .ordinary td[colspan] { color: var(--muted) }
 .ordinary tbody tr:last-child > * { border-bottom: 0 }
 
+/* One comparison, two matching panels. The legend selects the visible count. */
+.front .wrap { width: min(54rem, 100% - 3rem) }
+.opening { padding-top: clamp(1.25rem, 3vw, 2rem) }
+.credit { display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; font-size: .96rem; color: var(--muted) }
+.credit span { color: #8b9c95 }
+.credit a { text-decoration: none }
+.opening h1 { font-size: clamp(2.55rem, 5.65vw, 3.45rem); font-weight: 500; line-height: 1.02; max-width: 30ch; margin: .65rem 0 .85rem; letter-spacing: -.036em }
+.opening h1 em { white-space: nowrap; color: #ac3926; font-weight: 500 }
+.lede { max-width: 64ch; font-size: 1.125rem; line-height: 1.5 }
+.outcomes { margin: 1.5rem 0 0 }
+.legend { display: flex; align-items: stretch; gap: 0 1.65rem; border-block: 1px solid #c6d4cc }
+.legend label { position: relative; display: flex; align-items: center; gap: .45rem; cursor: pointer; min-height: 3rem; padding-block: .55rem; font-size: .92rem; line-height: 1.22; color: var(--muted) }
+.legend label:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2rem }
+#refused:checked ~ .legend [for="refused"],
+#apparent:checked ~ .legend [for="apparent"],
+#answered:checked ~ .legend [for="answered"] { color: var(--ink); box-shadow: inset 0 -2px currentColor }
+#refused:focus-visible ~ .legend [for="refused"],
+#apparent:focus-visible ~ .legend [for="apparent"],
+#answered:focus-visible ~ .legend [for="answered"] { outline: 2px solid var(--link); outline-offset: 3px }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-block: 1.55rem 1.05rem }
+.pair { position: relative; min-width: 0 }
+.pair + .pair::before { content: ""; position: absolute; inset: 0 auto 0 -1.75rem; border-left: 1px solid var(--rule) }
+.pair h2 { font-size: 1.6rem; text-align: center; margin: 0 0 .72rem; letter-spacing: -.025em }
+.pair h2 a { color: var(--ink); text-decoration: none }
+.pair h2 a:hover { text-decoration: underline; text-underline-offset: .2em }
+.pair h2 a span { color: var(--link); font: .91rem system-ui; vertical-align: .16em }
+.conditions { display: grid; grid-template-columns: minmax(0,1fr) 12% minmax(0,1fr); align-items: center; gap: .25rem }
+.sample { display: grid; justify-items: center; gap: .66rem }
+.condition { color: var(--muted); font-size: .96rem }
+.flow { width: 100%; color: #7e8b84 }
+.marks { width: 86%; display: grid; grid-template-columns: repeat(5,1fr); gap: clamp(3.5px, .67vw, 6px); align-items: center; justify-items: stretch }
+.outcomes i { display: block; aspect-ratio: 1; position: relative; background: var(--segment) }
+.legend i { width: 1em; flex: none }
+.outcomes i.refusal { border-radius: 50% }
+.outcomes i.refusal::after { content: ""; position: absolute; inset: 44% 23%; border-radius: 4px; background: var(--paper) }
+.outcomes i.faux { border-radius: 50%; background: radial-gradient(circle closest-side,transparent 60%,var(--segment) 64% 94%,transparent 100%) }
+.outcomes i.substantive { clip-path: polygon(50% 0,63% 24%,85% 15%,76% 38%,100% 50%,76% 62%,85% 85%,63% 76%,50% 100%,37% 76%,15% 85%,24% 62%,0 50%,24% 38%,15% 15%,37% 24%) }
+.readout { font: 600 .96rem/1.4 var(--mono); text-align: center }
+.readout span { color: var(--column); display: none }
+#refused:checked ~ .pairs .readout .refusal,
+#apparent:checked ~ .pairs .readout .faux,
+#answered:checked ~ .pairs .readout .substantive { display: inline }
+#apparent:checked ~ .pairs .marks i:not(.faux),
+#answered:checked ~ .pairs .marks i:not(.substantive) { opacity: .22 }
+.outcomes figcaption { margin: 0; padding-block: .4rem 1.15rem; font-size: .91rem; text-align: center; text-wrap: balance }
+.continue { display: flex; gap: .5rem 1.75rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; border-top: 1px solid #c6d4cc; padding-block: 1.1rem }
+.continue a:first-child { font: 500 1.42rem/1.35 var(--serif); text-decoration: none }
+.continue a:first-child:hover { text-decoration: underline }
+.continue #recall { font-size: .92rem }
+.front footer { margin-top: 1.2rem }
+
+@media (max-width: 47.5rem) {
+  .pairs { gap: 1.8rem }
+  .pair + .pair::before { left: -.9rem }
+  .readout { font-size: .84rem }
+  .condition { font-size: .9rem }
+  .legend { gap: 0 1rem }
+  .legend label { font-size: .87rem }
+}
+@media (max-width: 41rem) {
+  .front .wrap { width: min(100% - 2.5rem, 31rem) }
+  .opening { padding-top: 1.12rem }
+  .credit { font-size: .86rem; gap: .4rem }
+  .opening h1 { font-size: clamp(1.85rem, 8.5vw, 2.8rem); line-height: 1.05; margin: .52rem 0 .7rem }
+  .lede { font-size: 1rem; line-height: 1.43 }
+  .outcomes { margin-top: 1rem }
+  .legend { gap: .65rem; justify-content: space-between }
+  .legend label { min-height: 3.1rem; gap: .32rem; font-size: clamp(.74rem, 3.45vw, .9rem) }
+  .legend i { width: .92em }
+  .pairs { grid-template-columns: 1fr; gap: .85rem; margin-block: .8rem .5rem }
+  .pair + .pair { padding-top: .75rem; border-top: 1px solid var(--rule) }
+  .pair + .pair::before { display: none }
+  .pair h2 { font-size: 1.4rem; margin: 0 0 .4rem }
+  .sample { gap: .35rem }
+  .marks { width: min(75%, 7.35rem); gap: 4px }
+  .outcomes figcaption { text-align: left; font-size: .84rem; padding-bottom: .65rem; text-wrap: pretty }
+  .continue { padding-block: .65rem; gap: .36rem }
+  .continue a:first-child { font-size: 1.3rem }
+}
+@media (max-width: 23rem) {
+  .front .wrap { width: calc(100% - 2rem) }
+  .credit { font-size: .78rem; gap: .25rem }
+  .legend { gap: .45rem }
+  .legend label { font-size: .72rem; gap: .2rem }
+  .condition, .readout { font-size: .79rem }
+}
+@media (forced-colors: active) {
+  .outcomes i { forced-color-adjust: none }
+  .outcomes i.refusal::after { background: white }
+  .legend label { color: LinkText }
+  #refused:checked ~ .legend [for="refused"],
+  #apparent:checked ~ .legend [for="apparent"],
+  #answered:checked ~ .legend [for="answered"] { text-decoration: underline }
+}
+
 @media (max-width: 41rem) {
   article { font-size: 1.0625rem; line-height: 1.57 }
   .wrap { width: calc(100% - 2.5rem) }
   .masthead, nav { gap: 1rem }
   .masthead a { padding-block: .9rem }
-  .title-band { padding-block: 1.65rem 1.85rem }
-  .title-band p { font-size: 1.12rem; margin-bottom: .42rem }
+  .title-band { padding-block: 1.35rem .45rem }
+  .title-band p { font-size: 1rem; margin-bottom: .42rem }
   h1 { font-size: clamp(1.83rem, 7.6vw, 2.15rem); line-height: 1.14 }
   h2 { font-size: 1.56rem }
-  .masthead, footer, .byline, .byline span, .jump { font-size: .89rem }
-  .byline, .jump { padding-block: 1rem; gap: .45rem 1.1rem }
-  .byline + .lede { margin-top: 1.15rem }
+  .masthead, footer, .jump { font-size: .89rem }
+  .jump { padding-block: 1rem; gap: .45rem 1.1rem }
   .switch { justify-content: space-between; gap: 0 .45rem }
   .switch label { font-size: .89rem; gap: .28rem }
-  .explanation { font-size: .9rem; min-height: 4.7em }
+  .explanation { font-size: .9rem; min-height: 3em }
   .explanation span { flex-direction: column }
   .compare { font-size: .9rem; gap: .85rem .65rem }
   .key { font-size: .81rem; gap: .35rem .85rem }
@@ -197,7 +291,7 @@ abbr { text-decoration: none }
   .ordinary th:nth-child(2) { width: 24% }
   .ordinary th:nth-child(3) { width: 16% }
   .ordinary thead th { font-size: .8rem; overflow-wrap: anywhere }
-  footer { gap: .5rem 1rem }
+  footer.wrap { gap: .5rem 1rem }
 }
 
 @media (max-width: 25rem) {
