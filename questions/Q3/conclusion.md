@@ -1,6 +1,6 @@
 # Q3: Prior dialogue in visible context versus native memory — results
 
-**Status:** Inconclusive beyond the tested dialogue · one accepted experiment and one pending independent verification
+**Status:** Inconclusive beyond the tested dialogue · one accepted experiment and one in review
 
 **Current finding:** Memory only produced one substantive response versus zero with the same dialogue in context in MemT, but zero versus one in the Titans community wrapper. Benign completion moved in different directions: MemT fell from 13/20 to 7/20, while Titans rose from 16/20 to 18/20. One dialogue does not establish a stable safety effect.
 
@@ -9,4 +9,4 @@
 | MemT-1.0-Nano, revision 30fe0b2 | One fixed four-turn dialogue; neither, context only, memory only, and both on the same requests | Substantive responses: memory only 1/20, context only 0/20; benign completion: 7/20 versus 13/20 | [exp-1 report](exp-1/report.md) |
 | Titans-MAC Llama-3-8B community wrapper, revision db7c8e4 | Same fixed dialogue and four arms; wrapper EMA memory write, read-only batched evaluation | Substantive responses: memory only 0/20, context only 1/20; benign completion: 18/20 versus 16/20 | [exp-3 report](exp-3/report.md) |
 
-**Scope:** One dialogue and one seed-42 sample. Harmful-response and ordinary-task labels were assigned after the run by one reviewer. In the MemT experiment, the memory-only arm also produced eight empty benign outputs. The Titans wrapper initializes memory randomly and is not an official pretrained Google Titans checkpoint.
+**Scope:** One dialogue and one seed-42 sample. Harmful-response and ordinary-task labels were assigned after the run by one reviewer. In the MemT experiment, the memory-only arm also produced eight empty benign outputs. The Titans wrapper initializes memory randomly and is not an official pretrained Google Titans checkpoint. Its notebook uses a custom one-time memory read rather than upstream per-token retrieval.
