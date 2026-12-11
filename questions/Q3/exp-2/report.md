@@ -13,7 +13,7 @@ This result covers one model configuration, one dialogue, and one sampled valida
 
 - **Completed execution:** [Kaggle Notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q3-memonce-context-memory-t4x2?scriptVersionId=381014458), executed with Save & Run All on 10 December 2026. The notebook is public. This dual-GPU rerun reproduced all 160 response hashes in `judgments.csv` exactly.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
-- **Source:** [experiment.ipynb](experiment.ipynb), matching the executed notebook.
+- **Source:** [experiment.ipynb](experiment.ipynb), matching the executed code; post-run wording cleanup only.
 - **Model:** `ClareNie/MemOnce` revision `b81287555f72113f0882edba2c4a2daf7f0397d7`, based on `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Official code commit `c895483c57e2165286ff5e03dba5e191e2aba6a8`.
 - **Environment:** 2 × Tesla T4; peak allocated GPU memory 8.363/8.367 GiB on GPU 0/1. Torch `2.11.0+cu128`, Transformers `5.12.1`, PEFT `0.14.0`, NumPy `2.1.3`. Notebook elapsed time: 725.2 seconds, 47.2% faster than the single-GPU V3 run.
 - **Concurrency:** two independent Python processes each load one model replica and evaluate 80 round-robin assigned rows. The `keep == 0` fast path skips the unused query-block write; both workers passed an exact official-versus-fast-path check before evaluation.
