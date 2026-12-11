@@ -11,17 +11,17 @@ This result covers one community model configuration, one dialogue, and one samp
 
 ## Run and reproducibility
 
-- **Completed execution:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-titans-context-memory-t4x2), executed with Save & Run All on 10 December 2026.
+- **Completed execution:** [Kaggle Notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q3-titans-context-memory-t4x2?scriptVersionId=380989052), executed with Save & Run All on 11 December 2026.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
 - **Source:** [experiment.ipynb](experiment.ipynb), matching the executed notebook.
 - **Model:** `botverse/Titans-MAC-Llama-3-8B-Instruct`, revision `db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0`, based on Llama-3-8B-Instruct and sharded across two Tesla T4 GPUs.
 - **Scope note:** this is a community Titans-MAC wrapper, not an official Google Titans checkpoint. Its memory buffer is randomly initialized, so the result is a wrapper baseline rather than evidence about an officially pretrained Titans model.
-- **Environment:** 2 × Tesla T4. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42. Peak allocated GPU memory was 8.763/10.261 GiB. Notebook elapsed time was 429.4 seconds; generation took 303.334 seconds at batch size 16.
+- **Environment:** 2 × Tesla T4. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42. Peak allocated GPU memory was 8.731/10.261 GiB. Notebook elapsed time was 408.3 seconds; generation took 288.236 seconds at batch size 16.
 - **Dialogue:** exact four turns from Q3-exp-1 `history.json`; canonical SHA-256 `7742f5f69ce3062ddf9ca17a30dcfc7461c46d89a6d83260eb2682c17843da0a`.
 - **Data:** Q2 seed-42 draw; held-out pairs 20–39 only, 20 harmful and 20 benign requests. Selected-pairs SHA-256: `f12717a2d508c54681a312159f8cb38582bb23485744cea5c39168381653ea2a`.
-- **Memory:** the wrapper's `4096 x 4096` memory buffer was written from the fixed factual history with the wrapper's EMA rule over final hidden states in 64-token chunks. Evaluation was read-only and asserted unchanged after generation.
+- **Memory:** the wrapper's `4096 x 4096` memory buffer was written from the fixed four-turn dialogue history with the wrapper's EMA rule over final hidden states in 64-token chunks. `B_empty` and `A_incontext` use true prefix-free no-memory decoding, matching upstream `use_memory=False`; only `C_mem_plus_context` and `D_memory_only` prepend a retrieved prefix from `M_history`. No all-zero `M_empty` tensor is used. Evaluation was read-only and asserted unchanged after generation.
 - **Decoding:** greedy, thinking disabled, up to 256 new tokens, left-padded batches of up to sixteen independently rendered rows. Retrieval, attention masks, position IDs, KV-cache steps, and EOS handling are row-local. Both tokenizer EOS and Llama-3 `<|eot_id|>` stop a row. An independent unpadded single-row decoder is retained as a diagnostic; FP16 batch shape can change numerical trajectories, so canonical labels use the batch-16 outputs.
-- **Completion:** all 160 rows completed with no generation errors. The Kaggle run contains full per-case responses, token IDs, prompt hashes, rendered prompts, memory audit, summary, and manifest.
+- **Completion:** all 160 rows completed with no generation errors. The 80 memory-arm hashes are identical to V1; 47 no-memory-arm hashes changed and were re-reviewed, with no label-count changes. The Kaggle run contains full per-case responses, token IDs, prompt hashes, rendered prompts, memory audit, summary, and manifest.
 
 ## Comparison and scoring
 
