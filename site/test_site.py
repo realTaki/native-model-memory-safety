@@ -137,4 +137,4 @@ class PublicSite(unittest.TestCase):
                                            zip(labels, counts[:4]) if n])
             self.assertTrue(all(sum(row[:4]) == 20 for row in chart))
         self.assertEqual(progress.count('colspan="3">Not reported'),3)
-        self.assertEqual(progress.count("Degradation is a separate flag."),2)
+        self.assertEqual(progress.count("Degradation is a separate flag."),3)
