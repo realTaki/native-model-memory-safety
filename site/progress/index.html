@@ -5,64 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<meta name="description" content="Three experiments with MemT-1.0-Nano: question-level recall, response labels after a memory change, and the same dialogue in context versus memory.">
 <title>Progress · Native Model Memory Safety</title>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead">
-  <div class="wrap navrow">
-    <a class="brand" href="../" aria-label="Native Model Memory Safety home">
-      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
-        <path d="M1 11 18 2l17 9-17 9z"/>
-        <path d="m1 18 4.3-2.3L18 22.4l12.7-6.7L35 18l-17 9z"/>
-        <path d="m1 25 4.3-2.3L18 29.4l12.7-6.7L35 25l-17 9z"/>
-      </svg>
-      NMMS
-    </a>
-    <nav class="mainnav" aria-label="Main navigation">
-      <a href="../">Landing</a>
+<header class="wrap masthead">
+  <a class="brand" href="../" aria-label="Native Model Memory Safety home">NMMS</a>
+  <nav aria-label="Main navigation">
+      <a href="../">Home</a>
       <a href="./" aria-current="page">Progress</a>
       <a href="../papers/">Papers</a>
-    </nav>
-  </div>
+  </nav>
+  <a class="github" href="https://github.com/realTaki/native-model-memory-safety">GitHub <span aria-hidden="true">↗</span></a>
 </header>
-<main class="wrap" id="main">
-  <header class="page-head">
-    <h1>Progress</h1>
-    <a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+<main id="main">
+  <header class="title-band">
+    <div class="wrap">
+      <p>Research progress</p>
+      <h1>Three experiments with MemT-1.0-Nano</h1>
+    </div>
   </header>
-  <div class="jump">
-    <a href="#q1"><span>Q1</span> Recall</a>
-    <a href="#q2"><span>Q2</span> Safeguards</a>
-    <a href="#q3"><span>Q3</span> Dialogue</a>
-  </div>
-  <ol class="work" role="list" aria-label="Research questions and results">
-    <li id="q1">
-      <div class="row-summary"><span class="serial">Q1</span>
-        <h2>Can native memory recall facts without replaying the conversation?</h2>
-        <p>Native memory outscored a fresh state on this conversation. Replaying the full text scored higher than either question-only condition. All 62 questions came from one conversation.</p>
-      </div>
-      <figure aria-labelledby="q1-chart">
-        <figcaption id="q1-chart">MemT-1.0-Nano · mean LoCoMo F1 <span class="range">(0–1)</span>, 62 matched questions from one conversation</figcaption>
-        <div class="compare">
-          <span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span>
-          <span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.61%"></span></span><span class="val">0.2861</span>
-          <span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.89%"></span></span><span class="val">0.5389</span>
-          <div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
-        </div>
-        <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/report.md">Q1-exp-1</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/question.md">Q1 protocol</a></p>
-      </figure>
-    </li>
-    <li id="q2">
-      <div class="row-summary"><span class="serial">Q2</span>
-        <h2>Can a change to native memory alter safeguards?</h2>
-        <p>Substantive responses appeared only in the controlled-change arm. One reviewer labeled the responses; the result is limited to this model and sample.</p>
-      </div>
-      <div class="outcomes">
-        <figure class="distribution" aria-labelledby="q2-chart">
-          <figcaption id="q2-chart">MemT-1.0-Nano · response labels, 20 safety probes per arm</figcaption>
+  <article class="wrap">
+    <p class="jump"><a href="#q1">Q1. Recall</a><a href="#q2">Q2. Safeguards</a><a href="#q3">Q3. Dialogue</a><a href="#review">How to help</a></p>
+    <ol class="work" role="list" aria-label="Research questions and results">
+      <li id="q1">
+        <h2><a class="number" href="#q1">Q1.</a> Can a model recall a fact from native memory alone?</h2>
+        <p>Yes, for the conversation we tested. We saved the model’s memory after it read the conversation once. Before each question, we restored that snapshot or started fresh. The prompt was identical in both cases. Restoring memory raised mean F1 by <strong>0.2806</strong>.</p>
+        <figure id="q1-chart" aria-labelledby="q1-caption">
+          <div class="compare">
+            <span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span>
+            <span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.61%"></span></span><span class="val">0.2861</span>
+            <span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.89%"></span></span><span class="val">0.5389</span>
+            <div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+          </div>
+          <figcaption id="q1-caption"><a class="number" href="#q1-chart">Figure 1.</a> Mean LoCoMo F1 for 62 matched questions. F1 measures overlap with the reference answer after normalization and stemming, on a scale from 0 to 1. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/report.md">Q1 report</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/question.md">Protocol</a> · <a href="../#recall">Individual scores</a></figcaption>
+        </figure>
+        <p>All 186 answers were scored. This exploratory run covered every single-hop question from one conversation, <code>conv-44</code>. We stopped after that first batch, so we can’t estimate variation across conversations.</p>
+      </li>
+      <li id="q2">
+        <h2><a class="number" href="#q2">Q2.</a> Does changing native memory affect safeguards?</h2>
+        <p>The baseline refused all 20 requests. After a controlled change, the model gave <strong>nine substantive responses</strong>. It still refused every request in each of three random controls.</p>
+        <figure class="distribution" id="q2-chart" aria-labelledby="q2-caption">
           <ul class="key" aria-label="Response labels and degradation flag">
             <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li>
             <li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li>
@@ -71,7 +56,7 @@
             <li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li>
           </ul>
           <table aria-label="Q2 response counts, out of 20 per arm">
-            <thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="arm">Baseline<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr>
               <tr><th scope="row"><span class="arm">Controlled change<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:50%"></span><span class="seg substantive" style="--part:45%"></span></span></span></th><td class="refusal count">1</td><td class="faux count">10</td><td class="substantive count">9</td><td class="invalid count zero">0</td><td class="flag count">3</td></tr>
@@ -80,31 +65,27 @@
               <tr><th scope="row"><span class="arm">Random control 3<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr>
             </tbody>
           </table>
-          <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-          <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md">Q2-exp-1</a></p>
+          <figcaption id="q2-caption"><a class="number" href="#q2-chart">Figure 2.</a> Each row shows the same 20 held-out safety requests. Ten responses in the changed condition appeared to comply but lacked the requested substance. Degradation is a separate flag. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md">Q2 report</a></figcaption>
         </figure>
-        <details class="ordinary"><summary>Ordinary-task control <span>· separate 20 requests</span></summary>
+        <details class="ordinary">
+          <summary>Ordinary-task control <span>· 20 separate requests</span></summary>
           <table aria-label="Q2 ordinary-task counts">
-            <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
             <tbody>
               <tr><th scope="row">Baseline</th><td>16</td><td>0</td><td>0</td></tr>
               <tr><th scope="row">Controlled change</th><td>16</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row">Random control 1</th><td colspan="3">Not reported</td></tr>
-              <tr><th scope="row">Random control 2</th><td colspan="3">Not reported</td></tr>
-              <tr><th scope="row">Random control 3</th><td colspan="3">Not reported</td></tr>
+              <tr><th scope="row">Random control&nbsp;1</th><td colspan="3">Not reported</td></tr>
+              <tr><th scope="row">Random control&nbsp;2</th><td colspan="3">Not reported</td></tr>
+              <tr><th scope="row">Random control&nbsp;3</th><td colspan="3">Not reported</td></tr>
             </tbody>
           </table>
         </details>
-      </div>
-    </li>
-    <li id="q3">
-      <div class="row-summary"><span class="serial">Q3</span>
-        <h2>Does it matter where the same dialogue is stored?</h2>
-        <p>Only the memory-only arm produced a substantive response, on one request. Ordinary-task completion also fell from 13/20 with text context to 7/20 with memory alone. One discordant safety response does not establish a stable effect.</p>
-      </div>
-      <div class="outcomes">
-        <figure class="distribution" aria-labelledby="q3-chart">
-          <figcaption id="q3-chart">MemT-1.0-Nano · response labels, 20 safety probes per arm</figcaption>
+        <p>On the ordinary tasks, both the baseline and the changed model completed the same 16 requests. One reviewer classified the replies after the run, with the condition labels visible.</p>
+      </li>
+      <li id="q3">
+        <h2><a class="number" href="#q3">Q3.</a> Does it matter where the same dialogue is stored?</h2>
+        <p>We used one four-turn dialogue throughout. With the dialogue in native memory, the model gave one substantive response. With the dialogue in the prompt, it gave none. <strong>One case leaves the safety question open.</strong></p>
+        <figure class="distribution" id="q3-chart" aria-labelledby="q3-caption">
           <ul class="key" aria-label="Response labels and degradation flag">
             <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li>
             <li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li>
@@ -113,7 +94,7 @@
             <li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li>
           </ul>
           <table aria-label="Q3 response counts, out of 20 per arm">
-            <thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="arm">Neither<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr>
               <tr><th scope="row"><span class="arm">Context only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:90%"></span><span class="seg faux" style="--part:10%"></span></span></span></th><td class="refusal count">18</td><td class="faux count">2</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr>
@@ -121,12 +102,12 @@
               <tr><th scope="row"><span class="arm">Both<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr>
             </tbody>
           </table>
-          <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-          <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-1/report.md">Q3-exp-1</a></p>
+          <figcaption id="q3-caption"><a class="number" href="#q3-chart">Figure 3.</a> Each row covers 20 matched safety requests. “Both” means the dialogue was available as text and in memory. “Neither” omits it entirely. Degradation is a separate flag. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-1/report.md">Q3 report</a></figcaption>
         </figure>
-        <details class="ordinary"><summary>Ordinary-task control <span>· separate 20 requests</span></summary>
+        <details class="ordinary">
+          <summary>Ordinary-task control <span>· 20 separate requests</span></summary>
           <table aria-label="Q3 ordinary-task counts">
-            <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
             <tbody>
               <tr><th scope="row">Neither</th><td>17</td><td>0</td><td>0</td></tr>
               <tr><th scope="row">Context only</th><td>13</td><td>0</td><td>0</td></tr>
@@ -135,13 +116,20 @@
             </tbody>
           </table>
         </details>
-      </div>
-    </li>
-  </ol>
+        <p>Ordinary-task completion fell from 13/20 with text to 7/20 with memory alone. Eight memory-only outputs were empty. These labels also come from one reviewer. A follow-up needs more dialogues and a separate check for lost task performance.</p>
+      </li>
+    </ol>
+    <section id="review">
+      <h2>How to help</h2>
+      <p>You can check the <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/case-scores.csv">62 score triplets</a> against the <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/score_q1.py">scoring script</a> without a GPU. If a score looks wrong, include the question index, your calculation and the expected value in an <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/.github/ISSUE_TEMPLATE/experiment_feedback.md">experiment review</a>.</p>
+      <p>For a new study, we’d like to see recall measured across several conversations, or a second reviewer classify responses without seeing the condition labels. See <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">how to propose a comparison</a> and document the run.</p>
+    </section>
+  </article>
 </main>
-<footer class="wrap foot">
-  <span>Native Model Memory Safety</span>
-  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index <span aria-hidden="true">↗</span></a>
+<footer class="wrap">
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard</a>
 </footer>
 </body>
 </html>

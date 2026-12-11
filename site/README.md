@@ -1,6 +1,6 @@
 # Native Model Memory Safety site
 
-The public project site has three routes: Landing (`/`), Progress (`/progress/`) and Papers (`/papers/`). Paths work under the GitHub Pages repository prefix. The progress figures summarize released experiment reports in `questions/Q{1,2,3}/exp-1/report.md`; update the figures and prose together when those public results change. The paper listing points to the public evidence, not a manuscript download.
+The public project site has three routes: Home (`/`), Progress (`/progress/`) and Papers (`/papers/`). Paths work under the GitHub Pages repository prefix. The home figure compares 62 matched score triplets in `questions/Q1/exp-1/case-scores.csv` by original question index. Its controls and plot use only HTML and CSS. The progress figures summarize released experiment reports in `questions/Q{1,2,3}/exp-1/report.md`; update the figures and prose together when those public results change. The paper listing points to the public evidence, not a manuscript download.
 
 From the repository root:
 
