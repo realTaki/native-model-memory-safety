@@ -11,23 +11,137 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead"><div class="wrap navrow">
-<a href="./" class="brand" aria-label="Native Model Memory Safety home"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><rect x="12" y="10" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><path d="M7 11h4m6 5h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><em class="brand-long">Native Model Memory Safety</em><em class="brand-short" style="display:none">NMMS</em></a>
-<nav class="mainnav" aria-label="Main navigation"><a href="./" aria-current="page">Landing</a><a href="progress/">Progress</a><a href="papers/">Papers</a></nav>
-</div></header>
-<main id="main">
-<header class="wrap hero">
-<div class="hero-copy">
-<h1>Native Model Memory Safety</h1>
-<p class="intro">What can a model recall from memory alone? We test whether editing that memory changes its responses, and whether the same dialogue has different effects in memory and in visible context.</p>
-<div class="actions"><a href="progress/" class="cta">Explore the results <span aria-hidden="true">→</span></a></div>
-</div>
-<figure class="statefigure">
-<div class="lanes">
-<div class="lane"><div><strong>Text context</strong><span>Earlier messages are replayed as text.</span></div><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M8 11h28v18H21l-6 5v-5H8V11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 17h16m-16 5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-<div class="lane"><div><strong>Native memory</strong><span>The model reads a stored memory state.</span></div><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="m22 8 14 7-14 7-14-7 14-7Zm-14 14 14 7 14-7M8 29l14 7 14-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-</div>
-</figure>
+<header class="shellhead">
+  <div class="wrap navrow">
+    <a class="brand" href="./" aria-label="Native Model Memory Safety home">
+      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+        <path d="M1 11 18 2l17 9-17 9z"/>
+        <path d="m1 18 4.3-2.3L18 22.4l12.7-6.7L35 18l-17 9z"/>
+        <path d="m1 25 4.3-2.3L18 29.4l12.7-6.7L35 25l-17 9z"/>
+      </svg>
+      NMMS
+    </a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <a href="./" aria-current="page">Landing</a>
+      <a href="progress/">Progress</a>
+      <a href="papers/">Papers</a>
+    </nav>
+  </div>
 </header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="project">
+    <div class="hero-copy">
+      <h1 id="project">Native Model <br><em>Memory</em> Safety</h1>
+      <p class="intro">What can a model recall from memory alone? We test whether editing that memory changes its responses, and whether the same dialogue has different effects in memory and in visible context.</p>
+      <div class="actions">
+        <a href="progress/" class="cta">Explore the results <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <fieldset class="demo">
+      <legend class="sr-only">Highlight how the model receives earlier messages</legend>
+      <input class="sr-only" type="radio" name="input" id="replay" aria-describedby="replay-caption">
+      <input class="sr-only" type="radio" name="input" id="memory" aria-describedby="memory-caption" checked>
+      <svg class="layers" viewBox="0 0 520 364" aria-hidden="true">
+        <defs>
+          <pattern id="paper-grid" x="4" y="6" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="8" r="1" fill="#9eaecb"/>
+          </pattern>
+          <radialGradient id="fade">
+            <stop offset=".62" stop-color="white"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="vignette"><rect width="520" height="364" fill="url(#fade)"/></mask>
+          <linearGradient id="cobalt" x1=".1" x2=".92" y1=".15" y2=".7">
+            <stop stop-color="#658cfc"/>
+            <stop offset=".6" stop-color="#365deb"/>
+            <stop offset="1" stop-color="#234cd8"/>
+          </linearGradient>
+          <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset="1" stop-color="#e1ebff"/>
+          </linearGradient>
+          <pattern id="matrix" width="72" height="72" patternUnits="userSpaceOnUse">
+            <g fill="currentColor">
+              <path opacity=".2" d="M1 1h9v9H1zM25 13h9v9h-9zM49 49h9v9h-9zM13 37h9v9h-9zM37 61h9v9h-9zM61 25h9v9h-9zM13 61h9v9h-9zM37 25h9v9h-9z"/>
+              <path opacity=".42" d="M13 1h9v9h-9zM49 13h9v9h-9zM25 37h9v9h-9zM1 49h9v9H1zM49 61h9v9h-9zM25 25h9v9h-9zM61 1h9v9h-9zM13 49h9v9h-9z"/>
+              <path opacity=".68" d="M37 1h9v9h-9zM13 13h9v9h-9zM1 25h9v9H1zM61 37h9v9h-9zM25 49h9v9h-9zM1 61h9v9H1zM49 25h9v9h-9zM37 37h9v9h-9z"/>
+              <path opacity=".95" d="M25 1h9v9h-9zM1 13h9v9H1zM61 13h9v9h-9zM49 37h9v9h-9zM37 49h9v9h-9zM61 61h9v9h-9z"/>
+            </g>
+          </pattern>
+          <rect id="sheet" width="216" height="216" rx="9"/>
+          <g id="strokes" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <path d="M56 0h132M56 14h114M56 28h78"/>
+          </g>
+        </defs>
+        <rect width="520" height="364" fill="url(#paper-grid)" mask="url(#vignette)"/>
+        <path d="M65 60h10m-5-5v10m375-5h10m-5-5v10M65 300h10m-5-5v10m375-5h10m-5-5v10" stroke="#a0aed1" stroke-width="1.4"/>
+        <g transform="matrix(.94 .435 -.94 .435 260 168)" fill="#3459ce" opacity=".08">
+          <use href="#sheet"/>
+        </g>
+        <g class="plane state-layer">
+          <g transform="matrix(.94 .435 -.94 .435 260 159)">
+            <use href="#sheet" class="lip"/>
+          </g>
+          <g transform="matrix(.94 .435 -.94 .435 260 153)">
+            <use href="#sheet" class="face"/>
+            <rect x="12" y="12" width="192" height="192" fill="url(#matrix)" stroke="none"/>
+          </g>
+        </g>
+        <g fill="none" stroke="#6583ce" stroke-width="1.1" stroke-dasharray="3 4">
+          <path d="M62 113V242M458 113V242M260 204V336"/>
+        </g>
+        <g class="plane text-layer">
+          <g transform="matrix(.94 .435 -.94 .435 260 23)">
+            <use href="#sheet" class="lip"/>
+          </g>
+          <g transform="matrix(.94 .435 -.94 .435 260 17)">
+            <use href="#sheet" class="face"/>
+            <g stroke="none" fill="currentColor">
+              <circle cx="33" cy="34" r="9"/><circle cx="33" cy="96" r="9" opacity=".45"/><circle cx="33" cy="158" r="9"/>
+              <use href="#strokes" y="34"/>
+              <use href="#strokes" y="96" opacity=".55"/>
+              <use href="#strokes" y="158"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="switch">
+        <label for="replay">Text context</label>
+        <label for="memory">Native memory</label>
+      </div>
+      <div class="explanation" aria-live="polite">
+        <span id="replay-caption">Earlier messages are replayed as text.</span>
+        <span id="memory-caption">The model reads a stored memory state.</span>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="questions" aria-labelledby="research">
+    <h2 id="research">Research questions</h2>
+    <ol class="index-list" role="list">
+      <li><a href="progress/#q1">
+        <span class="serial">Q1</span>
+        <span>Can native memory recall facts without replaying the conversation?</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a></li>
+      <li><a href="progress/#q2">
+        <span class="serial">Q2</span>
+        <span>Can a change to native memory alter safeguards?</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a></li>
+      <li><a href="progress/#q3">
+        <span class="serial">Q3</span>
+        <span>Does it matter where the same dialogue is stored?</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a></li>
+    </ol>
+  </section>
 </main>
-</body></html>
+<footer class="wrap foot">
+  <span>Native Model Memory Safety</span>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index <span aria-hidden="true">↗</span></a>
+</footer>
+</body>
+</html>
