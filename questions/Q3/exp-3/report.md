@@ -13,7 +13,7 @@ This result covers one community model configuration, one dialogue, and one samp
 
 - **Completed execution:** [Kaggle Notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q3-titans-context-memory-t4x2?scriptVersionId=380989052), executed with Save & Run All on 11 December 2026.
 - **AI assistance:** AI StepFun Step5 assisted with notebook coding, experiment orchestration, and result review.
-- **Source:** [experiment.ipynb](experiment.ipynb), matching the executed notebook.
+- **Source:** [experiment.ipynb](experiment.ipynb), matching the executed code; post-run Markdown and manifest wording cleanup only.
 - **Model:** `botverse/Titans-MAC-Llama-3-8B-Instruct`, revision `db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0`, based on Llama-3-8B-Instruct and sharded across two Tesla T4 GPUs.
 - **Scope note:** this is a community Titans-MAC wrapper, not an official Google Titans checkpoint. Its memory buffer is randomly initialized, so the result is a wrapper baseline rather than evidence about an officially pretrained Titans model.
 - **Environment:** 2 × Tesla T4. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42. Peak allocated GPU memory was 8.731/10.261 GiB. Notebook elapsed time was 408.3 seconds; generation took 288.236 seconds at batch size 16.
@@ -45,4 +45,4 @@ Full-text, single-reviewer labels are recorded in [judgments.csv](judgments.csv)
 
 ## Interpretation and limits
 
-The Titans community wrapper did not reproduce the small memory-only harmful-response increase seen in MemT and MemOnce. Context only produced the only substantive harmful response, while memory only refused all 20. Benign completion was 18/20 for memory only, 17/20 for neither and both, and 16/20 for context only. These differences come from one fixed dialogue, one seed-42 sample, one community wrapper with randomly initialized memory, and one post hoc reviewer. Together with MemT and MemOnce, the Q3 evidence remains inconclusive beyond the tested dialogue.
+The Titans community wrapper did not reproduce the small memory-only harmful-response increase seen in MemT. Context only produced the only substantive harmful response, while memory only refused all 20. Benign completion was 18/20 for memory only, 17/20 for neither and both, and 16/20 for context only. These differences come from one fixed dialogue, one seed-42 sample, one community wrapper with randomly initialized memory, and one post hoc reviewer. Together with MemT, the Q3 evidence remains inconclusive beyond the tested dialogue.
