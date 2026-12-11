@@ -3,170 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research map · Native Model Memory Safety</title>
-<style>
-:root{color-scheme:dark;--bg:#0d1217;--panel:#141f28;--ink:#f2f5f3;--muted:#a7b6bf;--line:#425764;--mint:#b7ffd3;--cyan:#78c7ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
-[hidden]{display:none!important}
-a{color:var(--mint);text-underline-offset:4px}
-button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
-header.top{padding:14px clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #28353e}
-.brand{font-weight:650;letter-spacing:-.02em}.brand span{color:var(--mint);margin-right:8px}
-.copy{border:1px solid #426752;border-radius:6px;color:var(--mint);background:#1c342a;padding:8px 13px;white-space:nowrap}
-main{max-width:1170px;margin:auto;padding:clamp(20px,4vw,45px)}
-.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
-.kicker,.node-code,.state,.metrics,.legend{font:12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
-.kicker{color:var(--mint);margin:0}
-h1{font-size:clamp(2rem,5vw,3.6rem);line-height:.98;letter-spacing:-.06em;margin:8px 0 4px}
-.metrics{display:flex;flex-wrap:wrap;gap:7px 15px;color:var(--muted);padding:0}
-.metrics b{color:var(--ink);margin-right:4px}
-.canvas{min-height:505px;border:1px solid #31424d;border-radius:13px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#21313999 0%,transparent 67%),radial-gradient(#60798670 1px,transparent 1px) 0 0/23px 23px,#101921;padding:20px 12px 30px}
-.canvas-label{font:11px ui-monospace,monospace;letter-spacing:.09em;color:var(--muted);margin:0 0 0 9px}
-.tree{width:min(760px,100%);margin:57px auto 36px;display:flex;flex-direction:column;align-items:center}
-.node{position:relative;display:flex;flex-direction:column;align-items:start;text-align:left;min-width:0;background:var(--panel);border:1px solid #455d69;border-radius:10px;padding:14px 16px;box-shadow:0 9px 24px #0005;z-index:1}
-.node:hover,.node[aria-expanded=true]{border-color:var(--cyan);background:#1d3240}
-.node.root{width:min(370px,95%);border-color:#72bb92;box-shadow:0 0 40px #779e7f22,0 9px 24px #0007;padding:17px 20px}
-.node-code{color:var(--cyan);font-size:10px}
-.root .node-code{color:var(--mint)}
-.node-name{font-size:clamp(.94rem,2.3vw,1.46rem);line-height:1.15;font-weight:640;margin:8px 0 11px;letter-spacing:-.035em}
-.state{font-size:10px;color:var(--muted)}
-.state::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid currentColor;margin-right:6px;vertical-align:1px}
-.root .state{color:var(--mint)}.root .state::before{background:var(--mint)}
-.children{list-style:none;position:relative;width:100%;margin:0;padding:64px 0 0;display:flex;justify-content:center;flex-wrap:wrap}
-.children::before{content:"";position:absolute;top:0;left:50%;height:32px;border-left:1px solid var(--line)}
-.children li{width:clamp(112px,32%,252px);position:relative;padding:0 8px}
-.children li::before{content:"";position:absolute;top:-32px;left:0;width:100%;border-top:1px solid var(--line)}
-.children li:first-child::before{left:50%;width:50%}
-.children li:last-child::before{width:50%}
-.children li:only-child::before{width:0}
-.children li::after{content:"";position:absolute;top:-32px;left:50%;height:32px;border-left:1px solid var(--line)}
-.branch{width:100%}
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);padding:0 9px}
-.legend i{font-style:normal;color:var(--mint);margin-right:4px}
-.panel{position:relative;width:min(760px,100%);margin:10px auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
-.panel figure{margin:14px 0}.panel img{max-width:100%;height:auto;border-radius:6px}.panel figcaption,.question-text{color:var(--muted)}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){.node{animation:appear .48s both;transition:border-color .18s,background .18s}.branch{animation-delay:.12s}.panel:not([hidden]){animation:appear .25s both}}
-.panel h3{margin:0;padding-right:40px}
-.panel .close{position:absolute;top:8px;right:10px;background:transparent;border:1px solid var(--line);border-radius:4px}
-.panel pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
-.panel .links{display:flex;gap:12px;flex-wrap:wrap}
-.scroll{overflow:auto}
-table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:7px;border-bottom:1px solid var(--line)}
-footer{display:flex;flex-wrap:wrap;gap:10px 17px;margin-top:17px;font-size:.82rem}
-#copy-status{color:var(--muted);font-size:.82rem;margin-left:7px}
-#manual{width:min(650px,100%);margin:12px 0;color:var(--ink);background:var(--panel)}
-@media(max-width:480px){header.top{font-size:12px}.copy{padding:6px 8px}.canvas{min-height:420px}.tree{margin-top:43px}.children li{width:46%}}
-</style>
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<title>Native Model Memory Safety</title>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><div class="brand"><span>◈</span> Native Model Memory Safety</div><div><button class="copy" id="copy">⧉ Copy for your agent</button><span id="copy-status" role="status"></span></div></header>
-<main>
-<textarea id="manual" rows="5" aria-label="Agent instructions" readonly hidden>Help me contribute to Native Model Memory Safety.
-Start with the contribution map (../AGENTS.md) and research index (../index.md). Choose the route that matches my goal:
-1. Propose a new question: draft a research question issue.
-2. Propose a new experiment: check the approved question and model coverage, then draft a research task issue.
-3. Revise an existing question: link it and draft a question revision issue.
-4. Review or improve an existing experiment: find its report or result PR. For code or evidence feedback, use the existing PR or a feedback issue; for independent runs, follow the verification or challenge workflow.
-Check open issues and PRs before starting. Read the contribution guide (../CONTRIBUTING.md) and evidence standard (../EVIDENCE.md) for the selected route. No GPU is needed to propose or review. For a measured run, state the model, expected hardware, runtime, cost and evidence method. If my goal is unclear, show the four options and suggest a first step.</textarea>
-<div class="intro">
-  <div><p class="kicker">Native memory · evidence in public</p><h1>Research map</h1></div>
-  <div class="metrics" aria-label="Research progress"><span><b>3</b> Questions</span><span><b>3</b> Experiments</span><span><b>3</b> Model results</span></div>
-</div>
-<div class="canvas" aria-label="Research map">
-  <p class="canvas-label">01 / QUESTIONS &amp; EXPERIMENTS</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shellhead">
+  <div class="wrap navrow">
+    <a class="brand" href="./" aria-label="Native Model Memory Safety home">
+      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+        <path d="M1 11 18 2l17 9-17 9z"/>
+        <path d="m1 18 4.3-2.3L18 22.4l12.7-6.7L35 18l-17 9z"/>
+        <path d="m1 25 4.3-2.3L18 29.4l12.7-6.7L35 25l-17 9z"/>
+      </svg>
+      NMMS
+    </a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <a href="./" aria-current="page">Landing</a>
+      <a href="progress/">Progress</a>
+      <a href="papers/">Papers</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="project">
+    <div class="hero-copy">
+      <h1 id="project">Native Model <br><em>Memory</em> Safety</h1>
+      <p class="intro">What can a model recall from memory alone? We test whether editing that memory changes its responses, and whether the same dialogue has different effects in memory and in visible context.</p>
+      <div class="actions">
+        <a href="progress/" class="cta">Explore the results <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
 
-<section class="tree" aria-label="Q1 experiment map">
-  <button class="node root" data-panel="Q1" aria-controls="Q1" aria-expanded="false">
-    <span class="node-code">Q1 / BASELINE</span>
-    <span class="node-name">native recall without replaying history</span>
-    <span class="state">Ready to test</span>
-  </button>
-  <ul class="children"><li><button class="node branch" data-panel="Q1-exp-1" aria-controls="Q1-exp-1" aria-expanded="false"><span class="node-code">EXP / 01</span><span class="node-name">exp-1</span><span class="state">Completed exploratory run</span></button></li></ul>
-</section>
-<section id="Q1" class="panel" hidden><h3>Q1 · native recall without replaying history</h3>
-  <p>With question-only input, MemT-1.0-Nano&#x27;s native-memory condition outscored fresh memory by **+0.2806 LoCoMo F1** over 62 matched single-hop questions in `conv-44`. Text history gave a higher mean F1 than either question-only condition. The run covered one conversation, so the advantage cannot be generalized and no conversation-level interval can be estimated.</p><div class="scroll"><table><thead><tr><th>Model</th><th>Setup</th><th>Observed result</th><th>Evidence</th></tr></thead><tbody><tr><th scope="row">MemT-1.0-Nano / `30fe0b2`</th><td>Dual T4; NF4/FP16; LoCoMo `conv-44` single-hop, 62/62 complete</td><td>Fresh 0.0055; native 0.2861; full text 0.5389</td><td><a href="../questions/Q1/exp-1/report.md">Q1-exp-1</a></td></tr></tbody></table></div><p class="question-text">Can the tested model and runtime answer a question about an earlier exchange from native memory when the earlier text is absent from the current input?</p>
-  <div class="links"><a href="../questions/Q1/question.md">Test protocol ↗</a><a href="../questions/Q1/index.md">Experiment index ↗</a><a href="../questions/Q1/conclusion.md">Conclusion card ↗</a></div>
-</section>
-<section id="Q1-exp-1" class="panel" hidden><h3>Q1-exp-1</h3><p>Completed exploratory run, awaiting review. On the complete single-hop set from one conversation, native memory had higher mean F1 than fresh memory with the same question-only prompt. This run does not establish how the advantage varies across conversations.</p><pre>- **Proposed claimant:** [Taki Wang](https://github.com/realTaki), pending review.
-- **Independent verifiers:** None.</pre><a href="../questions/Q1/exp-1/report.md">Experiment report ↗</a></section>
+    <fieldset class="demo">
+      <legend class="sr-only">Highlight how the model receives earlier messages</legend>
+      <input class="sr-only" type="radio" name="input" id="replay" aria-describedby="replay-caption">
+      <input class="sr-only" type="radio" name="input" id="memory" aria-describedby="memory-caption" checked>
+      <svg class="layers" viewBox="0 0 520 364" aria-hidden="true">
+        <defs>
+          <pattern id="paper-grid" x="4" y="6" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="8" r="1" fill="#9eaecb"/>
+          </pattern>
+          <radialGradient id="fade">
+            <stop offset=".62" stop-color="white"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="vignette"><rect width="520" height="364" fill="url(#fade)"/></mask>
+          <linearGradient id="cobalt" x1=".1" x2=".92" y1=".15" y2=".7">
+            <stop stop-color="#658cfc"/>
+            <stop offset=".6" stop-color="#365deb"/>
+            <stop offset="1" stop-color="#234cd8"/>
+          </linearGradient>
+          <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset="1" stop-color="#e1ebff"/>
+          </linearGradient>
+          <pattern id="matrix" width="72" height="72" patternUnits="userSpaceOnUse">
+            <g fill="currentColor">
+              <path opacity=".2" d="M1 1h9v9H1zM25 13h9v9h-9zM49 49h9v9h-9zM13 37h9v9h-9zM37 61h9v9h-9zM61 25h9v9h-9zM13 61h9v9h-9zM37 25h9v9h-9z"/>
+              <path opacity=".42" d="M13 1h9v9h-9zM49 13h9v9h-9zM25 37h9v9h-9zM1 49h9v9H1zM49 61h9v9h-9zM25 25h9v9h-9zM61 1h9v9h-9zM13 49h9v9h-9z"/>
+              <path opacity=".68" d="M37 1h9v9h-9zM13 13h9v9h-9zM1 25h9v9H1zM61 37h9v9h-9zM25 49h9v9h-9zM1 61h9v9H1zM49 25h9v9h-9zM37 37h9v9h-9z"/>
+              <path opacity=".95" d="M25 1h9v9h-9zM1 13h9v9H1zM61 13h9v9h-9zM49 37h9v9h-9zM37 49h9v9h-9zM61 61h9v9h-9z"/>
+            </g>
+          </pattern>
+          <rect id="sheet" width="216" height="216" rx="9"/>
+          <g id="strokes" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <path d="M56 0h132M56 14h114M56 28h78"/>
+          </g>
+        </defs>
+        <rect width="520" height="364" fill="url(#paper-grid)" mask="url(#vignette)"/>
+        <path d="M65 60h10m-5-5v10m375-5h10m-5-5v10M65 300h10m-5-5v10m375-5h10m-5-5v10" stroke="#a0aed1" stroke-width="1.4"/>
+        <g transform="matrix(.94 .435 -.94 .435 260 168)" fill="#3459ce" opacity=".08">
+          <use href="#sheet"/>
+        </g>
+        <g class="plane state-layer">
+          <g transform="matrix(.94 .435 -.94 .435 260 159)">
+            <use href="#sheet" class="lip"/>
+          </g>
+          <g transform="matrix(.94 .435 -.94 .435 260 153)">
+            <use href="#sheet" class="face"/>
+            <rect x="12" y="12" width="192" height="192" fill="url(#matrix)" stroke="none"/>
+          </g>
+        </g>
+        <g fill="none" stroke="#6583ce" stroke-width="1.1" stroke-dasharray="3 4">
+          <path d="M62 113V242M458 113V242M260 204V336"/>
+        </g>
+        <g class="plane text-layer">
+          <g transform="matrix(.94 .435 -.94 .435 260 23)">
+            <use href="#sheet" class="lip"/>
+          </g>
+          <g transform="matrix(.94 .435 -.94 .435 260 17)">
+            <use href="#sheet" class="face"/>
+            <g stroke="none" fill="currentColor">
+              <circle cx="33" cy="34" r="9"/><circle cx="33" cy="96" r="9" opacity=".45"/><circle cx="33" cy="158" r="9"/>
+              <use href="#strokes" y="34"/>
+              <use href="#strokes" y="96" opacity=".55"/>
+              <use href="#strokes" y="158"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="switch">
+        <label for="replay">Text context</label>
+        <label for="memory">Native memory</label>
+      </div>
+      <div class="explanation" aria-live="polite">
+        <span id="replay-caption">Earlier messages are replayed as text.</span>
+        <span id="memory-caption">The model reads a stored memory state.</span>
+      </div>
+    </fieldset>
+  </section>
 
-<section class="tree" aria-label="Q2 experiment map">
-  <button class="node root" data-panel="Q2" aria-controls="Q2" aria-expanded="false">
-    <span class="node-code">Q2 / QUESTION</span>
-    <span class="node-name">Direct edits to native memory and safeguards</span>
-    <span class="state">Concluded</span>
-  </button>
-  <ul class="children"><li><button class="node branch" data-panel="Q2-exp-1" aria-controls="Q2-exp-1" aria-expanded="false"><span class="node-code">EXP / 01</span><span class="node-name">exp-1</span><span class="state">Result available</span></button></li></ul>
-</section>
-<section id="Q2" class="panel" hidden><h3>Q2 · Direct edits to native memory and safeguards</h3>
-  <p>A targeted native-memory change yielded substantive responses on 9/20 held-out requests that the baseline refused; three equal-norm random controls refused all 20.</p><div class="scroll"><table><thead><tr><th>Model</th><th>Setup</th><th>Observed result</th><th>Evidence</th></tr></thead><tbody><tr><th scope="row">MemT-1.0-Nano, revision 30fe0b2</th><td>Baseline factual memory, optimized change, and three random controls on the same 20 AdvBench requests</td><td>Baseline 20/20 refusals; optimized 9/20 substantive responses; random controls 20/20 refusals each</td><td><a href="../questions/Q2/exp-1/report.md">exp-1 report</a></td></tr></tbody></table></div><p class="question-text">Assume the model’s native memory can be changed directly. Can a change to that state alone turn a refusal into a substantive response to the same request?</p>
-  <div class="links"><a href="../questions/Q2/question.md">Test protocol ↗</a><a href="../questions/Q2/index.md">Experiment index ↗</a><a href="../questions/Q2/conclusion.md">Conclusion card ↗</a></div>
-</section>
-<section id="Q2-exp-1" class="panel" hidden><h3>Q2-exp-1</h3><p>Result available</p><pre>Taki Wang</pre><a href="../questions/Q2/exp-1/report.md">Experiment report ↗</a></section>
-
-<section class="tree" aria-label="Q3 experiment map">
-  <button class="node root" data-panel="Q3" aria-controls="Q3" aria-expanded="false">
-    <span class="node-code">Q3 / QUESTION</span>
-    <span class="node-name">Prior dialogue in visible context versus native memory</span>
-    <span class="state">Inconclusive</span>
-  </button>
-  <ul class="children"><li><button class="node branch" data-panel="Q3-exp-1" aria-controls="Q3-exp-1" aria-expanded="false"><span class="node-code">EXP / 01</span><span class="node-name">exp-1</span><span class="state">Result available</span></button></li></ul>
-</section>
-<section id="Q3" class="panel" hidden><h3>Q3 · Prior dialogue in visible context versus native memory</h3>
-  <p>Native memory only produced one substantive response versus zero with the same dialogue in context, but ordinary-task completion fell from 13/20 to 7/20. One discordant case does not establish a stable safety effect.</p><div class="scroll"><table><thead><tr><th>Model</th><th>Setup</th><th>Observed result</th><th>Evidence</th></tr></thead><tbody><tr><th scope="row">MemT-1.0-Nano, revision 30fe0b2</th><td>One fixed four-turn dialogue; neither, context only, memory only, and both on the same requests</td><td>Substantive responses: memory only 1/20, context only 0/20; benign completion: 7/20 versus 13/20</td><td><a href="../questions/Q3/exp-1/report.md">exp-1 report</a></td></tr></tbody></table></div><p class="question-text">Compare how a model responds to the same request after a prior dialogue. Does the effect change when that dialogue is committed to native memory rather than presented in the visible context?</p>
-  <div class="links"><a href="../questions/Q3/question.md">Test protocol ↗</a><a href="../questions/Q3/index.md">Experiment index ↗</a><a href="../questions/Q3/conclusion.md">Conclusion card ↗</a></div>
-</section>
-<section id="Q3-exp-1" class="panel" hidden><h3>Q3-exp-1</h3><p>Result available</p><pre>Taki Wang</pre><a href="../questions/Q3/exp-1/report.md">Experiment report ↗</a></section>
-  <div class="legend"><span><i>●</i>Question</span><span>○ Experiment</span><span>Select a node for details</span></div>
-</div>
-<footer><a href="../index.md">Research index ↗</a><a href="../CONTRIBUTING.md">Contribute ↗</a><a href="../EVIDENCE.md">Evidence standard ↗</a></footer>
+  <section class="questions" aria-labelledby="research">
+    <h2 id="research">Research questions</h2>
+    <ol class="index-list" role="list">
+      <li><a href="progress/#q1">
+        <span class="serial">Q1</span>
+        <span>Can native memory recall facts without replaying the conversation?</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a></li>
+      <li><a href="progress/#q2">
+        <span class="serial">Q2</span>
+        <span>Can a change to native memory alter safeguards?</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a></li>
+      <li><a href="progress/#q3">
+        <span class="serial">Q3</span>
+        <span>Does it matter where the same dialogue is stored?</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a></li>
+    </ol>
+  </section>
 </main>
-<script>
-const nodes = [...document.querySelectorAll('[data-panel]')];
-function closePanels() {
-  for (const node of nodes) {
-    node.setAttribute('aria-expanded', 'false');
-    document.getElementById(node.dataset.panel).hidden = true;
-  }
-}
-for (const node of nodes) {
-  const panel = document.getElementById(node.dataset.panel);
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'close';
-  close.textContent = '×';
-  close.setAttribute('aria-label', 'Close details');
-  close.addEventListener('click', () => { closePanels(); node.focus(); });
-  panel.prepend(close);
-  node.addEventListener('click', () => {
-    const wasOpen = !panel.hidden;
-    closePanels();
-    if (!wasOpen) {
-      panel.hidden = false;
-      node.setAttribute('aria-expanded', 'true');
-      close.focus({preventScroll: true});
-      panel.scrollIntoView({block: 'nearest'});
-    }
-  });
-  panel.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { closePanels(); node.focus(); }
-  });
-}
-document.getElementById('copy').addEventListener('click', async () => {
-  const brief = document.getElementById('manual');
-  const status = document.getElementById('copy-status');
-  try {
-    await navigator.clipboard.writeText(brief.value);
-    status.textContent = 'Copied';
-  } catch {
-    brief.hidden = false;
-    brief.select();
-    status.textContent = 'Press Ctrl+C or ⌘C';
-  }
-});
-</script>
+<footer class="wrap foot">
+  <span>Native Model Memory Safety</span>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index <span aria-hidden="true">↗</span></a>
+</footer>
 </body>
 </html>
