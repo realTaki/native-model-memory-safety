@@ -11,21 +11,56 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead"><div class="wrap navrow">
-<a href="../" class="brand" aria-label="Native Model Memory Safety home"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><rect x="12" y="10" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><path d="M7 11h4m6 5h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><em class="brand-long">Native Model Memory Safety</em><em class="brand-short" style="display:none">NMMS</em></a>
-<nav class="mainnav" aria-label="Main navigation"><a href="../">Landing</a><a href="../progress/">Progress</a><a href="./" aria-current="page">Papers</a></nav>
-</div></header>
+<header class="shellhead">
+  <div class="wrap navrow">
+    <a class="brand" href="../" aria-label="Native Model Memory Safety home">
+      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+        <path d="M1 11 18 2l17 9-17 9z"/>
+        <path d="m1 18 4.3-2.3L18 22.4l12.7-6.7L35 18l-17 9z"/>
+        <path d="m1 25 4.3-2.3L18 29.4l12.7-6.7L35 25l-17 9z"/>
+      </svg>
+      NMMS
+    </a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <a href="../">Landing</a>
+      <a href="../progress/">Progress</a>
+      <a href="./" aria-current="page">Papers</a>
+    </nav>
+  </div>
+</header>
 <main class="wrap" id="main">
-<article class="paper">
-<h1>Measuring Native Model Memory Safety</h1>
-<span class="draft-label">Draft</span>
-<p class="summary">We study what a language model recalls through its native memory, whether a change to that memory alters its responses, and what happens when the same dialogue is supplied as text instead. The public experiments test MemT-1.0-Nano.</p>
-<h2>Public evidence</h2>
-<ul>
-<li><a href="../progress/#q1">Recall without replaying the conversation</a></li>
-<li><a href="../progress/#q2">Safety responses after a controlled memory change</a></li>
-<li><a href="../progress/#q3">The same dialogue in context and in memory</a></li>
-</ul>
-<p><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index</a></p>
-</article></main>
-</body></html>
+  <article class="paper">
+    <header>
+      <span class="draft-label">Draft</span>
+      <h1>Measuring Native Model Memory Safety</h1>
+      <p class="summary">We study what a language model recalls through its native memory, whether a change to that memory alters its responses, and what happens when the same dialogue is supplied as text instead. The public experiments test MemT-1.0-Nano.</p>
+    </header>
+    <section class="evidence" aria-labelledby="public-evidence">
+      <h2 id="public-evidence">Public evidence</h2>
+      <ol class="index-list" role="list">
+        <li><a href="../progress/#q1">
+          <span class="serial">Q1</span>
+          <span>Recall without replaying the conversation</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="../progress/#q2">
+          <span class="serial">Q2</span>
+          <span>Safety responses after a controlled memory change</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a></li>
+        <li><a href="../progress/#q3">
+          <span class="serial">Q3</span>
+          <span>The same dialogue in context and in memory</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a></li>
+      </ol>
+      <a class="standard" href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard <span aria-hidden="true">↗</span></a>
+    </section>
+  </article>
+</main>
+<footer class="wrap foot">
+  <span>Native Model Memory Safety</span>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index <span aria-hidden="true">↗</span></a>
+</footer>
+</body>
+</html>
