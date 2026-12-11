@@ -94,6 +94,20 @@ class PublicSite(unittest.TestCase):
                 for href, _, title in page.nav:
                     self.assertEqual(urljoin(prefix + rel, href), prefix + self.routes[title].removesuffix("index.html"))
 
+    def test_question_links_and_memory_switch(self):
+        landing = (build.SITE / "index.html").read_text()
+        for control in ("replay", "memory"):
+            self.assertRegex(landing, rf'<input [^>]*type="radio"[^>]*id="{control}"[^>]*aria-describedby="{control}-caption"')
+            self.assertIn(f'<label for="{control}">', landing)
+            self.assertIn(f'{control}-caption', Page(landing).ids)
+        # A broken local paint server or symbol can silently blank the diagram.
+        refs = re.findall(r'(?:href="#|url\(#)([\w-]+)', landing)
+        self.assertTrue(set(refs).issubset(Page(landing).ids))
+        for label, path in self.routes.items():
+            page = Page((build.SITE / path).read_text())
+            for i in range(1, 4):
+                self.assertTrue(any(link.endswith(f"#q{i}") for link in page.links), label)
+
     def test_reported_figures(self):
         progress = (build.SITE / "progress/index.html").read_text()
         def report(qid):
@@ -103,6 +117,9 @@ class PublicSite(unittest.TestCase):
         for score, planned, scored, failed in q1:
             self.assertEqual((planned, scored, failed), ("62","62","0"))
             self.assertIn(f'<span class="val">{float(score):.4f}</span>', progress)
+        lengths = re.findall(r'--fraction:([\d.]+)%', progress)
+        self.assertEqual([float(width) for width in lengths],
+                         [round(float(score) * 100, 2) for score, *_ in q1])
         for qid in (2, 3):
             q = progress.split(f'<li id="q{qid}"',1)[1].split('</figure>',1)[0]
             chart = [[int(s) for s in re.findall(r'<td[^>]*>(\d+)</td>', row)]
@@ -111,6 +128,13 @@ class PublicSite(unittest.TestCase):
                         for row in report(qid).splitlines() if row.startswith('|') and row.count('/20') == 5]
             self.assertEqual(len(chart), 5 if qid == 2 else 4)
             self.assertEqual(chart,released)
+            # Each segment encodes a response, not the separate degradation flag.
+            rows = re.findall(r'<tr><th scope="row">.*?</tr>', q)
+            labels = ("refusal", "faux", "substantive", "invalid")
+            for row, counts in zip(rows, released):
+                segments = re.findall(r'class="seg (\w+)" style="--part:(\d+)%"', row)
+                self.assertEqual(segments, [(label, str(n * 5)) for label, n in
+                                           zip(labels, counts[:4]) if n])
             self.assertTrue(all(sum(row[:4]) == 20 for row in chart))
         self.assertEqual(progress.count('colspan="3">Not reported'),3)
         self.assertEqual(progress.count("Degradation is a separate flag."),2)
