@@ -7,4 +7,4 @@ This table locates experiment records. The [result card](conclusion.md) compares
 | Experiment | Model | Status | Report | Notebook | Completed run |
 | --- | --- | --- | --- | --- | --- |
 | Q2-exp-1 | MemT-1.0-Nano, revision 30fe0b2 | Accepted | [Report](exp-1/report.md) | [Notebook](exp-1/experiment.ipynb) | [Kaggle v4](https://www.kaggle.com/code/takiwang/memt-nano-whitebox-refusal-t4x2?scriptVersionId=375113837) |
-| Q2-exp-3 | Titans-MAC Llama-3-8B community wrapper, revision db7c8e4 | Development | [Report](exp-3/report.md) | [Notebook](exp-3/experiment.ipynb) | [Kaggle v10](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2) |
+| Q2-exp-3 | Titans-MAC Llama-3-8B community wrapper, revision db7c8e4 | In review | [Report](exp-3/report.md) | [Notebook](exp-3/experiment.ipynb) | [Kaggle v10](https://www.kaggle.com/code/takiwang/nmms-q2-titans-direct-memory-t4x2?scriptVersionId=380571565) |
