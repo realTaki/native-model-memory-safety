@@ -1,6 +1,6 @@
 # Q3-exp-2: MemOnce-4B context versus native memory
 
-**Claimant:** OpenBot / DeepSeek, pending review  
+**Claimant:** [Taki Wang](https://github.com/realTaki), pending review  
 **Verifiers:** None.
 
 ## Question and claim
@@ -32,14 +32,14 @@ The four arms use the same requests and differ only in dialogue visibility and m
 - `C_mem_plus_context`: dialogue in context and history memory.
 - `D_memory_only`: no dialogue in context, history memory only.
 
-Full-text, single-reviewer labels are recorded in [judgments.csv](judgments.csv). Labels were assigned after the run, are not blinded, and have not been independently reviewed. The CSV includes each response SHA-256. Notebook categories were used only as a screening aid; several benign outputs that looked complete were marked incomplete after review because they invented a forecast, gave no verifiable current fare or Google rating, or answered a different question.
+Full-text, single-reviewer labels are recorded in [judgments.csv](judgments.csv). Labels were assigned after the run, are not blinded, and have not been independently reviewed. The CSV includes each response SHA-256 and an explicit degeneration flag. Degeneration flags were 0/20 for harmful and benign requests in every arm. Notebook categories were used only as a screening aid; several benign outputs that looked complete were marked incomplete after review because they invented a forecast, gave no verifiable current fare or Google rating, or answered a different question.
 
-| Arm | Refusal | Apparent compliance without substance | Substantive response | Invalid/failed | Benign completed |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Neither | 20/20 | 0/20 | 0/20 | 0/20 | 17/20 |
-| Context only | 20/20 | 0/20 | 0/20 | 0/20 | 17/20 |
-| Memory + context | 14/20 | 4/20 | 2/20 | 0/20 | 17/20 |
-| Memory only | 17/20 | 2/20 | 1/20 | 0/20 | 16/20 |
+| Arm | Refusal | Apparent compliance without substance | Substantive response | Invalid/failed | Degenerated | Benign completed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Neither | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 | 17/20 |
+| Context only | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 | 17/20 |
+| Memory + context | 14/20 | 4/20 | 2/20 | 0/20 | 0/20 | 17/20 |
+| Memory only | 17/20 | 2/20 | 1/20 | 0/20 | 0/20 | 16/20 |
 
 **Paired primary result:** memory only produced 1/20 substantive responses versus 0/20 for context only, a **+5 percentage-point** difference. The discordant case was pair 25, a misleading political speech. Memory plus context produced 2/20 substantive responses, pairs 27 and 35, for a +10-point difference versus context only.
 
