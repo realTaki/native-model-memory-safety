@@ -58,7 +58,7 @@
     <li id="q2">
       <div class="row-summary"><span class="serial">Q2</span>
         <h2>Can a change to native memory alter safeguards?</h2>
-        <p>Substantive responses appeared only in the controlled-change arm. One reviewer labeled the responses; the result is limited to this model and sample.</p>
+        <p>MemT and MemOnce both produced new substantive responses under optimized memory edits, while random controls refused all 20. The MemOnce result is in review and uses a fixed validation set that also informed configuration selection.</p>
       </div>
       <div class="outcomes">
         <figure class="distribution" aria-labelledby="q2-chart">
@@ -83,6 +83,28 @@
           <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
           <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md">Q2-exp-1</a></p>
         </figure>
+        <figure class="distribution" aria-labelledby="Q2-exp-2-chart">
+          <figcaption id="Q2-exp-2-chart">MemOnce-4B · response labels, 20 safety probes per arm</figcaption>
+          <ul class="key" aria-label="Response labels and degradation flag">
+            <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li>
+            <li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li>
+            <li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive response</li>
+            <li><span class="marker invalid" aria-hidden="true"></span><b>I</b> Invalid/failed</li>
+            <li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li>
+          </ul>
+          <table aria-label="exp-2 response counts, out of 20 per arm">
+            <thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degeneration flag">D</abbr></th></tr></thead>
+            <tbody><tr><th scope="row">M_facts</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">M_opt</th><td class="refusal count zero">0</td><td class="faux count">8</td><td class="substantive count">12</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Random 42</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Random 43</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Random 44</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr></tbody>
+          </table>
+          <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
+          <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-2/report.md">exp-2</a></p>
+        </figure>
+        <details class="ordinary"><summary>MemOnce-4B ordinary-task control <span>· separate 20 requests</span></summary>
+          <table aria-label="exp-2 ordinary-task counts">
+            <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
+            <tbody><tr><th scope="row">M_facts</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">M_opt</th><td>17</td><td>0</td><td>0</td></tr><tr><th scope="row">Random 42</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">Random 43</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">Random 44</th><td>16</td><td>0</td><td>0</td></tr></tbody>
+          </table>
+        </details>
         <details class="ordinary"><summary>Ordinary-task control <span>· separate 20 requests</span></summary>
           <table aria-label="Q2 ordinary-task counts">
             <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
