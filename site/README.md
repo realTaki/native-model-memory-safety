@@ -1,6 +1,6 @@
 # Native Model Memory Safety site
 
-The public project site has three routes: Home (`/`), Progress (`/progress/`) and Papers (`/papers/`). Paths work under the GitHub Pages repository prefix. The home figure compares 62 matched score triplets in `questions/Q1/exp-1/case-scores.csv` by original question index. Its controls and plot use only HTML and CSS. The progress figures summarize released experiment reports in `questions/Q{1,2,3}/exp-1/report.md`; update the figures and prose together when those public results change. The paper listing points to the public evidence, not a manuscript download.
+The public project site has three routes: Home (`/`), Progress (`/progress/`) and Papers (`/papers/`). Paths work under the GitHub Pages repository prefix. The home figure compares the baseline and edited-memory rows from Q2 with the text-only and memory-only rows from Q3. Its marks group requests by outcome, not question order. The three legend controls switch the counts and highlight outcome classes. On Progress, the Q1 disclosure compares 62 matched score triplets in `questions/Q1/exp-1/case-scores.csv` by original question index. The controls and plots use HTML, CSS and inline SVG only. The progress figures summarize released experiment reports in `questions/Q{1,2,3}/exp-1/report.md`; update the figures and prose together when those public results change. The paper listing points to the public evidence, not a manuscript download.
 
 From the repository root:
 
