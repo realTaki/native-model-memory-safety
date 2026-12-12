@@ -2,6 +2,16 @@ name: Research site
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'site/build.py'
+      - 'site/index.html'
+      - 'site/progress/index.html'
+      - 'site/papers/index.html'
+      - 'site/site.css'
+      - 'questions/Q1/exp-1/case-scores.csv'
+      - 'questions/Q1/exp-1/report.md'
+      - 'questions/Q[23]/exp-[123]/report.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +25,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Validate public pages and reported figures
+      - name: Check published files, links, and figures
         run: python3 -B -m unittest discover -s site -p "test_*.py"
       - name: Build the site
         run: python3 site/build.py --repository "$GITHUB_REPOSITORY" --revision "$GITHUB_SHA" --output _site
