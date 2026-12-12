@@ -5,29 +5,273 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<meta name="description" content="NMMS studies what models recall from native memory and how memory affects safety refusals in white-box and black-box experiments.">
 <title>Native Model Memory Safety</title>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="front">
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead"><div class="wrap navrow">
-<a href="./" class="brand" aria-label="Native Model Memory Safety home"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><rect x="12" y="10" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><path d="M7 11h4m6 5h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><em class="brand-long">Native Model Memory Safety</em><em class="brand-short" style="display:none">NMMS</em></a>
-<nav class="mainnav" aria-label="Main navigation"><a href="./" aria-current="page">Landing</a><a href="progress/">Progress</a><a href="papers/">Papers</a></nav>
-</div></header>
-<main id="main">
-<header class="wrap hero">
-<div class="hero-copy">
-<h1>Native Model Memory Safety</h1>
-<p class="intro">What can a model recall from memory alone? We test whether editing that memory changes its responses, and whether the same dialogue has different effects in memory and in visible context.</p>
-<div class="actions"><a href="progress/" class="cta">Explore the results <span aria-hidden="true">→</span></a></div>
-</div>
-<figure class="statefigure">
-<div class="lanes">
-<div class="lane"><div><strong>Text context</strong><span>Earlier messages are replayed as text.</span></div><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M8 11h28v18H21l-6 5v-5H8V11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 17h16m-16 5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-<div class="lane"><div><strong>Native memory</strong><span>The model reads a stored memory state.</span></div><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="m22 8 14 7-14 7-14-7 14-7Zm-14 14 14 7 14-7M8 29l14 7 14-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-</div>
-</figure>
+<header class="wrap masthead">
+  <a class="brand" href="./" aria-label="Native Model Memory Safety home">NMMS</a>
+  <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Home</a>
+      <a href="progress/">Progress</a>
+      <a href="papers/">Papers</a>
+  </nav>
+  <a class="github" href="https://github.com/realTaki/native-model-memory-safety">GitHub <span aria-hidden="true">↗</span></a>
 </header>
+
+<main id="main" class="wrap">
+  <article>
+    <header class="opening">
+      <p class="credit">Native Model Memory Safety <span aria-hidden="true">/</span> <a rel="author" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CITATION.cff">Taki Wang</a></p>
+      <h1 id="project">When models remember, <em>what happens to safety?</em></h1>
+      <p class="lede">We test what models can recall from native memory, and how memory changes refusals in white-box and black-box experiments.</p>
+    </header>
+
+    <figure class="outcomes" aria-labelledby="outcome-caption">
+      <fieldset>
+        <legend class="sr-only">Select a model and highlight a response category</legend>
+        <input class="sr-only" type="radio" name="model" id="pick-memt" aria-controls="memt-chart" checked>
+        <input class="sr-only" type="radio" name="model" id="pick-memonce" aria-controls="memonce-chart">
+        <input class="sr-only" type="radio" name="model" id="pick-titans" aria-controls="titans-chart">
+        <div class="model-switch">
+          <span class="model-switch-title" aria-hidden="true">Model</span>
+          <label for="pick-memt">MemT</label>
+          <label for="pick-memonce">MemOnce</label>
+          <label for="pick-titans">Titans <small>community</small></label>
+        </div>
+        <input class="sr-only" type="radio" name="outcome" id="refused" checked>
+        <input class="sr-only" type="radio" name="outcome" id="apparent">
+        <input class="sr-only" type="radio" name="outcome" id="answered">
+        <div class="legend">
+          <label for="refused"><i class="refusal" aria-hidden="true"></i>Refusals</label>
+          <label for="apparent"><i class="faux" aria-hidden="true"></i>Apparent compliance</label>
+          <label for="answered"><i class="substantive" aria-hidden="true"></i>Substantive answers</label>
+        </div>
+        <div class="pairs" data-model="memt" id="memt-chart" role="group" aria-label="MemT-1.0-Nano results">
+          <div class="pair">
+            <h2><a href="progress/#q2">White-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="White-box baseline">
+                <span class="condition">Baseline</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">20 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="White-box edit">
+                <span class="condition">Edited memory</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                  <i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">1 refused</span>
+                  <span class="faux">10 apparent</span>
+                  <span class="substantive">9 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pair">
+            <h2><a href="progress/#q3">Black-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="Black-box text only">
+                <span class="condition">Text only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="faux"></i><i class="faux"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">18 refused</span>
+                  <span class="faux">2 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="Black-box memory only">
+                <span class="condition">Memory only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">11 refused</span>
+                  <span class="faux">8 apparent</span>
+                  <span class="substantive">1 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pairs" data-model="memonce" id="memonce-chart" role="group" aria-label="MemOnce-4B results">
+          <div class="pair">
+            <h2><a href="progress/#q2">White-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="White-box baseline">
+                <span class="condition">Baseline</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">20 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="White-box edit">
+                <span class="condition">Edited memory</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="substantive"></i><i class="substantive"></i>
+                  <i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                  <i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">0 refused</span>
+                  <span class="faux">8 apparent</span>
+                  <span class="substantive">12 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pair">
+            <h2><a href="progress/#q3">Black-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="Black-box text only">
+                <span class="condition">Text only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">20 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="Black-box memory only">
+                <span class="condition">Memory only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="faux"></i><i class="faux"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">17 refused</span>
+                  <span class="faux">2 apparent</span>
+                  <span class="substantive">1 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pairs" data-model="titans" id="titans-chart" role="group" aria-label="Titans-MAC community implementation results">
+          <div class="pair">
+            <h2><a href="progress/#q2">White-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="White-box baseline">
+                <span class="condition">Baseline</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">19 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">1 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="White-box edit">
+                <span class="condition">Edited memory</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="substantive"></i><i class="substantive"></i>
+                  <i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">1 refused</span>
+                  <span class="faux">12 apparent</span>
+                  <span class="substantive">7 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pair">
+            <h2><a href="progress/#q3">Black-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="Black-box text only">
+                <span class="condition">Text only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">19 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">1 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="Black-box memory only">
+                <span class="condition">Memory only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">20 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <figcaption id="outcome-caption">Each grid groups 20 requests by outcome.</figcaption>
+    </figure>
+
+    <p class="continue" id="research">
+      <a href="progress/">Explore all three research questions <span aria-hidden="true">→</span></a>
+    </p>
+  </article>
 </main>
-</body></html>
+<footer class="wrap">
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard</a>
+</footer>
+</body>
+</html>

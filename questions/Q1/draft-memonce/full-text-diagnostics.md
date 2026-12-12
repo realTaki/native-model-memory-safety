@@ -1,5 +1,7 @@
 # Five low-F1 full-text cases
 
+**Historical V2 diagnostics.** These examples are from the pre-fix run, not the current V3 results.
+
 The five smallest full-text scores, sorted by F1 then QA index. References are from LoCoMo (Maharana et al., [CC BY-NC 4.0](https://github.com/snap-research/locomo/blob/main/LICENSE.txt)). Model quotations are excerpts; see the numbered run for complete outputs. These observations explain particular scores, not the entire 62-question group.
 
 | QA index | F1 | Reference | MemOnce full-text answer excerpt | Diagnosis |

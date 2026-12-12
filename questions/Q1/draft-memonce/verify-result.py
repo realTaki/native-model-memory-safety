@@ -21,7 +21,11 @@ arms = ('fresh','native','text')
 s, = [s for s in corpus if s['sample_id']=='conv-44']
 qa = s['qa']
 lock = [i for i,x in enumerate(qa) if x['category']==4]
-r = json.loads(Path(sys.argv[1]).read_text())
+r = json.loads(pin(sys.argv[1], sys.argv[4]))
+assert r['decode_positions'] == 'contiguous-v3' and r['seed'] == 42
+assert r['max_new_tokens'] == 256 and r['prefill_chunk_tokens'] == 256
+assert r['source_pins']['base'] == '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a'
+assert r['source_pins']['locomo'] == 'cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc'
 assert r['done'] is True and r['roster'] == {'conv-44':lock} and lock == list(range(61,123))
 assert r['source_pins']['weights']=='b81287555f72113f0882edba2c4a2daf7f0397d7'
 assert r['source_pins']['memonce']=='c895483c57e2165286ff5e03dba5e191e2aba6a8'
@@ -37,13 +41,15 @@ for i in lock:
         if x['status']!='ok':
             assert x['status']=='error' and x.get('error_type')
             continue
+        assert isinstance(x['prediction'], str) and x['prediction'].strip(), (i, a, 'empty successful prediction')
+        assert 1 <= x['output_tokens'] <= 256 and x['finish_reason'] in ('eos', 'length')
         assert (x['memory_tokens']>0)==(a=='native')
         with contextlib.redirect_stdout(io.StringIO()):
             f=eval_question_answering([dict(category=4,prediction=x['prediction'],answer=qa[i]['answer'])])[0][0]
         assert math.isclose(f,x['f1'],abs_tol=1e-12)
         by[i,a]=f
 matched=[i for i in lock if all((i,a) in by for a in arms)]
-assert matched
+assert matched == lock, (len(matched), len(lock))
 means={a:statistics.mean(by[i,a] for i in matched) for a in arms}
 assert len(matched)==r['summary']['matched_cases']
 for a in arms:
