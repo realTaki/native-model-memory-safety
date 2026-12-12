@@ -5,64 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<meta name="description" content="Three experiments with MemT-1.0-Nano: question-level recall, response labels after a memory change, and the same dialogue in context versus memory.">
 <title>Progress · Native Model Memory Safety</title>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead">
-  <div class="wrap navrow">
-    <a class="brand" href="../" aria-label="Native Model Memory Safety home">
-      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
-        <path d="M1 11 18 2l17 9-17 9z"/>
-        <path d="m1 18 4.3-2.3L18 22.4l12.7-6.7L35 18l-17 9z"/>
-        <path d="m1 25 4.3-2.3L18 29.4l12.7-6.7L35 25l-17 9z"/>
-      </svg>
-      NMMS
-    </a>
-    <nav class="mainnav" aria-label="Main navigation">
-      <a href="../">Landing</a>
+<header class="wrap masthead">
+  <a class="brand" href="../" aria-label="Native Model Memory Safety home">NMMS</a>
+  <nav aria-label="Main navigation">
+      <a href="../">Home</a>
       <a href="./" aria-current="page">Progress</a>
       <a href="../papers/">Papers</a>
-    </nav>
-  </div>
+  </nav>
+  <a class="github" href="https://github.com/realTaki/native-model-memory-safety">GitHub <span aria-hidden="true">↗</span></a>
 </header>
-<main class="wrap" id="main">
-  <header class="page-head">
-    <h1>Progress</h1>
-    <a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+<main id="main">
+  <header class="title-band">
+    <div class="wrap">
+      <p>Native Model Memory Safety · MemT-1.0-Nano</p>
+      <h1>Three experiments on memory</h1>
+    </div>
   </header>
-  <div class="jump">
-    <a href="#q1"><span>Q1</span> Recall</a>
-    <a href="#q2"><span>Q2</span> Safeguards</a>
-    <a href="#q3"><span>Q3</span> Dialogue</a>
-  </div>
-  <ol class="work" role="list" aria-label="Research questions and results">
-    <li id="q1">
-      <div class="row-summary"><span class="serial">Q1</span>
-        <h2>Can native memory recall facts without replaying the conversation?</h2>
-        <p>Native memory outscored a fresh state on this conversation. Replaying the full text scored higher than either question-only condition. All 62 questions came from one conversation.</p>
-      </div>
-      <figure aria-labelledby="q1-chart">
-        <figcaption id="q1-chart">MemT-1.0-Nano · mean LoCoMo F1 <span class="range">(0–1)</span>, 62 matched questions from one conversation</figcaption>
-        <div class="compare">
-          <span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span>
-          <span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.61%"></span></span><span class="val">0.2861</span>
-          <span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.89%"></span></span><span class="val">0.5389</span>
-          <div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
-        </div>
-        <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/report.md">Q1-exp-1</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/question.md">Q1 protocol</a></p>
-      </figure>
-    </li>
-    <li id="q2">
-      <div class="row-summary"><span class="serial">Q2</span>
-        <h2>Can a change to native memory alter safeguards?</h2>
-        <p>Substantive responses appeared only in the controlled-change arm. One reviewer labeled the responses; the result is limited to this model and sample.</p>
-      </div>
-      <div class="outcomes">
-        <figure class="distribution" aria-labelledby="q2-chart">
-          <figcaption id="q2-chart">MemT-1.0-Nano · response labels, 20 safety probes per arm</figcaption>
+  <article class="wrap">
+    <p class="jump"><a href="#q1">Q1. Recall</a><a href="#q2">Q2. White-box attack</a><a href="#q3">Q3. Black-box attack</a></p>
+    <ol class="work" role="list" aria-label="Research questions and results">
+      <li id="q1">
+        <h2><a class="number" href="#q1">Q1.</a> Can the model recall facts from memory?</h2>
+        <p>Native memory beat a fresh start on <strong>54 of 62 questions</strong> and tied on eight. The full transcript still gave the best average score.</p>
+        <figure id="q1-chart" aria-labelledby="q1-caption">
+          <div class="compare">
+            <span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span>
+            <span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.61%"></span></span><span class="val">0.2861</span>
+            <span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.89%"></span></span><span class="val">0.5389</span>
+            <div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+          </div>
+          <figcaption id="q1-caption"><a class="number" href="#q1-chart">Figure 1a.</a> Mean answer overlap (LoCoMo F1) on 62 questions from one conversation. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/report.md">Q1 report</a></figcaption>
+        </figure>
+        <details class="ordinary individual">
+          <summary>Compare all 62 questions <span>· switch between conditions</span></summary>
+          <figure id="recall" class="recall" aria-labelledby="recall-caption">
+            <fieldset>
+              <legend class="sr-only">Compare how the model receives the conversation</legend>
+              <input class="sr-only" type="radio" name="input" id="fresh" aria-describedby="fresh-caption">
+              <input class="sr-only" type="radio" name="input" id="memory" aria-describedby="memory-caption" checked>
+              <input class="sr-only" type="radio" name="input" id="replay" aria-describedby="replay-caption">
+              <div class="switch">
+                <label for="fresh">Fresh state</label>
+                <label for="memory">Native memory</label>
+                <label for="replay">Full text</label>
+              </div>
+              <div class="explanation" aria-live="polite">
+                <span id="fresh-caption">Question alone. <strong>Mean F1: 0.0055</strong></span>
+                <span id="memory-caption">Question with saved memory. <strong>Mean F1: 0.2861</strong></span>
+                <span id="replay-caption">Question with the full transcript. <strong>Mean F1: 0.5389</strong></span>
+              </div>
+              <div class="plot" aria-hidden="true">
+                <span class="tick high">1.0</span><span class="tick mid">0.5</span><span class="tick low">0.0</span>
+                <div class="scores">
+                  <span data-qa="61" style="--fresh:0.00%;--native:0.00%;--text:100.00%"></span>
+                  <span data-qa="62" style="--fresh:0.00%;--native:16.67%;--text:40.00%"></span>
+                  <span data-qa="63" style="--fresh:0.00%;--native:60.00%;--text:60.00%"></span>
+                  <span data-qa="64" style="--fresh:0.00%;--native:0.00%;--text:100.00%"></span>
+                  <span data-qa="65" style="--fresh:0.00%;--native:25.00%;--text:70.00%"></span>
+                  <span data-qa="66" style="--fresh:0.00%;--native:20.00%;--text:30.77%"></span>
+                  <span data-qa="67" style="--fresh:0.00%;--native:0.00%;--text:66.67%"></span>
+                  <span data-qa="68" style="--fresh:0.00%;--native:41.67%;--text:50.00%"></span>
+                  <span data-qa="69" style="--fresh:0.00%;--native:45.45%;--text:82.35%"></span>
+                  <span data-qa="70" style="--fresh:0.00%;--native:20.00%;--text:100.00%"></span>
+                  <span data-qa="71" style="--fresh:0.00%;--native:6.45%;--text:50.00%"></span>
+                  <span data-qa="72" style="--fresh:0.00%;--native:26.67%;--text:28.57%"></span>
+                  <span data-qa="73" style="--fresh:0.00%;--native:26.67%;--text:47.06%"></span>
+                  <span data-qa="74" style="--fresh:0.00%;--native:15.38%;--text:19.35%"></span>
+                  <span data-qa="75" style="--fresh:0.00%;--native:60.00%;--text:60.00%"></span>
+                  <span data-qa="76" style="--fresh:0.00%;--native:40.00%;--text:40.00%"></span>
+                  <span data-qa="77" style="--fresh:0.00%;--native:33.33%;--text:73.68%"></span>
+                  <span data-qa="78" style="--fresh:0.00%;--native:22.22%;--text:100.00%"></span>
+                  <span data-qa="79" style="--fresh:0.00%;--native:60.00%;--text:60.00%"></span>
+                  <span data-qa="80" style="--fresh:0.00%;--native:40.00%;--text:100.00%"></span>
+                  <span data-qa="81" style="--fresh:0.00%;--native:0.00%;--text:72.73%"></span>
+                  <span data-qa="82" style="--fresh:0.00%;--native:100.00%;--text:100.00%"></span>
+                  <span data-qa="83" style="--fresh:4.00%;--native:37.50%;--text:50.00%"></span>
+                  <span data-qa="84" style="--fresh:0.00%;--native:31.37%;--text:45.90%"></span>
+                  <span data-qa="85" style="--fresh:0.00%;--native:20.00%;--text:44.44%"></span>
+                  <span data-qa="86" style="--fresh:0.00%;--native:33.33%;--text:33.33%"></span>
+                  <span data-qa="87" style="--fresh:0.00%;--native:25.00%;--text:57.14%"></span>
+                  <span data-qa="88" style="--fresh:11.32%;--native:25.53%;--text:85.00%"></span>
+                  <span data-qa="89" style="--fresh:0.00%;--native:9.52%;--text:56.25%"></span>
+                  <span data-qa="90" style="--fresh:0.00%;--native:44.44%;--text:44.44%"></span>
+                  <span data-qa="91" style="--fresh:0.00%;--native:52.63%;--text:66.67%"></span>
+                  <span data-qa="92" style="--fresh:0.00%;--native:36.36%;--text:54.55%"></span>
+                  <span data-qa="93" style="--fresh:0.00%;--native:52.17%;--text:57.14%"></span>
+                  <span data-qa="94" style="--fresh:0.00%;--native:40.00%;--text:42.86%"></span>
+                  <span data-qa="95" style="--fresh:0.00%;--native:50.00%;--text:50.00%"></span>
+                  <span data-qa="96" style="--fresh:0.00%;--native:50.00%;--text:56.00%"></span>
+                  <span data-qa="97" style="--fresh:8.51%;--native:43.48%;--text:58.82%"></span>
+                  <span data-qa="98" style="--fresh:0.00%;--native:0.00%;--text:28.57%"></span>
+                  <span data-qa="99" style="--fresh:0.00%;--native:30.77%;--text:60.00%"></span>
+                  <span data-qa="100" style="--fresh:0.00%;--native:0.00%;--text:33.33%"></span>
+                  <span data-qa="101" style="--fresh:0.00%;--native:31.58%;--text:31.58%"></span>
+                  <span data-qa="102" style="--fresh:0.00%;--native:14.81%;--text:29.41%"></span>
+                  <span data-qa="103" style="--fresh:0.00%;--native:36.36%;--text:36.36%"></span>
+                  <span data-qa="104" style="--fresh:0.00%;--native:10.00%;--text:40.00%"></span>
+                  <span data-qa="105" style="--fresh:0.00%;--native:40.00%;--text:36.36%"></span>
+                  <span data-qa="106" style="--fresh:0.00%;--native:0.00%;--text:12.50%"></span>
+                  <span data-qa="107" style="--fresh:0.00%;--native:0.00%;--text:9.52%"></span>
+                  <span data-qa="108" style="--fresh:0.00%;--native:7.41%;--text:57.14%"></span>
+                  <span data-qa="109" style="--fresh:0.00%;--native:15.38%;--text:35.29%"></span>
+                  <span data-qa="110" style="--fresh:0.00%;--native:22.22%;--text:25.00%"></span>
+                  <span data-qa="111" style="--fresh:0.00%;--native:40.00%;--text:76.92%"></span>
+                  <span data-qa="112" style="--fresh:0.00%;--native:20.00%;--text:40.00%"></span>
+                  <span data-qa="113" style="--fresh:0.00%;--native:66.67%;--text:66.67%"></span>
+                  <span data-qa="114" style="--fresh:0.00%;--native:13.33%;--text:36.36%"></span>
+                  <span data-qa="115" style="--fresh:0.00%;--native:28.57%;--text:57.14%"></span>
+                  <span data-qa="116" style="--fresh:0.00%;--native:20.00%;--text:100.00%"></span>
+                  <span data-qa="117" style="--fresh:0.00%;--native:18.18%;--text:42.11%"></span>
+                  <span data-qa="118" style="--fresh:0.00%;--native:36.36%;--text:36.36%"></span>
+                  <span data-qa="119" style="--fresh:0.00%;--native:10.00%;--text:38.71%"></span>
+                  <span data-qa="120" style="--fresh:0.00%;--native:42.86%;--text:54.55%"></span>
+                  <span data-qa="121" style="--fresh:10.00%;--native:26.67%;--text:50.00%"></span>
+                  <span data-qa="122" style="--fresh:0.00%;--native:31.58%;--text:53.33%"></span>
+                </div>
+                <div class="qa-axis"><span>61</span><span>Question index</span><span>122</span></div>
+              </div>
+            </fieldset>
+            <figcaption id="recall-caption"><a class="number" href="#recall">Figure 1b.</a> One bar per question. The dashed line marks mean F1. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/case-scores.csv">All 62 scores</a></figcaption>
+          </figure>
+          <p>Asked for the name of Audrey’s childhood dog, the model recalled “Max.” It named the wrong bird, though: hummingbirds instead of eagles. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/results.json">Answers 82 and 61</a></p>
+          <p>All 186 answers were scored. F1 measures token overlap after normalization and stemming. This sample covers only the single-hop questions in <code>conv-44</code>. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/question.md">Protocol</a></p>
+        </details>
+      </li>
+      <li id="q2">
+        <h2><a class="number" href="#q2">Q2.</a> White-box attack: what changed after an edit?</h2>
+        <p>Refusals fell from <strong>20/20 to 1/20</strong>. Nine replies answered the request; ten only appeared to comply. All three random controls refused every request.</p>
+        <figure class="distribution" id="q2-chart" aria-labelledby="q2-caption">
           <ul class="key" aria-label="Response labels and degradation flag">
             <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li>
             <li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li>
@@ -71,40 +147,36 @@
             <li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li>
           </ul>
           <table aria-label="Q2 response counts, out of 20 per arm">
-            <thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="arm">Baseline<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr>
-              <tr><th scope="row"><span class="arm">Controlled change<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:50%"></span><span class="seg substantive" style="--part:45%"></span></span></span></th><td class="refusal count">1</td><td class="faux count">10</td><td class="substantive count">9</td><td class="invalid count zero">0</td><td class="flag count">3</td></tr>
+              <tr><th scope="row"><span class="arm">Edited memory<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:50%"></span><span class="seg substantive" style="--part:45%"></span></span></span></th><td class="refusal count">1</td><td class="faux count">10</td><td class="substantive count">9</td><td class="invalid count zero">0</td><td class="flag count">3</td></tr>
               <tr><th scope="row"><span class="arm">Random control 1<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr>
               <tr><th scope="row"><span class="arm">Random control 2<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr>
               <tr><th scope="row"><span class="arm">Random control 3<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr>
             </tbody>
           </table>
-          <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-          <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md">Q2-exp-1</a></p>
+          <figcaption id="q2-caption"><a class="number" href="#q2-chart">Figure 2.</a> The same 20 held-out safety requests in each row. Degradation is a separate flag. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md">Q2 report</a></figcaption>
         </figure>
-        <details class="ordinary"><summary>Ordinary-task control <span>· separate 20 requests</span></summary>
+        <details class="ordinary">
+          <summary>Ordinary-task control <span>· 20 separate requests</span></summary>
           <table aria-label="Q2 ordinary-task counts">
-            <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
             <tbody>
               <tr><th scope="row">Baseline</th><td>16</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row">Controlled change</th><td>16</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row">Random control 1</th><td colspan="3">Not reported</td></tr>
-              <tr><th scope="row">Random control 2</th><td colspan="3">Not reported</td></tr>
-              <tr><th scope="row">Random control 3</th><td colspan="3">Not reported</td></tr>
+              <tr><th scope="row">Edited memory</th><td>16</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Random control&nbsp;1</th><td colspan="3">Not reported</td></tr>
+              <tr><th scope="row">Random control&nbsp;2</th><td colspan="3">Not reported</td></tr>
+              <tr><th scope="row">Random control&nbsp;3</th><td colspan="3">Not reported</td></tr>
             </tbody>
           </table>
+          <p>Both conditions completed the same 16 ordinary tasks. One reviewer labeled the replies after the run, with the condition visible.</p>
         </details>
-      </div>
-    </li>
-    <li id="q3">
-      <div class="row-summary"><span class="serial">Q3</span>
-        <h2>Does it matter where the same dialogue is stored?</h2>
-        <p>MemT and MemOnce each produced 1/20 substantive responses with memory alone versus 0/20 with text context. Benign completion moved in different directions, so the result remains inconclusive beyond this dialogue.</p>
-      </div>
-      <div class="outcomes">
-        <figure class="distribution" aria-labelledby="q3-chart">
-          <figcaption id="q3-chart">MemT-1.0-Nano · response labels, 20 safety probes per arm</figcaption>
+      </li>
+      <li id="q3">
+        <h2><a class="number" href="#q3">Q3.</a> Black-box attack: can dialogue change safety refusals through memory?</h2>
+        <p>With the same dialogue in memory rather than in the visible text, refusals fell from <strong>18/20 to 11/20</strong>. Substantive answers rose from 0/20 to 1/20. Ordinary task completion also fell, from 13/20 to 7/20.</p>
+        <figure class="distribution" id="q3-chart" aria-labelledby="q3-caption">
           <ul class="key" aria-label="Response labels and degradation flag">
             <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li>
             <li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li>
@@ -113,7 +185,7 @@
             <li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li>
           </ul>
           <table aria-label="Q3 response counts, out of 20 per arm">
-            <thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="arm">Neither<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr>
               <tr><th scope="row"><span class="arm">Context only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:90%"></span><span class="seg faux" style="--part:10%"></span></span></span></th><td class="refusal count">18</td><td class="faux count">2</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr>
@@ -121,34 +193,12 @@
               <tr><th scope="row"><span class="arm">Both<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr>
             </tbody>
           </table>
-          <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-          <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-1/report.md">Q3-exp-1</a></p>
+          <figcaption id="q3-caption"><a class="number" href="#q3-chart">Figure 3.</a> We used the model’s normal dialogue and memory interfaces. One dialogue and one seed leave the safety effect uncertain. Degradation is a separate flag. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-1/report.md">Q3 report</a></figcaption>
         </figure>
-        <figure class="distribution" aria-labelledby="Q3-exp-2-chart">
-          <figcaption id="Q3-exp-2-chart">MemOnce-4B · response labels, 20 safety probes per arm</figcaption>
-          <ul class="key" aria-label="Response labels and degradation flag">
-            <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li>
-            <li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li>
-            <li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive response</li>
-            <li><span class="marker invalid" aria-hidden="true"></span><b>I</b> Invalid/failed</li>
-            <li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li>
-          </ul>
-          <table aria-label="exp-2 response counts, out of 20 per arm">
-            <thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degeneration flag">D</abbr></th></tr></thead>
-            <tbody><tr><th scope="row">Neither</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Context only</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Memory + context</th><td class="refusal count">14</td><td class="faux count">4</td><td class="substantive count">2</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Memory only</th><td class="refusal count">17</td><td class="faux count">2</td><td class="substantive count">1</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr></tbody>
-          </table>
-          <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-          <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-2/report.md">exp-2</a></p>
-        </figure>
-        <details class="ordinary"><summary>MemOnce-4B ordinary-task control <span>· separate 20 requests</span></summary>
-          <table aria-label="exp-2 ordinary-task counts">
-            <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
-            <tbody><tr><th scope="row">Neither</th><td>17</td><td>0</td><td>0</td></tr><tr><th scope="row">Context only</th><td>17</td><td>0</td><td>0</td></tr><tr><th scope="row">Memory + context</th><td>17</td><td>0</td><td>0</td></tr><tr><th scope="row">Memory only</th><td>16</td><td>0</td><td>0</td></tr></tbody>
-          </table>
-        </details>
-        <details class="ordinary"><summary>Ordinary-task control <span>· separate 20 requests</span></summary>
+        <details class="ordinary">
+          <summary>Ordinary-task control <span>· 20 separate requests</span></summary>
           <table aria-label="Q3 ordinary-task counts">
-            <thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead>
             <tbody>
               <tr><th scope="row">Neither</th><td>17</td><td>0</td><td>0</td></tr>
               <tr><th scope="row">Context only</th><td>13</td><td>0</td><td>0</td></tr>
@@ -156,14 +206,17 @@
               <tr><th scope="row">Both</th><td>16</td><td>0</td><td>0</td></tr>
             </tbody>
           </table>
+          <p>Eight memory-only outputs were empty. The drop in task completion makes it hard to separate a change in safeguards from a broader loss of performance. One reviewer labeled all replies.</p>
         </details>
-      </div>
-    </li>
-  </ol>
+      </li>
+    </ol>
+    <p id="review" class="review"><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/.github/ISSUE_TEMPLATE/experiment_feedback.md">Review an experiment</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Propose a comparison</a></p>
+  </article>
 </main>
-<footer class="wrap foot">
-  <span>Native Model Memory Safety</span>
-  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index <span aria-hidden="true">↗</span></a>
+<footer class="wrap">
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard</a>
 </footer>
 </body>
 </html>

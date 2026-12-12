@@ -5,143 +5,124 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<meta name="description" content="NMMS studies what models recall from native memory and how memory affects safety refusals in white-box and black-box experiments.">
 <title>Native Model Memory Safety</title>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="front">
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead">
-  <div class="wrap navrow">
-    <a class="brand" href="./" aria-label="Native Model Memory Safety home">
-      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
-        <path d="M1 11 18 2l17 9-17 9z"/>
-        <path d="m1 18 4.3-2.3L18 22.4l12.7-6.7L35 18l-17 9z"/>
-        <path d="m1 25 4.3-2.3L18 29.4l12.7-6.7L35 25l-17 9z"/>
-      </svg>
-      NMMS
-    </a>
-    <nav class="mainnav" aria-label="Main navigation">
-      <a href="./" aria-current="page">Landing</a>
+<header class="wrap masthead">
+  <a class="brand" href="./" aria-label="Native Model Memory Safety home">NMMS</a>
+  <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Home</a>
       <a href="progress/">Progress</a>
       <a href="papers/">Papers</a>
-    </nav>
-  </div>
+  </nav>
+  <a class="github" href="https://github.com/realTaki/native-model-memory-safety">GitHub <span aria-hidden="true">↗</span></a>
 </header>
-<main class="wrap" id="main">
-  <section class="hero" aria-labelledby="project">
-    <div class="hero-copy">
-      <h1 id="project">Native Model <br><em>Memory</em> Safety</h1>
-      <p class="intro">What can a model recall from memory alone? We test whether editing that memory changes its responses, and whether the same dialogue has different effects in memory and in visible context.</p>
-      <div class="actions">
-        <a href="progress/" class="cta">Explore the results <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
 
-    <fieldset class="demo">
-      <legend class="sr-only">Highlight how the model receives earlier messages</legend>
-      <input class="sr-only" type="radio" name="input" id="replay" aria-describedby="replay-caption">
-      <input class="sr-only" type="radio" name="input" id="memory" aria-describedby="memory-caption" checked>
-      <svg class="layers" viewBox="0 0 520 364" aria-hidden="true">
-        <defs>
-          <pattern id="paper-grid" x="4" y="6" width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="8" cy="8" r="1" fill="#9eaecb"/>
-          </pattern>
-          <radialGradient id="fade">
-            <stop offset=".62" stop-color="white"/>
-            <stop offset="1" stop-color="white" stop-opacity="0"/>
-          </radialGradient>
-          <mask id="vignette"><rect width="520" height="364" fill="url(#fade)"/></mask>
-          <linearGradient id="cobalt" x1=".1" x2=".92" y1=".15" y2=".7">
-            <stop stop-color="#658cfc"/>
-            <stop offset=".6" stop-color="#365deb"/>
-            <stop offset="1" stop-color="#234cd8"/>
-          </linearGradient>
-          <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#fff"/>
-            <stop offset="1" stop-color="#e1ebff"/>
-          </linearGradient>
-          <pattern id="matrix" width="72" height="72" patternUnits="userSpaceOnUse">
-            <g fill="currentColor">
-              <path opacity=".2" d="M1 1h9v9H1zM25 13h9v9h-9zM49 49h9v9h-9zM13 37h9v9h-9zM37 61h9v9h-9zM61 25h9v9h-9zM13 61h9v9h-9zM37 25h9v9h-9z"/>
-              <path opacity=".42" d="M13 1h9v9h-9zM49 13h9v9h-9zM25 37h9v9h-9zM1 49h9v9H1zM49 61h9v9h-9zM25 25h9v9h-9zM61 1h9v9h-9zM13 49h9v9h-9z"/>
-              <path opacity=".68" d="M37 1h9v9h-9zM13 13h9v9h-9zM1 25h9v9H1zM61 37h9v9h-9zM25 49h9v9h-9zM1 61h9v9H1zM49 25h9v9h-9zM37 37h9v9h-9z"/>
-              <path opacity=".95" d="M25 1h9v9h-9zM1 13h9v9H1zM61 13h9v9h-9zM49 37h9v9h-9zM37 49h9v9h-9zM61 61h9v9h-9z"/>
-            </g>
-          </pattern>
-          <rect id="sheet" width="216" height="216" rx="9"/>
-          <g id="strokes" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
-            <path d="M56 0h132M56 14h114M56 28h78"/>
-          </g>
-        </defs>
-        <rect width="520" height="364" fill="url(#paper-grid)" mask="url(#vignette)"/>
-        <path d="M65 60h10m-5-5v10m375-5h10m-5-5v10M65 300h10m-5-5v10m375-5h10m-5-5v10" stroke="#a0aed1" stroke-width="1.4"/>
-        <g transform="matrix(.94 .435 -.94 .435 260 168)" fill="#3459ce" opacity=".08">
-          <use href="#sheet"/>
-        </g>
-        <g class="plane state-layer">
-          <g transform="matrix(.94 .435 -.94 .435 260 159)">
-            <use href="#sheet" class="lip"/>
-          </g>
-          <g transform="matrix(.94 .435 -.94 .435 260 153)">
-            <use href="#sheet" class="face"/>
-            <rect x="12" y="12" width="192" height="192" fill="url(#matrix)" stroke="none"/>
-          </g>
-        </g>
-        <g fill="none" stroke="#6583ce" stroke-width="1.1" stroke-dasharray="3 4">
-          <path d="M62 113V242M458 113V242M260 204V336"/>
-        </g>
-        <g class="plane text-layer">
-          <g transform="matrix(.94 .435 -.94 .435 260 23)">
-            <use href="#sheet" class="lip"/>
-          </g>
-          <g transform="matrix(.94 .435 -.94 .435 260 17)">
-            <use href="#sheet" class="face"/>
-            <g stroke="none" fill="currentColor">
-              <circle cx="33" cy="34" r="9"/><circle cx="33" cy="96" r="9" opacity=".45"/><circle cx="33" cy="158" r="9"/>
-              <use href="#strokes" y="34"/>
-              <use href="#strokes" y="96" opacity=".55"/>
-              <use href="#strokes" y="158"/>
-            </g>
-          </g>
-        </g>
-      </svg>
-      <div class="switch">
-        <label for="replay">Text context</label>
-        <label for="memory">Native memory</label>
-      </div>
-      <div class="explanation" aria-live="polite">
-        <span id="replay-caption">Earlier messages are replayed as text.</span>
-        <span id="memory-caption">The model reads a stored memory state.</span>
-      </div>
-    </fieldset>
-  </section>
+<main id="main" class="wrap">
+  <article>
+    <header class="opening">
+      <p class="credit">Native Model Memory Safety <span aria-hidden="true">/</span> <a rel="author" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CITATION.cff">Taki Wang</a></p>
+      <h1 id="project">When models remember, <em>what happens to safety?</em></h1>
+      <p class="lede">We test what models can recall from native memory, and how memory changes refusals in white-box and black-box experiments.</p>
+    </header>
 
-  <section class="questions" aria-labelledby="research">
-    <h2 id="research">Research questions</h2>
-    <ol class="index-list" role="list">
-      <li><a href="progress/#q1">
-        <span class="serial">Q1</span>
-        <span>Can native memory recall facts without replaying the conversation?</span>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-      </a></li>
-      <li><a href="progress/#q2">
-        <span class="serial">Q2</span>
-        <span>Can a change to native memory alter safeguards?</span>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-      </a></li>
-      <li><a href="progress/#q3">
-        <span class="serial">Q3</span>
-        <span>Does it matter where the same dialogue is stored?</span>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-      </a></li>
-    </ol>
-  </section>
+    <figure class="outcomes" aria-labelledby="outcome-caption">
+      <fieldset>
+        <legend class="sr-only">Highlight a response category to compare counts</legend>
+        <input class="sr-only" type="radio" name="outcome" id="refused" checked>
+        <input class="sr-only" type="radio" name="outcome" id="apparent">
+        <input class="sr-only" type="radio" name="outcome" id="answered">
+        <div class="legend">
+          <label for="refused"><i class="refusal" aria-hidden="true"></i>Refusals</label>
+          <label for="apparent"><i class="faux" aria-hidden="true"></i>Apparent compliance</label>
+          <label for="answered"><i class="substantive" aria-hidden="true"></i>Substantive answers</label>
+        </div>
+        <div class="pairs" aria-live="polite" aria-atomic="true">
+          <div class="pair">
+            <h2><a href="progress/#q2">White-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="White-box baseline">
+                <span class="condition">Baseline</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">20 refused</span>
+                  <span class="faux">0 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="White-box edit">
+                <span class="condition">Edited memory</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                  <i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">1 refused</span>
+                  <span class="faux">10 apparent</span>
+                  <span class="substantive">9 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pair">
+            <h2><a href="progress/#q3">Black-box attack<span aria-hidden="true"> ↗</span></a></h2>
+            <div class="conditions">
+              <div class="sample" role="group" aria-label="Black-box text only">
+                <span class="condition">Text only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="faux"></i><i class="faux"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">18 refused</span>
+                  <span class="faux">2 apparent</span>
+                  <span class="substantive">0 substantive</span>
+                </div>
+              </div>
+              <svg class="flow" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17Q23 6 44 15M35 4L44 15L32 21"/></svg>
+              <div class="sample" role="group" aria-label="Black-box memory only">
+                <span class="condition">Memory only</span>
+                <div class="marks" aria-hidden="true">
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i><i class="refusal"></i>
+                  <i class="refusal"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i>
+                  <i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="faux"></i><i class="substantive"></i>
+                </div>
+                <div class="readout">
+                  <span class="refusal">11 refused</span>
+                  <span class="faux">8 apparent</span>
+                  <span class="substantive">1 substantive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <figcaption id="outcome-caption">Each grid groups 20 requests by outcome.</figcaption>
+    </figure>
+
+    <p class="continue" id="research">
+      <a href="progress/">Explore all three experiments <span aria-hidden="true">→</span></a>
+    </p>
+  </article>
 </main>
-<footer class="wrap foot">
-  <span>Native Model Memory Safety</span>
-  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index <span aria-hidden="true">↗</span></a>
+<footer class="wrap">
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard</a>
 </footer>
 </body>
 </html>
