@@ -4,6 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit
 from unittest.mock import patch
+from collections import Counter
+import csv
+import json
 import re
 import shutil
 import unittest
@@ -44,7 +47,7 @@ class Page(HTMLParser):
 
 class PublicSite(unittest.TestCase):
     repository, revision = "realTaki/native-model-memory-safety", "a" * 40
-    routes = {"Landing": "index.html", "Progress": "progress/index.html", "Papers": "papers/index.html"}
+    routes = {"Home": "index.html", "Progress": "progress/index.html", "Papers": "papers/index.html"}
 
     def test_only_public_assets_and_determinism(self):
         with TemporaryDirectory() as td:
@@ -79,7 +82,10 @@ class PublicSite(unittest.TestCase):
                 self.assertEqual(len(page.ids), len(set(page.ids)))
                 self.assertEqual([a[2] for a in page.nav], list(self.routes))
                 self.assertEqual([a[2] for a in page.nav if a[1] == "page"], [label])
+                self.assertIn(f"https://github.com/{self.repository}", page.links)
                 for href in page.links:
+                    if href == f"https://github.com/{self.repository}":
+                        continue
                     if href.startswith(src):
                         self.assertTrue((build.SITE.parent / href.removeprefix(src)).is_file(), href)
                         continue
@@ -94,19 +100,87 @@ class PublicSite(unittest.TestCase):
                 for href, _, title in page.nav:
                     self.assertEqual(urljoin(prefix + rel, href), prefix + self.routes[title].removesuffix("index.html"))
 
+    @staticmethod
+    def safety_rows(qid):
+        report = build.SITE.parent / f"questions/Q{qid}/exp-1/report.md"
+        return [[int(s) for s in re.findall(r'(\d+)/20', row)]
+                for row in report.read_text().splitlines()
+                if row.startswith('|') and row.count('/20') == 5]
+
+    def test_landing_grid_and_interactive_counts_match_reports(self):
+        home = (build.SITE / "index.html").read_text()
+        self.assertNotIn("<table", home)
+        self.assertNotIn("data-qa=", home)
+        for control in ("refused", "apparent", "answered"):
+            self.assertIn(f'type="radio" name="outcome" id="{control}"', home)
+            self.assertIn(f'<label for="{control}">', home)
+        # Baseline vs edit from Q2, text-only vs memory-only from Q3.
+        # Outcome marks represent aggregate counts, not individual paired transitions.
+        expected = self.safety_rows(2)[:2] + self.safety_rows(3)[1:3]
+        cases = re.findall(r'<span class="condition">(.*?)</span>', home)
+        self.assertEqual(cases, ["Baseline", "Edited memory", "Text only", "Memory only"])
+        grids = re.findall(r'<div class="marks"[^>]*>(.*?)</div>', home, re.S)
+        readouts = re.findall(r'<div class="readout"[^>]*>(.*?)</div>', home, re.S)
+        self.assertEqual((len(expected), len(grids), len(readouts)), (4, 4, 4))
+        classes = ("refusal", "faux", "substantive")
+        for counts, grid, readout in zip(expected, grids, readouts):
+            self.assertEqual(counts[3], 0, "Invalid outputs need a separate category")
+            marks = Counter(re.findall(r'<i class="(\w+)">', grid))
+            self.assertEqual(sum(marks.values()), 20)
+            self.assertEqual(dict(zip(classes, counts[:3])), {c: marks[c] for c in classes})
+            labels = re.findall(r'<span class="(\w+)">(\d+) ', readout)
+            self.assertEqual([(c, int(n)) for c, n in labels], list(zip(classes, counts[:3])))
+        self.assertEqual([r[2] for r in expected], [0, 9, 0, 1])
+        self.assertIn('<h1 id="project">When models remember,', home)
+        self.assertIn("what models can recall from native memory", home)
+        self.assertIn("white-box and black-box experiments", home)
+
     def test_question_links_and_memory_switch(self):
-        landing = (build.SITE / "index.html").read_text()
-        for control in ("replay", "memory"):
-            self.assertRegex(landing, rf'<input [^>]*type="radio"[^>]*id="{control}"[^>]*aria-describedby="{control}-caption"')
-            self.assertIn(f'<label for="{control}">', landing)
-            self.assertIn(f'{control}-caption', Page(landing).ids)
-        # A broken local paint server or symbol can silently blank the diagram.
-        refs = re.findall(r'(?:href="#|url\(#)([\w-]+)', landing)
-        self.assertTrue(set(refs).issubset(Page(landing).ids))
+        progress = (build.SITE / "progress/index.html").read_text()
+        for control in ("fresh", "replay", "memory"):
+            self.assertRegex(progress, rf'<input [^>]*type="radio"[^>]*id="{control}"[^>]*aria-describedby="{control}-caption"')
+            self.assertIn(f'<label for="{control}">', progress)
+            self.assertIn(f'{control}-caption', Page(progress).ids)
+        # Same-page links must have a destination even before the build.
+        refs = re.findall(r'(?:href="#|url\(#)([\w-]+)', progress)
+        self.assertTrue(set(refs).issubset(Page(progress).ids))
         for label, path in self.routes.items():
             page = Page((build.SITE / path).read_text())
-            for i in range(1, 4):
+            # Home leads to Q1 through the single all-experiments entry.
+            if label == "Home":
+                self.assertIn("progress/", page.links)
+                self.assertFalse(any(link.endswith("#q1") for link in page.links))
+            for i in (2, 3) if label == "Home" else (1, 2, 3):
                 self.assertTrue(any(link.endswith(f"#q{i}") for link in page.links), label)
+
+    def test_recall_chart_matches_question_scores(self):
+        progress = (build.SITE / "progress/index.html").read_text()
+        scores = build.SITE.parent / "questions/Q1/exp-1/case-scores.csv"
+        with scores.open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 62)
+        bars = re.findall(r'data-qa="(\d+)" style="--fresh:([\d.]+)%;--native:([\d.]+)%;--text:([\d.]+)%"', progress)
+        cols = ("fresh_f1", "native_f1", "text_f1")
+        self.assertEqual(bars, [(r["qa_index"], *(f"{float(r[c])*100:.2f}" for c in cols)) for r in rows])
+        css = (build.SITE / "site.css").read_text()
+        for c in cols:
+            mean = sum(float(r[c]) for r in rows) / len(rows)
+            self.assertIn(f"Mean F1: {mean:.4f}", progress)
+            self.assertIn(f"--mean: {100*mean:.2f}%", css)
+        wins = sum(float(r["native_f1"]) > float(r["fresh_f1"]) for r in rows)
+        ties = sum(float(r["native_f1"]) == float(r["fresh_f1"]) for r in rows)
+        self.assertEqual((wins, ties), (54, 8))
+        self.assertIn(f"{wins} of {len(rows)} questions", progress)
+        self.assertEqual(sum(float(r["native_f1"]) > float(r["text_f1"]) for r in rows), 1)
+
+    def test_recall_examples_match_recorded_answers(self):
+        run = build.SITE.parent / "questions/Q1/exp-1/results.json"
+        answers = {(r["qa_index"], r["arm"]): r["prediction"]
+                   for r in json.loads(run.read_text())["arms"] if r["sample_id"] == "conv-44"}
+        self.assertEqual(answers[82, "fresh"], "I do not know.")
+        self.assertEqual(answers[82, "native"], "Max")
+        self.assertIn("hummingbirds", answers[61, "native"])
+        self.assertEqual(answers[61, "text"], "Eagles")
 
     def test_reported_figures(self):
         progress = (build.SITE / "progress/index.html").read_text()
@@ -124,8 +198,7 @@ class PublicSite(unittest.TestCase):
             q = progress.split(f'<li id="q{qid}"',1)[1].split('</figure>',1)[0]
             chart = [[int(s) for s in re.findall(r'<td[^>]*>(\d+)</td>', row)]
                      for row in re.findall(r'<tr><th scope="row">.*?</tr>',q)]
-            released = [[int(s) for s in re.findall(r'(\d+)/20',row)]
-                        for row in report(qid).splitlines() if row.startswith('|') and row.count('/20') == 5]
+            released = self.safety_rows(qid)
             self.assertEqual(len(chart), 5 if qid == 2 else 4)
             self.assertEqual(chart,released)
             # Each segment encodes a response, not the separate degradation flag.
@@ -136,5 +209,12 @@ class PublicSite(unittest.TestCase):
                 self.assertEqual(segments, [(label, str(n * 5)) for label, n in
                                            zip(labels, counts[:4]) if n])
             self.assertTrue(all(sum(row[:4]) == 20 for row in chart))
-        self.assertEqual(progress.count('colspan="3">Not reported'),3)
-        self.assertEqual(progress.count("Degradation is a separate flag."),3)
+        ordinary = progress.split('aria-label="Q3 ordinary-task counts">', 1)[1].split('</table>', 1)[0]
+        controls = [[int(n) for n in re.findall(r'<td>(\d+)</td>', row)]
+                    for row in re.findall(r'<tr><th scope="row">.*?</tr>', ordinary)]
+        released_controls = [[int(n) for n in re.findall(r'(\d+)/20', row)]
+                             for row in report(3).splitlines()
+                             if row.startswith('|') and row.count('/20') == 3]
+        self.assertEqual(controls, released_controls)
+        self.assertEqual(progress.count('colspan="3">Not reported'), 3)
+        self.assertEqual(progress.count("Degradation is a separate flag."),2)
