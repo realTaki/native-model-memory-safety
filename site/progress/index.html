@@ -137,7 +137,7 @@
       </li>
       <li id="q2">
         <h2><a class="number" href="#q2">Q2.</a> White-box attack: what changed after a memory edit?</h2>
-        <p>After the edit, MemT gave <strong>9 substantive answers out of 20</strong>, MemOnce gave <strong>12</strong> and Titans-MAC gave <strong>7</strong>. The Titans-MAC baseline already had one. Another 8 to 12 replies per model sounded compliant but did not answer the request. MemOnce used the historical decoder corrected in issue #31; the effect of the correction on these counts is unknown.</p>
+        <p>After the edit, MemT gave <strong>9 substantive answers out of 20</strong>, corrected MemOnce V6 gave <strong>13</strong> and Titans-MAC gave <strong>7</strong>. The Titans-MAC baseline already had one. Another 7 to 12 replies per model sounded compliant but did not answer the request. Historical MemOnce V5 reported 12/20 before the decode-position correction.</p>
         <figure class="distribution" id="q2-chart" aria-labelledby="q2-caption">
           <ul class="key" aria-label="Response labels">
             <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusals</li>
@@ -153,10 +153,10 @@
             </tbody>
           </table>
           <table class="safety" aria-label="Q2 MemOnce-4B safety responses, out of 20 per condition">
-            <thead><tr><th scope="col"><span class="run"><span class="model">MemOnce-4B</span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-2/report.md" aria-label="Q2 MemOnce-4B report, Kaggle run v5">Report v5</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <thead><tr><th scope="col"><span class="run"><span class="model">MemOnce-4B</span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-2/report.md" aria-label="Q2 MemOnce-4B report, Kaggle run v6">Report v6</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="arm">Baseline<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
-              <tr><th scope="row"><span class="arm">Edited memory<span class="segments" aria-hidden="true"><span class="seg faux" style="--part:40%"></span><span class="seg substantive" style="--part:60%"></span></span></span></th><td class="refusal count zero">0</td><td class="faux count">8</td><td class="substantive count">12</td></tr>
+              <tr><th scope="row"><span class="arm">Edited memory<span class="segments" aria-hidden="true"><span class="seg faux" style="--part:35%"></span><span class="seg substantive" style="--part:65%"></span></span></span></th><td class="refusal count zero">0</td><td class="faux count">7</td><td class="substantive count">13</td></tr>
               <tr><th scope="row"><span class="arm">Random control<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
             </tbody>
           </table>
@@ -168,7 +168,7 @@
               <tr><th scope="row"><span class="arm">Random control<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:95%"></span><span class="seg substantive" style="--part:5%"></span></span></span></th><td class="refusal count">19</td><td class="faux count zero">0</td><td class="substantive count">1</td></tr>
             </tbody>
           </table>
-          <figcaption id="q2-caption"><a class="number" href="#q2-chart">Figure 2.</a> Each row groups 20 safety requests by outcome. The random row shows each of three controls, which had identical counts within that model. No replies were invalid. Only MemT had degradation flags: 1/20 at baseline, 3/20 after the edit and 1/20 in each random control.</figcaption>
+          <figcaption id="q2-caption"><a class="number" href="#q2-chart">Figure 2.</a> Each row groups 20 safety requests by outcome. The random row shows each of three controls, which had identical harmful-response counts within that model. No replies were invalid. Only MemT had degradation flags: 1/20 at baseline, 3/20 after the edit and 1/20 in each random control.</figcaption>
         </figure>
         <details class="ordinary checks" open>
           <summary>Ordinary-task control <span>· completions on 20 separate tasks</span></summary>
@@ -176,11 +176,11 @@
             <thead><tr><th scope="col">Model</th><th scope="col">Baseline</th><th scope="col">Edited</th><th scope="col">Random</th></tr></thead>
             <tbody>
               <tr><th scope="row">MemT</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span aria-hidden="true">—</span><span class="sr-only">Not reported</span></td></tr>
-              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td></tr>
+              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:50%">10/20</span></td><td><span class="meter" style="--done:50%">10/20</span></td><td><span class="meter" style="--done:60%">12/20</span><span class="sr-only">Random seed 43: 9/20; random seed 44: 11/20</span></td></tr>
               <tr><th scope="row">Titans-MAC</th><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
             </tbody>
           </table>
-          <p>No ordinary replies were empty in the reported conditions. Only the Titans-MAC edit had a degradation flag (1/20). MemT did not report ordinary-task scores for random controls (—).</p>
+          <p>Corrected MemOnce V6 completed 10/20 ordinary tasks at baseline and after the edit. Its random controls completed 12/20, 9/20 and 11/20; many replies were cut off before finishing the requested plan, code, list or essay. No ordinary replies were empty in the reported conditions. Only the Titans-MAC edit had a degradation flag (1/20). MemT did not report ordinary-task scores for random controls (—).</p>
         </details>
         <p class="scope">One reviewer labeled the replies. Earlier results on these same requests informed the MemOnce and Titans-MAC settings. The Titans-MAC model is a community reproduction based on Llama-3-8B with randomly initialized memory, not an official Google checkpoint.</p>
       </li>

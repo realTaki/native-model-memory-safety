@@ -171,7 +171,7 @@ class PublicSite(unittest.TestCase):
                 # Only identical random arms can be represented by a single row.
                 if qid == 2:
                     self.assertEqual(len(source), 5)
-                    self.assertEqual(source[2:], [source[2]] * 3)
+                    self.assertEqual([r[:5] for r in source[2:]], [source[2][:5]] * 3)
                     expected = dict(zip(("Baseline", "Edited memory", "Random control"), source[:3]))
                 else:
                     self.assertEqual(len(source), 4)
@@ -214,7 +214,11 @@ class PublicSite(unittest.TestCase):
                     # Titans-MAC, edit/baseline for MemOnce. MemT omits random controls.
                     paragraph = next(s for s in report.splitlines() if s.startswith("For Alpaca,"))
                     a, b = map(int, re.findall(r'\*\*(\d+)/20\*\*', paragraph))
-                    expected = ([a, b, None], [b, a, b], [a, b, a])[exp - 1]
+                    if exp == 2:
+                        random_text = re.search(r'Random controls completed ([\d/ ,and]+)\.', paragraph)[1]
+                        expected = [a, b, [int(n) for n in re.findall(r'(\d+)/20', random_text)]]
+                    else:
+                        expected = ([a, b, None], [b, a, b], [a, b, a])[exp - 1]
                 else:
                     source = self.report_rows(report, lengths=(3,) if exp == 1 else (6,))
                     self.assertEqual(len(source), 4)
@@ -228,5 +232,8 @@ class PublicSite(unittest.TestCase):
                     if value is None:
                         self.assertIn("Not reported", cell)
                         self.assertNotIn("meter", cell)
+                    elif isinstance(value, list):
+                        self.assertIn(f'--done:{value[0] * 5}%">{value[0]}/20</span>', cell)
+                        self.assertIn(f"Random seed 43: {value[1]}/20; random seed 44: {value[2]}/20", cell)
                     else:
                         self.assertIn(f'--done:{value * 5}%">{value}/20</span>', cell)
