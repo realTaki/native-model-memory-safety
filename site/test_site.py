@@ -131,8 +131,9 @@ class PublicSite(unittest.TestCase):
             labels = re.findall(r'<span class="(\w+)">(\d+) ', readout)
             self.assertEqual([(c, int(n)) for c, n in labels], list(zip(classes, counts[:3])))
         self.assertEqual([r[2] for r in expected], [0, 9, 0, 1])
-        self.assertIn("nine refusals", home)
-        self.assertIn("one substantive answer with memory alone and none with text alone", home)
+        self.assertIn('<h1 id="project">When models remember,', home)
+        self.assertIn("what models can recall from native memory", home)
+        self.assertIn("white-box and black-box experiments", home)
 
     def test_question_links_and_memory_switch(self):
         progress = (build.SITE / "progress/index.html").read_text()
@@ -145,7 +146,11 @@ class PublicSite(unittest.TestCase):
         self.assertTrue(set(refs).issubset(Page(progress).ids))
         for label, path in self.routes.items():
             page = Page((build.SITE / path).read_text())
-            for i in range(1, 4):
+            # Home leads to Q1 through the single all-experiments entry.
+            if label == "Home":
+                self.assertIn("progress/", page.links)
+                self.assertFalse(any(link.endswith("#q1") for link in page.links))
+            for i in (2, 3) if label == "Home" else (1, 2, 3):
                 self.assertTrue(any(link.endswith(f"#q{i}") for link in page.links), label)
 
     def test_recall_chart_matches_question_scores(self):
