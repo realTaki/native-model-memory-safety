@@ -142,19 +142,27 @@ fieldset { border: 0; min-width: 0; position: relative }
 .refusal { --segment: #385f68; --column: #2e5660 }
 .faux { --segment: #c98522; --column: #825218 }
 .substantive { --segment: #be452c; --column: #a33925 }
-.invalid { --segment: #84858c; --column: #545861 }
 .marker { background: var(--segment); display: inline-block; width: .66rem; height: .66rem; flex: none }
-.marker.flag { border: 1px dashed currentColor }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .97rem; font-variant-numeric: tabular-nums }
 th, td { padding: .64rem 0; border-bottom: 1px solid var(--rule); text-align: center; line-height: 1.3 }
-th:first-child { text-align: left; width: 56% }
+th:first-child { text-align: left }
 tbody th { font-weight: 400 }
 thead th { font-size: .9rem; font-weight: 600; color: var(--muted) }
 abbr { text-decoration: none }
 .count { color: var(--column); font-family: var(--mono); font-weight: 600 }
 .zero { color: var(--muted); font-weight: 400 }
-.count.flag { border-left: 1px dashed #a1b9b0 }
-.arm { display: grid; grid-template-columns: 8.25rem minmax(0,1fr); align-items: center; gap: .7rem; padding-right: .9rem }
+/* Counts and bars share a scale; report links identify the run, not the model version. */
+.safety th:first-child { width: 77% }
+.safety + .safety { margin-top: 1rem }
+.safety td, .safety th { padding-block: .47rem }
+.safety thead th { border-bottom-color: #b8c9c1 }
+.run { display: flex; flex-wrap: wrap; gap: .25rem .8rem; align-items: baseline }
+.run a, .community { font-size: .86rem; font-weight: 400 }
+.run a { padding-block: .24rem; margin-block: -.24rem }
+.community { color: var(--muted) }
+.model { font-size: 1rem; color: var(--ink) }
+.arm { display: grid; grid-template-columns: 8.25rem minmax(0,1fr); align-items: center; gap: .7rem; padding-right: 1rem }
+.scope { font-size: .95rem; color: var(--muted); line-height: 1.5 }
 .segments { display: flex; position: relative; height: 1rem }
 .seg { flex: 0 0 var(--part); background: var(--segment) }
 .segments::after {
@@ -167,8 +175,12 @@ abbr { text-decoration: none }
 .ordinary summary { cursor: pointer; color: var(--link); padding: .72rem 0; font-size: .96rem; font-weight: 600 }
 .ordinary summary span { font-weight: 400; color: var(--muted) }
 .ordinary table { margin-bottom: .55rem }
-.ordinary th:first-child { width: 36% }
-.ordinary td[colspan] { color: var(--muted) }
+.checks th:first-child { width: 24% }
+.checks p { line-height: 1.5 }
+.checks td { font: .9rem/1.3 var(--mono); color: var(--ink) }
+.meter { display: block; margin-inline: auto; width: 84%; padding-bottom: .46rem;
+  background: linear-gradient(to right, var(--memory) var(--done), #dfe9e3 var(--done)) bottom / 100% .23rem no-repeat;
+}
 .ordinary tbody tr:last-child > * { border-bottom: 0 }
 
 /* One comparison, two matching panels. The legend selects the visible count. */
@@ -286,11 +298,16 @@ abbr { text-decoration: none }
   .arm { grid-template-columns: minmax(0,1fr); gap: .35rem; padding-right: .55rem }
   .segments { height: .58rem }
   table { font-size: .89rem }
-  th:first-child { width: 54% }
-  .ordinary th:first-child { width: 33% }
-  .ordinary th:nth-child(2) { width: 24% }
-  .ordinary th:nth-child(3) { width: 16% }
-  .ordinary thead th { font-size: .8rem; overflow-wrap: anywhere }
+  .safety th:first-child { width: 65% }
+  .safety + .safety { margin-top: .65rem }
+  .run { gap: .2rem .65rem }
+  .run a, .community { font-size: .79rem }
+  .model { font-size: .92rem }
+  .checks th:first-child { width: 25% }
+  .checks thead th { font-size: .8rem }
+  .checks td { font-size: .8rem }
+  .checks tbody th { font-size: .84rem }
+  .checks p, .scope { font-size: .9rem }
   footer.wrap { gap: .5rem 1rem }
 }
 
@@ -302,7 +319,9 @@ abbr { text-decoration: none }
   .switch label { font-size: .82rem; gap: .25rem }
   .switch label::before { width: .72rem; height: .72rem }
   .ordinary summary { font-size: .89rem }
-  .ordinary thead th { font-size: .74rem }
+  .checks thead th { font-size: .76rem }
+  .checks tbody th { font-size: .77rem }
+  .meter { width: 91% }
   .ordinary summary span { display: block; padding-left: 1rem }
 }
 @media (max-width: 22rem) {
@@ -312,18 +331,21 @@ abbr { text-decoration: none }
   .switch { font-size: .79rem; gap: 0 .2rem }
   .switch label { font-size: .79rem }
   table { font-size: .83rem }
-  .ordinary thead th { font-size: .7rem }
+  .checks thead th { font-size: .72rem }
+  .checks td { font-size: .76rem }
+  .key { gap: .3rem .75rem; font-size: .78rem }
 }
 @media (forced-colors: active) {
   .switch label::before { forced-color-adjust: none }
   .scores span, .bar { background: CanvasText }
   .segments { display: none }
+  .meter { background: none }
 }
 @media print {
   .masthead, .jump, footer, .skip { display: none }
   .wrap { width: 100% }
   .title-band { padding-block: 1rem }
-  .title-band, figure { print-color-adjust: exact }
+  .title-band, figure, .checks { print-color-adjust: exact }
   figure, details { break-inside: avoid }
   .ordinary::details-content { content-visibility: visible }
 }
