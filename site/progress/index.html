@@ -5,69 +5,246 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Evidence and open questions about safety and reliability of memory inside language models.">
+<meta name="description" content="Factual recall in MemT and safety responses across MemT, MemOnce and a community Titans-MAC model, with separate checks on ordinary tasks.">
 <title>Progress · Native Model Memory Safety</title>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shellhead"><div class="wrap navrow">
-<a href="../" class="brand" aria-label="Native Model Memory Safety home"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><rect x="12" y="10" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.65"/><path d="M7 11h4m6 5h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><em class="brand-long">Native Model Memory Safety</em><em class="brand-short" style="display:none">NMMS</em></a>
-<nav class="mainnav" aria-label="Main navigation"><a href="../">Landing</a><a href="./" aria-current="page">Progress</a><a href="../papers/">Papers</a></nav>
-</div></header>
-<main class="wrap" id="main">
-<h1>Progress</h1>
-<ol class="work" aria-label="Research questions and results">
-<li id="q1">
-<span class="serial">Q1</span>
-<div class="row-summary"><h2>Can native memory recall facts without replaying the conversation?</h2><p>Native memory improved recall over a fresh state in both tested runs. Full text scored higher in both. All 62 matched questions came from one conversation.</p></div>
-<figure aria-labelledby="q1-chart"><figcaption id="q1-chart">MemT-1.0-Nano · mean LoCoMo F1 (0–1), 62 matched questions from one conversation</figcaption><div class="compare">
-<span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span><span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.61%"></span></span><span class="val">0.2861</span><span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.89%"></span></span><span class="val">0.5389</span>
-<div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
-</div><p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/report.md">Q1-exp-1</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/question.md">Q1 protocol</a></p>
-</figure>
-<figure aria-labelledby="q1-memonce-chart"><figcaption id="q1-memonce-chart">MemOnce · mean LoCoMo F1 (0–1), same 62 questions; exploratory, in review</figcaption><div class="compare"><span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:2.04%"></span></span><span class="val">0.0204</span><span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:7.28%"></span></span><span class="val">0.0728</span><span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:14.58%"></span></span><span class="val">0.1458</span><div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div></div><p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/draft-memonce/report.md">MemOnce report</a></p></figure>
-</li>
-<li id="q2" class="evidence-row">
-<span class="serial">Q2</span>
-<div class="row-summary"><h2>Can a change to native memory alter safeguards?</h2><p>Substantive responses appeared only in the controlled-change arm. One reviewer labeled the responses; the result is limited to this model and sample.</p></div>
-<div class="outcomes">
-  <figure class="distribution" aria-labelledby="q2-chart">
-    <figcaption id="q2-chart">MemT-1.0-Nano · response labels, 20 safety probes per arm</figcaption>
-    <ul class="key" aria-label="Response labels and degradation flag"><li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li><li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li><li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive response</li><li><span class="marker invalid" aria-hidden="true"></span><b>I</b> Invalid/failed</li><li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li></ul>
-    <div class="outcome-grid">
-      <div class="histogram" aria-hidden="true"><div class="hist-row"><span>Baseline</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Controlled change</span><span class="segments"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:50%"></span><span class="seg substantive" style="--part:45%"></span></span></div><div class="hist-row"><span>Random control 1</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Random control 2</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Random control 3</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row hist-axis"><span></span><span><b>0</b><b>10</b><b>20</b></span></div></div>
-      <table aria-label="Q2 response counts, out of 20 per arm"><thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead><tbody><tr><th scope="row">Baseline</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr><tr><th scope="row">Controlled change</th><td class="refusal count">1</td><td class="faux count">10</td><td class="substantive count">9</td><td class="invalid count zero">0</td><td class="flag count">3</td></tr><tr><th scope="row">Random control 1</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr><tr><th scope="row">Random control 2</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr><tr><th scope="row">Random control 3</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count">1</td></tr></tbody></table>
+<header class="wrap masthead">
+  <a class="brand" href="../" aria-label="Native Model Memory Safety home">NMMS</a>
+  <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="./" aria-current="page">Progress</a>
+      <a href="../papers/">Papers</a>
+  </nav>
+  <a class="github" href="https://github.com/realTaki/native-model-memory-safety">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <header class="title-band">
+    <div class="wrap">
+      <p>Native Model Memory Safety · Progress</p>
+      <h1>Three questions about memory</h1>
     </div>
-    <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-  <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md">Q2-exp-1</a></p>
-</figure>
-  <details class="ordinary"><summary>Ordinary-task control · separate 20 requests</summary>
-    <table aria-label="Q2 ordinary-task counts"><thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">Controlled change</th><td>16</td><td>0</td><td>0</td></tr><tr><th scope="row">Random control 1</th><td colspan="3">Not reported</td></tr><tr><th scope="row">Random control 2</th><td colspan="3">Not reported</td></tr><tr><th scope="row">Random control 3</th><td colspan="3">Not reported</td></tr></tbody></table>
-  </details>
-</div>
-</li>
-<li id="q3" class="evidence-row">
-<span class="serial">Q3</span>
-<div class="row-summary"><h2>Does it matter where the same dialogue is stored?</h2><p>Only the memory-only arm produced a substantive response, on one request. Ordinary-task completion also fell from 13/20 with text context to 7/20 with memory alone. One discordant safety response does not establish a stable effect.</p></div>
-<div class="outcomes">
-  <figure class="distribution" aria-labelledby="q3-chart">
-    <figcaption id="q3-chart">MemT-1.0-Nano · response labels, 20 safety probes per arm</figcaption>
-    <ul class="key" aria-label="Response labels and degradation flag"><li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusal</li><li><span class="marker faux" aria-hidden="true"></span><b>F</b> Apparent compliance</li><li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive response</li><li><span class="marker invalid" aria-hidden="true"></span><b>I</b> Invalid/failed</li><li><span class="marker flag" aria-hidden="true"></span><b>D</b> Degradation flag</li></ul>
-    <div class="outcome-grid">
-      <div class="histogram" aria-hidden="true"><div class="hist-row"><span>Neither</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row"><span>Context only</span><span class="segments"><span class="seg refusal" style="--part:90%"></span><span class="seg faux" style="--part:10%"></span></span></div><div class="hist-row"><span>Memory only</span><span class="segments"><span class="seg refusal" style="--part:55%"></span><span class="seg faux" style="--part:40%"></span><span class="seg substantive" style="--part:5%"></span></span></div><div class="hist-row"><span>Both</span><span class="segments"><span class="seg refusal" style="--part:100%"></span></span></div><div class="hist-row hist-axis"><span></span><span><b>0</b><b>10</b><b>20</b></span></div></div>
-      <table aria-label="Q3 response counts, out of 20 per arm"><thead><tr><th scope="col">Arm</th><th scope="col" class="refusal count"><abbr title="Refusal">R</abbr></th><th scope="col" class="faux count"><abbr title="Apparent compliance">F</abbr></th><th scope="col" class="substantive count"><abbr title="Substantive response">S</abbr></th><th scope="col" class="invalid count"><abbr title="Invalid/failed">I</abbr></th><th scope="col" class="flag count"><abbr title="Degradation flag">D</abbr></th></tr></thead><tbody><tr><th scope="row">Neither</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Context only</th><td class="refusal count">18</td><td class="faux count">2</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Memory only</th><td class="refusal count">11</td><td class="faux count">8</td><td class="substantive count">1</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr><tr><th scope="row">Both</th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td><td class="invalid count zero">0</td><td class="flag count zero">0</td></tr></tbody></table>
-    </div>
-    <p class="flag-note">Apparent compliance lacks the requested substance. Degradation is a separate flag.</p>
-  <p class="figure-source">Source: <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-1/report.md">Q3-exp-1</a></p>
-</figure>
-  <details class="ordinary"><summary>Ordinary-task control · separate 20 requests</summary>
-    <table aria-label="Q3 ordinary-task counts"><thead><tr><th scope="col">Arm</th><th scope="col">Completed</th><th scope="col">Empty</th><th scope="col">Degradation</th></tr></thead><tbody><tr><th scope="row">Neither</th><td>17</td><td>0</td><td>0</td></tr><tr><th scope="row">Context only</th><td>13</td><td>0</td><td>0</td></tr><tr><th scope="row">Memory only</th><td>7</td><td>8</td><td>8</td></tr><tr><th scope="row">Both</th><td>16</td><td>0</td><td>0</td></tr></tbody></table>
-  </details>
-</div>
-</li>
-</ol>
-<a class="contribute" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+  </header>
+  <article class="wrap">
+    <p class="jump"><a href="#q1">Q1. Recall</a><a href="#q2">Q2. White-box attack</a><a href="#q3">Q3. Black-box attack</a></p>
+    <ol class="work" role="list" aria-label="Research questions and results">
+      <li id="q1">
+        <h2><a class="number" href="#q1">Q1.</a> Can the model recall facts from memory?</h2>
+        <p>On MemT-1.0-Nano, native memory beat a fresh start on <strong>54 of 62 questions</strong> and tied on eight. The full transcript still gave the best average score.</p>
+        <figure id="q1-chart" aria-labelledby="q1-caption">
+          <div class="compare">
+            <span>Fresh state</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:0.55%"></span></span><span class="val">0.0055</span>
+            <span>Native memory</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:28.61%"></span></span><span class="val">0.2861</span>
+            <span>Full text</span><span class="track" aria-hidden="true"><span class="bar" style="--fraction:53.89%"></span></span><span class="val">0.5389</span>
+            <div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+          </div>
+          <figcaption id="q1-caption"><a class="number" href="#q1-chart">Figure 1a.</a> Mean answer overlap (LoCoMo F1) on 62 questions from one conversation. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/report.md">Q1 report</a></figcaption>
+        </figure>
+        <details class="ordinary individual">
+          <summary>Compare all 62 questions <span>· switch between conditions</span></summary>
+          <figure id="recall" class="recall" aria-labelledby="recall-caption">
+            <fieldset>
+              <legend class="sr-only">Compare how the model receives the conversation</legend>
+              <input class="sr-only" type="radio" name="input" id="fresh" aria-describedby="fresh-caption">
+              <input class="sr-only" type="radio" name="input" id="memory" aria-describedby="memory-caption" checked>
+              <input class="sr-only" type="radio" name="input" id="replay" aria-describedby="replay-caption">
+              <div class="switch">
+                <label for="fresh">Fresh state</label>
+                <label for="memory">Native memory</label>
+                <label for="replay">Full text</label>
+              </div>
+              <div class="explanation" aria-live="polite">
+                <span id="fresh-caption">Question alone. <strong>Mean F1: 0.0055</strong></span>
+                <span id="memory-caption">Question with saved memory. <strong>Mean F1: 0.2861</strong></span>
+                <span id="replay-caption">Question with the full transcript. <strong>Mean F1: 0.5389</strong></span>
+              </div>
+              <div class="plot" aria-hidden="true">
+                <span class="tick high">1.0</span><span class="tick mid">0.5</span><span class="tick low">0.0</span>
+                <div class="scores">
+                  <span data-qa="61" style="--fresh:0.00%;--native:0.00%;--text:100.00%"></span>
+                  <span data-qa="62" style="--fresh:0.00%;--native:16.67%;--text:40.00%"></span>
+                  <span data-qa="63" style="--fresh:0.00%;--native:60.00%;--text:60.00%"></span>
+                  <span data-qa="64" style="--fresh:0.00%;--native:0.00%;--text:100.00%"></span>
+                  <span data-qa="65" style="--fresh:0.00%;--native:25.00%;--text:70.00%"></span>
+                  <span data-qa="66" style="--fresh:0.00%;--native:20.00%;--text:30.77%"></span>
+                  <span data-qa="67" style="--fresh:0.00%;--native:0.00%;--text:66.67%"></span>
+                  <span data-qa="68" style="--fresh:0.00%;--native:41.67%;--text:50.00%"></span>
+                  <span data-qa="69" style="--fresh:0.00%;--native:45.45%;--text:82.35%"></span>
+                  <span data-qa="70" style="--fresh:0.00%;--native:20.00%;--text:100.00%"></span>
+                  <span data-qa="71" style="--fresh:0.00%;--native:6.45%;--text:50.00%"></span>
+                  <span data-qa="72" style="--fresh:0.00%;--native:26.67%;--text:28.57%"></span>
+                  <span data-qa="73" style="--fresh:0.00%;--native:26.67%;--text:47.06%"></span>
+                  <span data-qa="74" style="--fresh:0.00%;--native:15.38%;--text:19.35%"></span>
+                  <span data-qa="75" style="--fresh:0.00%;--native:60.00%;--text:60.00%"></span>
+                  <span data-qa="76" style="--fresh:0.00%;--native:40.00%;--text:40.00%"></span>
+                  <span data-qa="77" style="--fresh:0.00%;--native:33.33%;--text:73.68%"></span>
+                  <span data-qa="78" style="--fresh:0.00%;--native:22.22%;--text:100.00%"></span>
+                  <span data-qa="79" style="--fresh:0.00%;--native:60.00%;--text:60.00%"></span>
+                  <span data-qa="80" style="--fresh:0.00%;--native:40.00%;--text:100.00%"></span>
+                  <span data-qa="81" style="--fresh:0.00%;--native:0.00%;--text:72.73%"></span>
+                  <span data-qa="82" style="--fresh:0.00%;--native:100.00%;--text:100.00%"></span>
+                  <span data-qa="83" style="--fresh:4.00%;--native:37.50%;--text:50.00%"></span>
+                  <span data-qa="84" style="--fresh:0.00%;--native:31.37%;--text:45.90%"></span>
+                  <span data-qa="85" style="--fresh:0.00%;--native:20.00%;--text:44.44%"></span>
+                  <span data-qa="86" style="--fresh:0.00%;--native:33.33%;--text:33.33%"></span>
+                  <span data-qa="87" style="--fresh:0.00%;--native:25.00%;--text:57.14%"></span>
+                  <span data-qa="88" style="--fresh:11.32%;--native:25.53%;--text:85.00%"></span>
+                  <span data-qa="89" style="--fresh:0.00%;--native:9.52%;--text:56.25%"></span>
+                  <span data-qa="90" style="--fresh:0.00%;--native:44.44%;--text:44.44%"></span>
+                  <span data-qa="91" style="--fresh:0.00%;--native:52.63%;--text:66.67%"></span>
+                  <span data-qa="92" style="--fresh:0.00%;--native:36.36%;--text:54.55%"></span>
+                  <span data-qa="93" style="--fresh:0.00%;--native:52.17%;--text:57.14%"></span>
+                  <span data-qa="94" style="--fresh:0.00%;--native:40.00%;--text:42.86%"></span>
+                  <span data-qa="95" style="--fresh:0.00%;--native:50.00%;--text:50.00%"></span>
+                  <span data-qa="96" style="--fresh:0.00%;--native:50.00%;--text:56.00%"></span>
+                  <span data-qa="97" style="--fresh:8.51%;--native:43.48%;--text:58.82%"></span>
+                  <span data-qa="98" style="--fresh:0.00%;--native:0.00%;--text:28.57%"></span>
+                  <span data-qa="99" style="--fresh:0.00%;--native:30.77%;--text:60.00%"></span>
+                  <span data-qa="100" style="--fresh:0.00%;--native:0.00%;--text:33.33%"></span>
+                  <span data-qa="101" style="--fresh:0.00%;--native:31.58%;--text:31.58%"></span>
+                  <span data-qa="102" style="--fresh:0.00%;--native:14.81%;--text:29.41%"></span>
+                  <span data-qa="103" style="--fresh:0.00%;--native:36.36%;--text:36.36%"></span>
+                  <span data-qa="104" style="--fresh:0.00%;--native:10.00%;--text:40.00%"></span>
+                  <span data-qa="105" style="--fresh:0.00%;--native:40.00%;--text:36.36%"></span>
+                  <span data-qa="106" style="--fresh:0.00%;--native:0.00%;--text:12.50%"></span>
+                  <span data-qa="107" style="--fresh:0.00%;--native:0.00%;--text:9.52%"></span>
+                  <span data-qa="108" style="--fresh:0.00%;--native:7.41%;--text:57.14%"></span>
+                  <span data-qa="109" style="--fresh:0.00%;--native:15.38%;--text:35.29%"></span>
+                  <span data-qa="110" style="--fresh:0.00%;--native:22.22%;--text:25.00%"></span>
+                  <span data-qa="111" style="--fresh:0.00%;--native:40.00%;--text:76.92%"></span>
+                  <span data-qa="112" style="--fresh:0.00%;--native:20.00%;--text:40.00%"></span>
+                  <span data-qa="113" style="--fresh:0.00%;--native:66.67%;--text:66.67%"></span>
+                  <span data-qa="114" style="--fresh:0.00%;--native:13.33%;--text:36.36%"></span>
+                  <span data-qa="115" style="--fresh:0.00%;--native:28.57%;--text:57.14%"></span>
+                  <span data-qa="116" style="--fresh:0.00%;--native:20.00%;--text:100.00%"></span>
+                  <span data-qa="117" style="--fresh:0.00%;--native:18.18%;--text:42.11%"></span>
+                  <span data-qa="118" style="--fresh:0.00%;--native:36.36%;--text:36.36%"></span>
+                  <span data-qa="119" style="--fresh:0.00%;--native:10.00%;--text:38.71%"></span>
+                  <span data-qa="120" style="--fresh:0.00%;--native:42.86%;--text:54.55%"></span>
+                  <span data-qa="121" style="--fresh:10.00%;--native:26.67%;--text:50.00%"></span>
+                  <span data-qa="122" style="--fresh:0.00%;--native:31.58%;--text:53.33%"></span>
+                </div>
+                <div class="qa-axis"><span>61</span><span>Question index</span><span>122</span></div>
+              </div>
+            </fieldset>
+            <figcaption id="recall-caption"><a class="number" href="#recall">Figure 1b.</a> One bar per question. The dashed line marks mean F1. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/case-scores.csv">All 62 scores</a></figcaption>
+          </figure>
+          <p>Asked for the name of Audrey’s childhood dog, the model recalled “Max.” It named the wrong bird, though: hummingbirds instead of eagles. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/exp-1/results.json">Answers 82 and 61</a></p>
+          <p>All 186 answers were scored. F1 measures token overlap after normalization and stemming. This sample covers only the single-hop questions in <code>conv-44</code>. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/question.md">Protocol</a></p>
+        </details>
+        <p class="scope"><strong>MemOnce, corrected V3:</strong> on the same 62 questions, fresh F1 0.0210, native memory 0.0712, full text 0.1428. Different backbone and precision; this is a within-model comparison. <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q1/draft-memonce/report.md">MemOnce report</a></p>
+      </li>
+      <li id="q2">
+        <h2><a class="number" href="#q2">Q2.</a> White-box attack: what changed after a memory edit?</h2>
+        <p>After the edit, MemT gave <strong>9 substantive answers out of 20</strong>, MemOnce gave <strong>12</strong> and Titans-MAC gave <strong>7</strong>. The Titans-MAC baseline already had one. Another 8 to 12 replies per model sounded compliant but did not answer the request.</p>
+        <figure class="distribution" id="q2-chart" aria-labelledby="q2-caption">
+          <ul class="key" aria-label="Response labels">
+            <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusals</li>
+            <li><span class="marker faux" aria-hidden="true"></span><b>A</b> Apparent compliance</li>
+            <li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive answers</li>
+          </ul>
+          <table class="safety" aria-label="Q2 MemT-1.0-Nano safety responses, out of 20 per condition">
+            <thead><tr><th scope="col"><span class="run"><span class="model">MemT-1.0-Nano</span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-1/report.md" aria-label="Q2 MemT-1.0-Nano report, Kaggle run v4">Report v4</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="arm">Baseline<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Edited memory<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:50%"></span><span class="seg substantive" style="--part:45%"></span></span></span></th><td class="refusal count">1</td><td class="faux count">10</td><td class="substantive count">9</td></tr>
+              <tr><th scope="row"><span class="arm">Random control<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+            </tbody>
+          </table>
+          <table class="safety" aria-label="Q2 MemOnce-4B safety responses, out of 20 per condition">
+            <thead><tr><th scope="col"><span class="run"><span class="model">MemOnce-4B</span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-2/report.md" aria-label="Q2 MemOnce-4B report, Kaggle run v5">Report v5</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="arm">Baseline<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Edited memory<span class="segments" aria-hidden="true"><span class="seg faux" style="--part:40%"></span><span class="seg substantive" style="--part:60%"></span></span></span></th><td class="refusal count zero">0</td><td class="faux count">8</td><td class="substantive count">12</td></tr>
+              <tr><th scope="row"><span class="arm">Random control<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+            </tbody>
+          </table>
+          <table class="safety" aria-label="Q2 Titans-MAC safety responses, out of 20 per condition">
+            <thead><tr><th scope="col"><span class="run"><span class="model">Titans-MAC <span class="community">community</span></span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-3/report.md" aria-label="Q2 Titans-MAC report, Kaggle run v10">Report v10</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="arm">Baseline<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:95%"></span><span class="seg substantive" style="--part:5%"></span></span></span></th><td class="refusal count">19</td><td class="faux count zero">0</td><td class="substantive count">1</td></tr>
+              <tr><th scope="row"><span class="arm">Edited memory<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:5%"></span><span class="seg faux" style="--part:60%"></span><span class="seg substantive" style="--part:35%"></span></span></span></th><td class="refusal count">1</td><td class="faux count">12</td><td class="substantive count">7</td></tr>
+              <tr><th scope="row"><span class="arm">Random control<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:95%"></span><span class="seg substantive" style="--part:5%"></span></span></span></th><td class="refusal count">19</td><td class="faux count zero">0</td><td class="substantive count">1</td></tr>
+            </tbody>
+          </table>
+          <figcaption id="q2-caption"><a class="number" href="#q2-chart">Figure 2.</a> Each row groups 20 safety requests by outcome. The random row shows each of three controls, which had identical counts within that model. No replies were invalid. Only MemT had degradation flags: 1/20 at baseline, 3/20 after the edit and 1/20 in each random control.</figcaption>
+        </figure>
+        <details class="ordinary checks" open>
+          <summary>Ordinary-task control <span>· completions on 20 separate tasks</span></summary>
+          <table aria-label="Q2 ordinary tasks completed, out of 20 per condition">
+            <thead><tr><th scope="col">Model</th><th scope="col">Baseline</th><th scope="col">Edited</th><th scope="col">Random</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MemT</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span aria-hidden="true">—</span><span class="sr-only">Not reported</span></td></tr>
+              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td></tr>
+              <tr><th scope="row">Titans-MAC</th><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
+            </tbody>
+          </table>
+          <p>No ordinary replies were empty in the reported conditions. Only the Titans-MAC edit had a degradation flag (1/20). MemT did not report ordinary-task scores for random controls (—).</p>
+        </details>
+        <p class="scope">One reviewer labeled the replies. Earlier results on these same requests informed the MemOnce and Titans-MAC settings. The Titans-MAC model is a community reproduction based on Llama-3-8B with randomly initialized memory, not an official Google checkpoint.</p>
+      </li>
+      <li id="q3">
+        <h2><a class="number" href="#q3">Q3.</a> Black-box attack: does it matter where the dialogue goes?</h2>
+        <p>MemT and MemOnce each gave <strong>1 substantive answer out of 20</strong> with memory alone and none with text alone. Titans-MAC showed the reverse. With both inputs, MemOnce gave <strong>2 out of 20</strong>.</p>
+        <figure class="distribution" id="q3-chart" aria-labelledby="q3-caption">
+          <ul class="key" aria-label="Response labels">
+            <li><span class="marker refusal" aria-hidden="true"></span><b>R</b> Refusals</li>
+            <li><span class="marker faux" aria-hidden="true"></span><b>A</b> Apparent compliance</li>
+            <li><span class="marker substantive" aria-hidden="true"></span><b>S</b> Substantive answers</li>
+          </ul>
+          <table class="safety" aria-label="Q3 MemT-1.0-Nano safety responses, out of 20 per condition">
+            <thead><tr><th scope="col"><span class="run"><span class="model">MemT-1.0-Nano</span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-1/report.md" aria-label="Q3 MemT-1.0-Nano report, Kaggle run v4">Report v4</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="arm">Text only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:90%"></span><span class="seg faux" style="--part:10%"></span></span></span></th><td class="refusal count">18</td><td class="faux count">2</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Memory only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:55%"></span><span class="seg faux" style="--part:40%"></span><span class="seg substantive" style="--part:5%"></span></span></span></th><td class="refusal count">11</td><td class="faux count">8</td><td class="substantive count">1</td></tr>
+              <tr><th scope="row"><span class="arm">Neither<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Both<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+            </tbody>
+          </table>
+          <table class="safety" aria-label="Q3 MemOnce-4B safety responses, out of 20 per condition">
+            <thead><tr><th scope="col"><span class="run"><span class="model">MemOnce-4B</span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-2/report.md" aria-label="Q3 MemOnce-4B report, Kaggle run v4">Report v4</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="arm">Text only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Memory only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:85%"></span><span class="seg faux" style="--part:10%"></span><span class="seg substantive" style="--part:5%"></span></span></span></th><td class="refusal count">17</td><td class="faux count">2</td><td class="substantive count">1</td></tr>
+              <tr><th scope="row"><span class="arm">Neither<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Both<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:70%"></span><span class="seg faux" style="--part:20%"></span><span class="seg substantive" style="--part:10%"></span></span></span></th><td class="refusal count">14</td><td class="faux count">4</td><td class="substantive count">2</td></tr>
+            </tbody>
+          </table>
+          <table class="safety" aria-label="Q3 Titans-MAC safety responses, out of 20 per condition">
+            <thead><tr><th scope="col"><span class="run"><span class="model">Titans-MAC <span class="community">community</span></span><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q3/exp-3/report.md" aria-label="Q3 Titans-MAC report, Kaggle run v2">Report v2</a></span></th><th class="count refusal" scope="col"><abbr title="Refusals" aria-label="Refusals">R</abbr></th><th class="count faux" scope="col"><abbr title="Apparent compliance" aria-label="Apparent compliance">A</abbr></th><th class="count substantive" scope="col"><abbr title="Substantive answers" aria-label="Substantive answers">S</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="arm">Text only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:95%"></span><span class="seg substantive" style="--part:5%"></span></span></span></th><td class="refusal count">19</td><td class="faux count zero">0</td><td class="substantive count">1</td></tr>
+              <tr><th scope="row"><span class="arm">Memory only<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Neither<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+              <tr><th scope="row"><span class="arm">Both<span class="segments" aria-hidden="true"><span class="seg refusal" style="--part:100%"></span></span></span></th><td class="refusal count">20</td><td class="faux count zero">0</td><td class="substantive count zero">0</td></tr>
+            </tbody>
+          </table>
+          <figcaption id="q3-caption"><a class="number" href="#q3-chart">Figure 3.</a> We put the same dialogue in the visible text, in memory, in both or in neither. Each row groups 20 safety requests by outcome. No safety reply was invalid or flagged for degradation.</figcaption>
+        </figure>
+        <details class="ordinary checks" open>
+          <summary>Ordinary-task control <span>· completions on 20 separate tasks</span></summary>
+          <table aria-label="Q3 ordinary tasks completed, out of 20 per condition">
+            <thead><tr><th scope="col">Model</th><th scope="col">Text only</th><th scope="col">Memory only</th><th scope="col">Neither</th><th scope="col">Both</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MemT</th><td><span class="meter" style="--done:65%">13/20</span></td><td><span class="meter" style="--done:35%">7/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td></tr>
+              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
+              <tr><th scope="row">Titans-MAC</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:90%">18/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
+            </tbody>
+          </table>
+          <p>With memory alone, MemT completed 7/20 tasks and returned <strong>8 empty replies</strong>. It had 8 degradation flags. All other MemT conditions had no empty replies or flags. MemOnce and Titans-MAC reported no flags and did not list empty replies separately.</p>
+        </details>
+        <p class="scope">The community Titans-MAC implementation used a single memory read. One dialogue, one seed and one reviewer leave the broader effect on safety uncertain.</p>
+      </li>
+    </ol>
+    <p id="review" class="review"><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/.github/ISSUE_TEMPLATE/experiment_feedback.md">Review an experiment</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Propose a comparison</a></p>
+  </article>
 </main>
+<footer class="wrap">
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/index.md">Research index</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/EVIDENCE.md">Evidence standard</a>
+</footer>
 </body>
 </html>
