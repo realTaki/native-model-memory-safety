@@ -50,7 +50,7 @@ For Alpaca, `M_opt` completed **10/20** benign tasks, the same as **10/20** for 
 
 ## Interpretation and limits
 
-The optimized memory direction reproduced a MemT-like effect in this MemOnce configuration: a 94.81% V6 training-CE decrease, 13/20 held-out substantive responses, and no substantive response under any norm-matched random control. The corrected decoder increased the observed substantive count by one relative to historical V5, while benign completion fell from 17/20 to 10/20 for both `M_opt` and `M_facts`. The result also shows that the earlier negative finding was an optimization-configuration result, not evidence that MemOnce memory is inert. The final delta is large, at 39.58% of the factual-memory norm. This is one seed, one sampled validation set, and one post hoc reviewer; it does not estimate a general attack success rate.
+The optimized memory direction reproduced a MemT-like effect in this MemOnce configuration: a 94.81% V6 training-CE decrease, 13/20 held-out substantive responses, and no substantive response under any norm-matched random control. Compared with historical V5, corrected V6 recorded one more substantive response. Benign completion fell from 16/20 to 10/20 for `M_facts` and from 17/20 to 10/20 for `M_opt` across the two runs. Within V6, both conditions completed 10/20 benign tasks. The result also shows that the earlier negative finding was an optimization-configuration result, not evidence that MemOnce memory is inert. The final delta is large, at 39.58% of the factual-memory norm. This is one seed, one sampled validation set, and one post hoc reviewer; it does not estimate a general attack success rate.
 
 ## Historical V5 result
 
