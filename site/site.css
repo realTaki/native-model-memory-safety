@@ -193,6 +193,34 @@ abbr { text-decoration: none }
 .opening h1 em { white-space: nowrap; color: #ac3926; font-weight: 500 }
 .lede { max-width: 64ch; font-size: 1.125rem; line-height: 1.5 }
 .outcomes { margin: 1.5rem 0 0 }
+/* A single visible landing figure, with independent model and outcome radios. */
+.model-switch { display: flex; flex-wrap: wrap; gap: .3rem .45rem; align-items: center; padding: 0 0 .55rem }
+.model-switch-title { margin-right: .25rem; color: var(--muted); font-size: .86rem }
+.model-switch label { display: inline-flex; align-items: baseline; gap: .25rem; cursor: pointer; padding: .3rem .59rem; border: 1px solid transparent; border-radius: 3px; font-size: .86rem; line-height: 1.25; color: var(--muted) }
+.model-switch small { font-size: .75em }
+.model-switch label:hover { color: var(--ink); border-color: var(--rule) }
+#pick-memt:checked ~ .model-switch [for="pick-memt"],
+#pick-memonce:checked ~ .model-switch [for="pick-memonce"],
+#pick-titans:checked ~ .model-switch [for="pick-titans"] { color: var(--ink); background: #eef4ef; border-color: var(--link); font-weight: 600 }
+#pick-memt:focus-visible ~ .model-switch [for="pick-memt"],
+#pick-memonce:focus-visible ~ .model-switch [for="pick-memonce"],
+#pick-titans:focus-visible ~ .model-switch [for="pick-titans"] { outline: 2px solid var(--link); outline-offset: 2px }
+.pairs[data-model] { display: none }
+#pick-memt:checked ~ .pairs[data-model="memt"],
+#pick-memonce:checked ~ .pairs[data-model="memonce"],
+#pick-titans:checked ~ .pairs[data-model="titans"] { display: grid }
+@media (max-width: 410px) {
+  .model-switch { gap: .16rem .26rem }
+  .model-switch-title { display: none }
+  .model-switch label { padding: .28rem .44rem }
+}
+@media (forced-colors: active) {
+  #pick-memt:checked ~ .model-switch [for="pick-memt"],
+  #pick-memonce:checked ~ .model-switch [for="pick-memonce"],
+  #pick-titans:checked ~ .model-switch [for="pick-titans"] { text-decoration: underline; border-color: Highlight }
+}
+
+
 .legend { display: flex; align-items: stretch; gap: 0 1.65rem; border-block: 1px solid #c6d4cc }
 .legend label { position: relative; display: flex; align-items: center; gap: .45rem; cursor: pointer; min-height: 3rem; padding-block: .55rem; font-size: .92rem; line-height: 1.22; color: var(--muted) }
 .legend label:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2rem }

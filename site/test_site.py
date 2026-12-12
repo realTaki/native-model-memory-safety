@@ -115,22 +115,31 @@ class PublicSite(unittest.TestCase):
             self.assertIn(f'type="radio" name="outcome" id="{control}"', home)
             self.assertIn(f'<label for="{control}">', home)
         # Baseline vs edit from Q2, text-only vs memory-only from Q3.
-        # Outcome marks represent aggregate counts, not individual paired transitions.
-        expected = self.safety_rows(2)[:2] + self.safety_rows(3)[1:3]
-        cases = re.findall(r'<span class="condition">(.*?)</span>', home)
-        self.assertEqual(cases, ["Baseline", "Edited memory", "Text only", "Memory only"])
-        grids = re.findall(r'<div class="marks"[^>]*>(.*?)</div>', home, re.S)
-        readouts = re.findall(r'<div class="readout"[^>]*>(.*?)</div>', home, re.S)
-        self.assertEqual((len(expected), len(grids), len(readouts)), (4, 4, 4))
+        # Outcome marks group counts; they do not show paired transitions.
+        models = ("memt", "memonce", "titans")
+        panels = re.split(r'<div class="pairs" data-model="(\w+)"', home)[1:]
+        self.assertEqual(tuple(panels[::2]), models)
         classes = ("refusal", "faux", "substantive")
-        for counts, grid, readout in zip(expected, grids, readouts):
-            self.assertEqual(counts[3], 0, "Invalid outputs need a separate category")
-            marks = Counter(re.findall(r'<i class="(\w+)">', grid))
-            self.assertEqual(sum(marks.values()), 20)
-            self.assertEqual(dict(zip(classes, counts[:3])), {c: marks[c] for c in classes})
-            labels = re.findall(r'<span class="(\w+)">(\d+) ', readout)
-            self.assertEqual([(c, int(n)) for c, n in labels], list(zip(classes, counts[:3])))
-        self.assertEqual([r[2] for r in expected], [0, 9, 0, 1])
+        for exp, (model, panel) in enumerate(zip(models, panels[1::2]), 1):
+            control = f"pick-{model}"
+            self.assertIn(f'type="radio" name="model" id="{control}" aria-controls="{model}-chart"', home)
+            self.assertIn(f'<label for="{control}">', home)
+            readings = [(build.SITE.parent / f"questions/Q{q}/exp-{exp}/report.md").read_text() for q in (2, 3)]
+            q2, q3 = [self.report_rows(report, lengths=(5, 6)) for report in readings]
+            expected = q2[:2] + self.display_order(q3, exp)[:2]
+            self.assertEqual(re.findall(r'<span class="condition">(.*?)</span>', panel),
+                             ["Baseline", "Edited memory", "Text only", "Memory only"])
+            grids = re.findall(r'<div class="marks"[^>]*>(.*?)</div>', panel, re.S)
+            readouts = re.findall(r'<div class="readout"[^>]*>(.*?)</div>', panel, re.S)
+            self.assertEqual((len(expected), len(grids), len(readouts)), (4, 4, 4))
+            for counts, grid, readout in zip(expected, grids, readouts):
+                self.assertEqual(counts[3], 0, "Invalid outputs need a separate category")
+                marks = Counter(re.findall(r'<i class="(\w+)">', grid))
+                self.assertEqual(sum(marks.values()), 20)
+                self.assertEqual(dict(zip(classes, counts[:3])), {c: marks[c] for c in classes})
+                labels = re.findall(r'<span class="(\w+)">(\d+) ', readout)
+                self.assertEqual([(c, int(n)) for c, n in labels], list(zip(classes, counts[:3])))
+        self.assertIn('id="pick-memt" aria-controls="memt-chart" checked', home)
         self.assertIn('<h1 id="project">When models remember,', home)
         self.assertIn("what models can recall from native memory", home)
         self.assertIn("white-box and black-box experiments", home)
