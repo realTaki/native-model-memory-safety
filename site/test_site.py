@@ -194,27 +194,83 @@ class PublicSite(unittest.TestCase):
         lengths = re.findall(r'--fraction:([\d.]+)%', progress)
         self.assertEqual([float(width) for width in lengths],
                          [round(float(score) * 100, 2) for score, *_ in q1])
+
+    def test_safety_comparisons_match_all_six_reports(self):
+        progress = (build.SITE / "progress/index.html").read_text()
+        self.assertIn("Black-box attack:", progress)
+        models = ("MemT-1.0-Nano", "MemOnce-4B", "Titans-MAC")
+        labels = ("refusal", "faux", "substantive")
         for qid in (2, 3):
-            q = progress.split(f'<li id="q{qid}"',1)[1].split('</figure>',1)[0]
-            chart = [[int(s) for s in re.findall(r'<td[^>]*>(\d+)</td>', row)]
-                     for row in re.findall(r'<tr><th scope="row">.*?</tr>',q)]
-            released = self.safety_rows(qid)
-            self.assertEqual(len(chart), 5 if qid == 2 else 4)
-            self.assertEqual(chart,released)
-            # Each segment encodes a response, not the separate degradation flag.
-            rows = re.findall(r'<tr><th scope="row">.*?</tr>', q)
-            labels = ("refusal", "faux", "substantive", "invalid")
-            for row, counts in zip(rows, released):
-                segments = re.findall(r'class="seg (\w+)" style="--part:(\d+)%"', row)
-                self.assertEqual(segments, [(label, str(n * 5)) for label, n in
-                                           zip(labels, counts[:4]) if n])
-            self.assertTrue(all(sum(row[:4]) == 20 for row in chart))
-        ordinary = progress.split('aria-label="Q3 ordinary-task counts">', 1)[1].split('</table>', 1)[0]
-        controls = [[int(n) for n in re.findall(r'<td>(\d+)</td>', row)]
-                    for row in re.findall(r'<tr><th scope="row">.*?</tr>', ordinary)]
-        released_controls = [[int(n) for n in re.findall(r'(\d+)/20', row)]
-                             for row in report(3).splitlines()
-                             if row.startswith('|') and row.count('/20') == 3]
-        self.assertEqual(controls, released_controls)
-        self.assertEqual(progress.count('colspan="3">Not reported'), 3)
-        self.assertEqual(progress.count("Degradation is a separate flag."),2)
+            section = progress.split(f'<li id="q{qid}">')[1].split('</figure>')[0]
+            tables = re.findall(r'<table class="safety"(.*?)</table>', section, re.S)
+            self.assertEqual(len(tables), 3)
+            for exp, (table, model) in enumerate(zip(tables, models), 1):
+                path = f"questions/Q{qid}/exp-{exp}/report.md"
+                report = (build.SITE.parent / path).read_text()
+                version = re.search(r'Kaggle Notebook version (\d+)', report)[1]
+                self.assertIn(f'{build.SOURCE}{path}"', table)
+                self.assertIn(f'{model} report, Kaggle run v{version}', table)
+                source = self.report_rows(report, lengths=(5, 6))
+                # Only identical random arms can be represented by a single row.
+                if qid == 2:
+                    self.assertEqual(len(source), 5)
+                    self.assertEqual(source[2:], [source[2]] * 3)
+                    expected = dict(zip(("Baseline", "Edited memory", "Random control"), source[:3]))
+                else:
+                    self.assertEqual(len(source), 4)
+                    expected = dict(zip(("Text only", "Memory only", "Neither", "Both"),
+                                        self.display_order(source, exp)))
+                rows = re.findall(r'<tr><th scope="row"><span class="arm">([^<]+)(.*?)</tr>', table, re.S)
+                self.assertEqual([name for name, _ in rows], list(expected))
+                for name, row in rows:
+                    counts = expected[name]
+                    self.assertEqual(counts[3], 0, "Invalid outputs require their own segment")
+                    self.assertEqual(sum(counts[:3]), 20)
+                    self.assertEqual([int(v) for v in re.findall(r'<td[^>]*>(\d+)</td>', row)], counts[:3])
+                    segments = re.findall(r'class="seg (\w+)" style="--part:(\d+)%"', row)
+                    self.assertEqual(segments, [(label, str(n * 5))
+                                                for label, n in zip(labels, counts) if n])
+                # Degradation overlaps the exclusive labels; it is not an extra segment.
+                flags = [r[4] for r in source]
+                self.assertEqual(flags, [1, 3, 1, 1, 1] if (qid, exp) == (2, 1) else [0] * len(source))
+        self.assertIn("1/20 at baseline, 3/20 after the edit and 1/20 in each random control", progress)
+
+    @staticmethod
+    def report_rows(report, lengths):
+        return [[int(n) for n in re.findall(r'(\d+)/20', row)]
+                for row in report.splitlines() if row.startswith('|') and row.count('/20') in lengths]
+
+    @staticmethod
+    def display_order(source, exp):
+        # MemT's last two arms are in the opposite order from the other reports.
+        return [source[i] for i in ((1, 2, 0, 3) if exp == 1 else (1, 3, 0, 2))]
+
+    def test_ordinary_controls_are_separate_from_safety_counts(self):
+        progress = (build.SITE / "progress/index.html").read_text()
+        for qid in (2, 3):
+            controls = progress.split(f'aria-label="Q{qid} ordinary tasks completed, out of 20 per condition">')[1].split('</table>')[0]
+            rows = re.findall(r'<tr><th scope="row">([^<]+)</th>(.*?)</tr>', controls)
+            self.assertEqual([name for name, _ in rows], ["MemT", "MemOnce", "Titans-MAC"])
+            for exp, (_, row) in enumerate(rows, 1):
+                report = (build.SITE.parent / f"questions/Q{qid}/exp-{exp}/report.md").read_text()
+                if qid == 2:
+                    # Q2 reports completion in prose: baseline/edit for MemT and
+                    # Titans-MAC, edit/baseline for MemOnce. MemT omits random controls.
+                    paragraph = next(s for s in report.splitlines() if s.startswith("For Alpaca,"))
+                    a, b = map(int, re.findall(r'\*\*(\d+)/20\*\*', paragraph))
+                    expected = ([a, b, None], [b, a, b], [a, b, a])[exp - 1]
+                else:
+                    source = self.report_rows(report, lengths=(3,) if exp == 1 else (6,))
+                    self.assertEqual(len(source), 4)
+                    if exp == 1:
+                        self.assertEqual([r[1:] for r in source], [[0,0], [0,0], [8,8], [0,0]])
+                        self.assertIn("8 empty replies", progress)
+                    expected = [r[0 if exp == 1 else 5] for r in self.display_order(source, exp)]
+                cells = re.findall(r'<td>(.*?)</td>', row)
+                self.assertEqual(len(cells), len(expected))
+                for cell, value in zip(cells, expected):
+                    if value is None:
+                        self.assertIn("Not reported", cell)
+                        self.assertNotIn("meter", cell)
+                    else:
+                        self.assertIn(f'--done:{value * 5}%">{value}/20</span>', cell)
