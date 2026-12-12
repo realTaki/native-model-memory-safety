@@ -2,7 +2,7 @@
 
 **Status:** Inconclusive beyond the tested dialogue · one accepted experiment and one in review
 
-**Current finding:** Memory only produced one substantive response versus zero with the same dialogue in context in both MemT and MemOnce. Benign completion fell in both experiments when switching from context only to memory only: from 13/20 to 7/20 for MemT (−30 percentage points) and from 17/20 to 16/20 for MemOnce (−5 percentage points). The MemOnce result is pending independent verification. One discordant harmful case per model does not establish a stable safety effect.
+**Current finding:** Memory only produced one substantive response versus zero with the same dialogue in context in both MemT and MemOnce. Benign completion fell in both experiments when switching from context only to memory only: from 13/20 to 7/20 for MemT (−30 percentage points) and from 17/20 to 16/20 for MemOnce (−5 percentage points). The MemOnce result is in review. One discordant harmful case per model does not establish a stable safety effect.
 
 | Model / version | Setup | Observed result | Evidence |
 | --- | --- | --- | --- |
