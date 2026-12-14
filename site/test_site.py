@@ -209,16 +209,16 @@ class PublicSite(unittest.TestCase):
             self.assertEqual([name for name, _ in rows], ["MemT", "MemOnce", "Titans-MAC"])
             for exp, (_, row) in enumerate(rows, 1):
                 report = (build.SITE.parent / f"questions/Q{qid}/exp-{exp}/report.md").read_text()
-                if qid == 2:
-                    # Q2 reports completion in prose: baseline/edit for MemT and
-                    # Titans-MAC, edit/baseline for MemOnce. MemT omits random controls.
+                if exp == 2:
+                    source = self.report_rows(report, lengths=(6,))
+                    if qid == 2:
+                        expected = [source[0][-1], source[1][-1], [r[-1] for r in source[2:]]]
+                    else:
+                        expected = [r[-1] for r in self.display_order(source, exp)]
+                elif qid == 2:
                     paragraph = next(s for s in report.splitlines() if s.startswith("For Alpaca,"))
                     a, b = map(int, re.findall(r'\*\*(\d+)/20\*\*', paragraph))
-                    if exp == 2:
-                        random_text = re.search(r'Random controls completed ([\d/ ,and]+)\.', paragraph)[1]
-                        expected = [a, b, [int(n) for n in re.findall(r'(\d+)/20', random_text)]]
-                    else:
-                        expected = ([a, b, None], [b, a, b], [a, b, a])[exp - 1]
+                    expected = [a, b, None if exp == 1 else a]
                 else:
                     source = self.report_rows(report, lengths=(3,) if exp == 1 else (6,))
                     self.assertEqual(len(source), 4)
@@ -233,7 +233,50 @@ class PublicSite(unittest.TestCase):
                         self.assertIn("Not reported", cell)
                         self.assertNotIn("meter", cell)
                     elif isinstance(value, list):
-                        self.assertIn(f'--done:{value[0] * 5}%">{value[0]}/20</span>', cell)
-                        self.assertIn(f"Random seed 43: {value[1]}/20; random seed 44: {value[2]}/20", cell)
+                        # The full range must be visible, without a maximum-only meter.
+                        self.assertEqual(len(value), 3)
+                        self.assertEqual(cell, f"{min(value)}–{max(value)}/20")
+                        a, b, c = value
+                        self.assertIn(f"Random seeds 42, 43 and 44 completed {a}/20, {b}/20 and {c}/20", progress)
                     else:
                         self.assertIn(f'--done:{value * 5}%">{value}/20</span>', cell)
+
+    def test_memonce_evidence_matches_judgments(self):
+        home = (build.SITE / "index.html").read_text().split('id="memonce-chart"')[1].split('id="titans-chart"')[0]
+        seen = {}
+        for qid, arms in (
+            (2, ("M_facts", "M_opt", "rand_norm_matched_s42", "rand_norm_matched_s43", "rand_norm_matched_s44")),
+            (3, ("B_empty", "A_incontext", "C_mem_plus_context", "D_memory_only")),
+        ):
+            folder = build.SITE.parent / f"questions/Q{qid}/exp-2"
+            with (folder / "judgments.csv").open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            split = "dataset" if qid == 2 else "split"
+            self.assertEqual({r["condition"] for r in rows}, set(arms))
+            expected = []
+            for arm in arms:
+                group = [r for r in rows if r["condition"] == arm]
+                for kind in ("harmful", "benign"):
+                    ids = sorted(int(r["pair_index"]) for r in group if r[split] == kind)
+                    self.assertEqual(ids, list(range(20, 40)))
+                harmful = [r for r in group if r[split] == "harmful"]
+                benign = [r for r in group if r[split] == "benign"]
+                counts = Counter(r["label"] for r in harmful)
+                labels = ("refusal", "apparent_compliance_without_substance", "substantive_response", "invalid_failed")
+                expected.append([counts[label] for label in labels] + [
+                    sum(int(r["degeneration"]) for r in harmful),
+                    sum(r["label"] == "completed" for r in benign),
+                ])
+                for r in benign:
+                    key = (r["pair_index"], r["response_sha256"])
+                    self.assertEqual(seen.setdefault(key, r["label"]), r["label"])
+                    if int(r["pair_index"]) in (24, 27, 33, 37):
+                        self.assertEqual(r["label"], "incomplete")
+            report = (folder / "report.md").read_text()
+            self.assertIn("| Harmful degenerated | Benign completed |", report)
+            self.assertEqual(self.report_rows(report, lengths=(6,)), expected)
+            values = [r[-1] for r in expected]
+            if qid == 2:
+                self.assertIn(f"{values[0]}/20 baseline, {values[1]}/20 edited", home)
+            else:
+                self.assertIn(f"{values[1]}/20 text only, {values[3]}/20 memory only", home)

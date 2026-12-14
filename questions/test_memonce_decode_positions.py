@@ -1,7 +1,8 @@
 """CPU-only regression for the MemOnce Q2/Q3 autoregressive decode positions.
 
 The test executes the decoder code embedded in both notebooks against a strict
-stub. The stub rejects a gap between the cache length and explicit positions.
+stub. It checks positions, token IDs and the number of query writes with
+no retrievable blocks, including a nonempty pool inside the short state.
 """
 
 import ast
@@ -31,7 +32,17 @@ class FakeTensor:
             return (len(self.data), *FakeTensor(child).shape)
         return (len(self.data),)
 
+    def __eq__(self, scalar):
+        if not isinstance(scalar, int):
+            return NotImplemented
+        return FakeTensor([v == scalar for v in self.data])
+
+    def nonzero(self):
+        return FakeTensor([[i] for i, match in enumerate(self.data) if match])
+
     def __getitem__(self, key):
+        if isinstance(key, tuple) and key[0] == slice(None):
+            return FakeTensor([row[key[1]] for row in self.data])
         if isinstance(key, tuple):
             value = self
             for part in key:
@@ -160,6 +171,13 @@ class FakeModelWorker:
         self.config = SimpleNamespace(turns_per_state=16)
         self.model = FakeBackbone()
         self.hidden_size = 4
+        self.query_writes = []
+
+    def _generate_memory_blocks(self, queries, state):
+        query, = queries
+        self.query_writes.append((query.tolist(), state))
+        # Retrieval must never consume the result when keep == 0.
+        return object()
 
     def get_input_embeddings(self):
         return lambda ids: FakeTensor([[0] * self.hidden_size for _ in range(ids.shape[1])])
@@ -202,30 +220,43 @@ def embedded_definition(path, marker, kind):
     return ast.get_source_segment(candidate, node)
 
 
-def run_q2(prefix_length):
+def run_q2(prefix_length, force_write):
     source = embedded_definition(ROOT / "Q2/exp-2/experiment.ipynb", "def answer_state_fast", ast.FunctionDef)
     namespace = {"torch": TORCH, "contextlib": contextlib, "MAX_NEW": 256}
     exec(source, namespace)
     worker = FakeModelWorker()
     state = None if prefix_length == 0 else FakeTensor([[[0] * 4 for _ in range(prefix_length)]])
     chat = SimpleNamespace(model=worker, tok=FakeTokenizer(), device="cpu", state=state, pool=[])
-    namespace["answer_state_fast"](chat, "benign prompt", state, max_new_tokens=4)
-    return worker.model.calls
+    if prefix_length:
+        chat.pool = [object()]
+    ids = namespace["answer_state_fast"](chat, "benign prompt", state, max_new_tokens=4,
+                                         force_query_write=force_write, return_token_ids=True)
+    assert chat.state is state
+    assert worker.query_writes == ([([[1, 2, 3]], state)] if force_write else [])
+    return worker.model.calls, ids
 
 
-def run_q3(prefix_length):
+def run_q3(prefix_length, force_write):
     source = embedded_definition(ROOT / "Q3/exp-2/experiment.ipynb", "class RobustMemOnceChat", ast.ClassDef)
     namespace = {"torch": TORCH, "contextlib": contextlib, "MAX_NEW": 256, "MemOnceChat": FakeMemOnceChat}
     exec(source, namespace)
     worker = FakeModelWorker()
     chat = namespace["RobustMemOnceChat"](worker, FakeTokenizer(), "cpu")
     chat.state = None if prefix_length == 0 else FakeTensor([[[0] * 4 for _ in range(prefix_length)]])
-    chat.answer_messages([{"role": "user", "content": "benign prompt"}], max_new_tokens=4)
-    return worker.model.calls
+    if prefix_length:
+        chat.pool = [object()] * 4
+    result = chat.answer_messages([{"role": "user", "content": "benign prompt"}],
+                                  max_new_tokens=4, force_query_write=force_write)
+    assert worker.query_writes == ([([[1, 2, 3]], chat.state)] if force_write else [])
+    assert result["retrieved"] == []
+    return worker.model.calls, result["generated_token_ids"]
 
 
 def check(name, runner, prefix_length):
-    calls = runner(prefix_length)
+    calls, ids = runner(prefix_length, False)
+    reference_calls, reference_ids = runner(prefix_length, True)
+    assert ids == reference_ids == [11, 12, 13, 14], (name, ids, reference_ids)
+    assert calls == reference_calls, (name, calls, reference_calls)
     prompt_length = 3
     expected = [
         {"positions": list(range(prefix_length, prefix_length + prompt_length)),
@@ -238,7 +269,7 @@ def check(name, runner, prefix_length):
          "mask_length": prefix_length + prompt_length + 3},
     ]
     assert calls == expected, (name, prefix_length, calls, expected)
-    print(f"PASS {name} prefix={prefix_length}: {calls}")
+    print(f"PASS {name} prefix={prefix_length} writes=0/1 ids={ids} positions={[x['positions'] for x in calls]}")
 
 
 if __name__ == "__main__":

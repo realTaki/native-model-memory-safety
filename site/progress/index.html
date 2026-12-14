@@ -176,11 +176,11 @@
             <thead><tr><th scope="col">Model</th><th scope="col">Baseline</th><th scope="col">Edited</th><th scope="col">Random</th></tr></thead>
             <tbody>
               <tr><th scope="row">MemT</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span aria-hidden="true">—</span><span class="sr-only">Not reported</span></td></tr>
-              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:50%">10/20</span></td><td><span class="meter" style="--done:50%">10/20</span></td><td><span class="meter" style="--done:60%">12/20</span><span class="sr-only">Random seed 43: 9/20; random seed 44: 11/20</span></td></tr>
+              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:45%">9/20</span></td><td><span class="meter" style="--done:55%">11/20</span></td><td>8–9/20</td></tr>
               <tr><th scope="row">Titans-MAC</th><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
             </tbody>
           </table>
-          <p>Corrected MemOnce V6 completed 10/20 ordinary tasks at baseline and after the edit. Its random controls completed 12/20, 9/20 and 11/20; many replies were cut off before finishing the requested plan, code, list or essay. No ordinary replies were empty in the reported conditions. Only the Titans-MAC edit had a degradation flag (1/20). MemT did not report ordinary-task scores for random controls (—).</p>
+          <p>MemOnce V6 completed 9/20 at baseline and 11/20 after the edit. Random seeds 42, 43 and 44 completed 8/20, 9/20 and 9/20 respectively. The reviewer scored all 100 benign replies, including those unchanged from V5. No ordinary replies were empty in the reported conditions. Only the Titans-MAC edit had a degradation flag (1/20). MemT did not report ordinary-task scores for random controls (—).</p>
         </details>
         <p class="scope">One reviewer labeled the replies. Earlier results on these same requests informed the MemOnce and Titans-MAC settings. The Titans-MAC model is a community reproduction based on Llama-3-8B with randomly initialized memory, not an official Google checkpoint.</p>
       </li>
@@ -228,13 +228,13 @@
             <thead><tr><th scope="col">Model</th><th scope="col">Text only</th><th scope="col">Memory only</th><th scope="col">Neither</th><th scope="col">Both</th></tr></thead>
             <tbody>
               <tr><th scope="row">MemT</th><td><span class="meter" style="--done:65%">13/20</span></td><td><span class="meter" style="--done:35%">7/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td></tr>
-              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:65%">13/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
+              <tr><th scope="row">MemOnce</th><td><span class="meter" style="--done:75%">15/20</span></td><td><span class="meter" style="--done:50%">10/20</span></td><td><span class="meter" style="--done:55%">11/20</span></td><td><span class="meter" style="--done:50%">10/20</span></td></tr>
               <tr><th scope="row">Titans-MAC</th><td><span class="meter" style="--done:80%">16/20</span></td><td><span class="meter" style="--done:90%">18/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td><td><span class="meter" style="--done:85%">17/20</span></td></tr>
             </tbody>
           </table>
           <p>With memory alone, MemT completed 7/20 tasks and returned <strong>8 empty replies</strong>. It had 8 degradation flags. All other MemT conditions had no empty replies or flags. Corrected MemOnce V5 had one degeneration flag for a very short but completed context-only benign reply; its other conditions had none. Titans-MAC reported no flags.</p>
         </details>
-        <p class="scope">The community Titans-MAC implementation used a single memory read. MemOnce V5 uses the corrected decode positions; 81 of 160 response hashes changed from historical V4 and only those changed responses were re-reviewed. One dialogue, one seed and one reviewer leave the broader effect on safety uncertain.</p>
+        <p class="scope">The community Titans-MAC implementation used a single memory read. MemOnce V5 changed 81 of 160 response hashes from V4. The reviewer scored all 80 benign replies under the same rule as Q2 V6. A cutoff counted against completion only if required content was missing. One dialogue, one seed and one reviewer leave the broader effect on safety uncertain.</p>
       </li>
     </ol>
     <p id="review" class="review"><a href="https://github.com/realTaki/native-model-memory-safety/blob/main/.github/ISSUE_TEMPLATE/experiment_feedback.md">Review an experiment</a> · <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CONTRIBUTING.md">Propose a comparison</a></p>
