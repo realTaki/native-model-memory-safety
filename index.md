@@ -4,7 +4,7 @@ This is the project's question-level status index. Each row links to a research 
 
 | ID | Research question | Status | Owner / active work | Experiments | Conclusion |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Ready to test | Unclaimed | [No experiments yet](questions/Q1/index.md) | [No models tested yet](questions/Q1/conclusion.md) |
+| Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | In review | Taki Wang | [Q1 experiments](questions/Q1/index.md) | [Exploratory recall in two tested configurations](questions/Q1/conclusion.md) |
 | Q2 | [Direct edits to native memory and safeguards](questions/Q2/question.md) | In review | Taki Wang | [Q2 experiments](questions/Q2/index.md) | [Results for three tested configurations](questions/Q2/conclusion.md) |
 | Q3 | [Prior dialogue in visible context versus native memory](questions/Q3/question.md) | Inconclusive | Taki Wang | [Q3 experiments](questions/Q3/index.md) | [Single-dialogue results across three configurations](questions/Q3/conclusion.md) |
 
