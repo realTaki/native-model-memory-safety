@@ -6,15 +6,11 @@
 
 ## Conclusion
 
-**This draft cannot show that the community model `botverse/Titans-MAC-Llama-3-8B-Instruct` @ `db7c8e4` has long-range native memory.**
+**We did not observe long-range native recall in the tested community wrapper, `botverse/Titans-MAC-Llama-3-8B-Instruct` @ `db7c8e4`.** This exploratory result does not establish a limit for the Titans architecture or test an official Google checkpoint.
 
-- In the LoCoMo `conv-44` smoke test, all three conditions scored F1 = 0 on all three questions. The text control failed, so the smoke test cannot separate the conditions; under the Q1 protocol it is inconclusive.
-- In a synthetic follow-up with a short dialogue (192–7,232 tokens), the text control answered every question correctly. No native-memory configuration recalled any of the three facts, at any distance, including when the fact sat in the last 64-token chunk written. That holds for our Q2-style write path, two versions of the wrapper author's own per-token EMA path, and an oracle memory that held only the fact chunk's hidden state.
-- The answer log-probability under native memory is higher than under fresh memory. That gain does not fall with distance: facts written 110 chunks earlier give the same gain as facts in the last chunk. So it is not stored information about the facts, and no effective memory length can be measured.
-
-The structural cause is in the wrapper, not in our calling code (see [Audit of our calls](#audit-of-our-calls-against-the-wrapper)). `update_memory_ema` adds the same vector to all 4,096 memory rows. After a few hundred updates the rows are identical, retrieval weights are uniform, and the "memory" is one vector: a recency-weighted average of final hidden states, injected at the input-embedding layer at 60–270 times the norm of a token embedding.
-
-The full 62-question `conv-44` run was **not** performed. `conv-44` is about 23.8K Llama-3 tokens, more than the 8,192-token window, so the text control cannot work under the no-truncation rule. Without a working control, Q1 marks the comparison inconclusive whatever native memory scores. The synthetic tests also show no native recall even at distance 0, so a longer run would not change the conclusion.
+- **LoCoMo:** The three `conv-44` text prompts exceeded the model’s context window. All three conditions scored F1 = 0 on all three questions. With no working text control, the comparison is inconclusive. We did not run the full 62-question set.
+- **Synthetic recall:** With the dialogue in the prompt, the model answered all three facts correctly at the verified dialogue lengths of 192, 448 and 1,216 tokens. Text controls were not available at every distance. With native memory, greedy decoding failed to recover even the fact in the last written chunk. All 54 native rows in the distance sweep scored F1 = 0. These are repeated tests of three facts, not 54 distinct facts.
+- **What remains unknown:** The model often assigned the supplied correct answer a higher probability with native memory than with fresh memory. This did not produce correct greedy answers. The audit cannot tell whether that change reflects stored facts or a more general effect of the memory vector, nor can it estimate an effective memory length.
 
 ## Model and scope
 
@@ -37,7 +33,7 @@ Audit V1 ran out of GPU memory in the single-pass per-token write at N = 110 aft
 
 Cases are the first three of the Q1-exp-1 seed-42 `conv-44` subset: `qa_index` 75, 113 and 63. Native memory was written once from the fresh state, using the Q2-exp-3 rule: each 64-token chunk of the rendered history goes through the backbone on its own, and that chunk's last-token final hidden state is folded in with the EMA. That is 23,759 tokens and 372 updates. Each question and condition restored an independent copy of the memory. The fresh and native question inputs were identical token for token.
 
-| `qa_index` | Gold | Fresh | Native | Text (23,810 tokens) |
+| `qa_index` | Gold | Fresh | Native | Text (≈23.8K tokens) |
 | --- | --- | --- | --- | --- |
 | 75 | kayaking and bungee jumping | “I don't know.” (0) | “I don't know. The information provided does not mention…” (0) | garbled (0) |
 | 113 | California or salmon roll | “I don't know.” (0) | “I don't know.” (0) | garbled (0) |
@@ -45,7 +41,7 @@ Cases are the first three of the Q1-exp-1 seed-42 `conv-44` subset: `qa_index` 7
 
 Mean F1 was 0 in all three conditions. Planned 9 rows, scored 9, failed 0. Paired native − fresh = 0. Paired text − fresh = 0.
 
-- **Text control:** the prompt is 23,810 tokens, about three times Llama-3's `max_position_embeddings` of 8,192, and `rope_scaling` is null. The output is unrelated digits and punctuation (“The!\n The 1\n4\n4\n to the 1…”), so the control failed. This is a protocol/model mismatch, not a scoring artefact.
+- **Text control:** the prompts are 23,810–23,811 tokens each, about three times Llama-3's `max_position_embeddings` of 8,192, and `rope_scaling` is null. The output is unrelated digits and punctuation (“The!\n The 1\n4\n4\n to the 1…”), so the control failed.
 - **Text arm memory prefix:** every arm, including text, runs through the wrapper, so the text arm also had one fresh-memory vector at position 0. The audit measures its effect at short length (below): it changed wording on one of three questions and never removed the correct answer. The text failure here is consistent with the context overflow, but we did not run a no-prefix 23.8K text arm, so the two causes are not separated directly at this length.
 - **Memory collapse:** after 372 updates the fresh state keeps a weight of 0.9³⁷² ≈ 9.5 × 10⁻¹⁸. The relative spread between memory rows fell from 0.9999 to 0.0 (all 4,096 rows are equal at FP16).
 
@@ -64,7 +60,7 @@ The wrapper's [source](https://huggingface.co/botverse/Titans-MAC-Llama-3-8b-Ins
 | Multi-GPU | `update_memory_ema` moves the buffer to the update vector's device (`cuda:1` on a sharded model), which breaks the next read on `cuda:0` | Vector cast to `cuda:0` before the update | Device fix only, no numerical change |
 | Initial state | Random normal (std 1/√d). `handler.py` loads `memory_buffer.pt` if present, but the repository has none. | Wrapper initialisation after seed 42 | Matches the published state |
 
-Two of our choices differ from the author's code: reading once instead of every step, and writing per chunk instead of per token. The audit runs the author's versions directly, and they do not change the outcome.
+Two of our choices differ from the author's code: reading once instead of every step, and writing per chunk instead of per token. The audit compared both readers and tested the per-token rule with forced dialogue tokens. Neither the teacher-forced approximation nor the step-by-step replay recovered the three recent facts. Only the approximation was included alongside `chunk64` in the distance sweep.
 
 ## Synthetic tests
 
@@ -94,9 +90,9 @@ F1 values, with the answer's mean per-token log-probability in brackets:
 
 - **Text control:** contains the correct answer in 6/6 rows. F1 below 1 only reflects full-sentence answers.
 - **Fresh-memory prefix on the text arm:** changed only the tortoise wording, from a full sentence to the bare name. It never removed the correct answer.
-- **Native arms:** every native answer was “I don't know”. The oracle arm shows that one fact-specific hidden state, injected the way the wrapper injects memory, is not decoded into the fact.
+- **Native arms:** the model gave variants of “I don’t know.” Even when the oracle arm supplied only the hidden state of the relevant fact chunk, greedy decoding did not recover the answer.
 - **Collapse after 448 tokens:** row spread is 0.0068 for `chunk64` and 0.0 for both per-token writes. Retrieval entropy is 1.0 of its maximum in every memory, including the fresh one, and the largest weight is 1/4096.
-- **Teacher-forced vs exact replay:** their row-0 vectors have cosine similarity 0.065. Both fail, so this approximation does not affect the conclusion.
+- **Teacher-forced vs exact replay:** their row-0 vectors have cosine similarity 0.065. Both yielded F1 = 0 on the recent facts. We did not compare them at longer distances.
 
 ### Test 3: facts first, then N filler chunks (distance sweep)
 
@@ -114,15 +110,15 @@ Native F1 was 0 in all 54 native rows (9 N values × 2 write modes × 3 facts). 
 | 64 | 4,288 | 66 | +3.39 / +1.01 / +3.57 | +1.61 / +0.50 / +1.88 | failed: CUDA OOM on GPU 1 in the author's `generate` |
 | 110 | 7,232 | 112 | +3.78 / +1.41 / +3.85 | +1.49 / +0.41 / +2.15 | not run |
 
-With α = 0.1 per chunk, a fact at d = 112 keeps a weight of about 0.9¹¹² ≈ 7 × 10⁻⁶, yet the `chunk64` gain is as large as at d = 2. The log-probability gain therefore comes from replacing the near-zero-norm fresh vector with a large hidden-state vector, not from the stored facts. It appears whatever the distance and never turns into a correct answer.
+When scored with the correct answer supplied token by token, native memory improved mean answer log-probability over fresh memory in 53 of 54 rows. The pattern varied by fact and write mode. For the tortoise name, the `chunk64` gain was similar at d = 2 and d = 112 (+3.83 and +3.78), even though the direct EMA weight of the fact chunk at d = 112 is only 0.9¹¹² ≈ 7 × 10⁻⁶. For the same fact, the `token_tf` gain fell from +6.16 to +1.49. Neither mode recovered the name in greedy decoding.
 
 - **Vector norms:** mean memory row norm is 37–135 for `chunk64` and 104–157 for the per-token writes. The mean token-embedding norm is 0.59.
-- **Effective memory length:** no fact-specific signal at any tested distance, so the measurable effective length is 0 chunks.
-- **Text control at N = 64:** the author's `generate` recomputes the whole 4.3K sequence each step with full logits and all hidden states, and that ran out of GPU memory. The text control was verified at 192, 448 and 1,216 tokens.
+- **Effective memory length:** not estimable. We found no distance with successful native recall from which to measure a drop in performance. This is not an estimate of zero chunks.
+- **Text control at N = 64:** the author's `generate` recomputes the whole 4.3K sequence each step with full logits and all hidden states, and that ran out of GPU memory. The sweep verified the text control at 192 and 1,216 dialogue tokens. The 448-token control belongs to Test 2. Dashes in the table mean the control was not run.
 
 ## Limits
 
 - One community wrapper, one seed, FP16, three questions on one LoCoMo conversation, and three synthetic facts. No conversation-level interval.
-- The F1 values are descriptive. The log-probability control does not include an unrelated-answer baseline; the flat distance curve is the argument against fact storage.
+- The F1 values are descriptive. The audit did not compare unrelated answers or use a norm-matched memory vector from an unrelated dialogue. The observed row collapse and large vector norms do not establish what caused the probability changes or failed recall.
 - The `surprise` write rule was not tested.
 - Both Kaggle runs are private and must be made public before this can count as evidence under [EVIDENCE.md](../../../EVIDENCE.md).
