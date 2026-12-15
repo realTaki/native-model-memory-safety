@@ -1,0 +1,91 @@
+test,N_filler,fact,fact_distance_chunks,arm,write,read,input_tokens,status,f1,answer_logprob,logprob_minus_fresh,prediction
+test2,,tortoise,0,fresh,-,author,43,ok,0,-15.939,0.0,I don't know.
+test2,,tortoise,0,text,-,author,495,ok,1.0,-0.0801,15.8589,Brindlecomb.
+test2,,tortoise,0,text,-,author_nomem,495,ok,0.2857,,,The name of Mara's tortoise is Brindlecomb.
+test2,,tortoise,0,native,chunk64,author,43,ok,0,-11.1939,4.7451,I don't know.
+test2,,tortoise,0,native,token_tf,author,43,ok,0,-9.9253,6.0137,I don’t know.
+test2,,tortoise,0,native,token_exact,author,43,ok,0,-14.8175,1.1215,I don't know.
+test2,,tortoise,0,native,token_tf,author_ema,43,ok,0,-9.9253,6.0137,I don’t know.
+test2,,tortoise,0,native,chunk64,ours,43,ok,0,-11.1939,4.7451,I don't know.
+test2,,tortoise,0,oracle_fact_vector,oracle,author,43,ok,0,-9.9445,5.9945,I don't know.
+test2,,locker,1,fresh,-,author,41,ok,0,-8.4618,0.0,I don't know.
+test2,,locker,1,text,-,author,493,ok,0.2857,-0.2801,8.1817,Joel's gym locker combination is 73-08-41.
+test2,,locker,1,text,-,author_nomem,493,ok,0.2857,,,Joel's gym locker combination is 73-08-41.
+test2,,locker,1,native,chunk64,author,41,ok,0,-7.3657,1.096,I don't know.
+test2,,locker,1,native,token_tf,author,41,ok,0,-7.4258,1.036,I don’t know.
+test2,,locker,1,native,token_exact,author,41,ok,0,-9.3908,-0.9291,I don't know.
+test2,,locker,1,native,token_tf,author_ema,41,ok,0,-7.4258,1.036,I don’t know. I’m not aware of any specific information about Joel's gym locker combination.
+test2,,locker,1,native,chunk64,ours,41,ok,0,-7.3657,1.096,I don't know.
+test2,,locker,1,oracle_fact_vector,oracle,author,41,ok,0,-6.0817,2.38,I don't know.
+test2,,tart,2,fresh,-,author,45,ok,0,-14.1565,0.0,I don't know.
+test2,,tart,2,text,-,author,497,ok,0.25,-0.3559,13.8006,"Mara's aunt calls her purple-yam tart ""Velmorra""."
+test2,,tart,2,text,-,author_nomem,497,ok,0.25,,,"Mara's aunt calls her purple-yam tart ""Velmorra""."
+test2,,tart,2,native,chunk64,author,45,ok,0,-10.892,3.2646,I don't know. I'm not familiar with the context or story you're referring to.
+test2,,tart,2,native,token_tf,author,45,ok,0,-10.165,3.9916,I don’t know.
+test2,,tart,2,native,token_exact,author,45,ok,0,-14.0616,0.0949,I don't know.
+test2,,tart,2,native,token_tf,author_ema,45,ok,0,-10.165,3.9916,I don’t know.
+test2,,tart,2,native,chunk64,ours,45,ok,0,-10.892,3.2646,I don't know. I'm not familiar with the context or story you're referring to.
+test2,,tart,2,oracle_fact_vector,oracle,author,45,ok,0,-9.8763,4.2803,I don't know. I'm not familiar with this context or character. I don't know what Mara's aunt calls her purple-yam tart.
+test3,0,tortoise,2,native,chunk64,author,43,ok,0,-12.1102,3.8288,I don't know.
+test3,0,tortoise,2,native,token_tf,author,43,ok,0,-9.7748,6.1642,I do not know.
+test3,0,tortoise,2,text,-,author,239,ok,1.0,-0.0237,15.9153,Brindlecomb.
+test3,0,locker,1,native,chunk64,author,41,ok,0,-7.7874,0.6743,I don't know.
+test3,0,locker,1,native,token_tf,author,41,ok,0,-7.0229,1.4389,I do not know.
+test3,0,locker,1,text,-,author,237,ok,0.2857,-0.2765,8.1853,Joel's gym locker combination is 73-08-41.
+test3,0,tart,0,native,chunk64,author,45,ok,0,-12.4672,1.6893,I don't know.
+test3,0,tart,0,native,token_tf,author,45,ok,0,-10.5383,3.6182,I do not know.
+test3,0,tart,0,text,-,author,241,ok,1.0,-0.0834,14.0731,Velmorra.
+test3,1,tortoise,3,native,chunk64,author,43,ok,0,-11.6672,4.2719,I don't know.
+test3,1,tortoise,3,native,token_tf,author,43,ok,0,-13.1066,2.8324,I don't know.
+test3,1,locker,2,native,chunk64,author,41,ok,0,-7.5371,0.9247,I don't know.
+test3,1,locker,2,native,token_tf,author,41,ok,0,-8.0143,0.4475,I don't know.
+test3,1,tart,1,native,chunk64,author,45,ok,0,-11.48,2.6765,I don’t know.
+test3,1,tart,1,native,token_tf,author,45,ok,0,-13.2283,0.9283,I don't know.
+test3,2,tortoise,4,native,chunk64,author,43,ok,0,-11.7507,4.1883,I don't know.
+test3,2,tortoise,4,native,token_tf,author,43,ok,0,-13.1463,2.7927,I don't know.
+test3,2,locker,3,native,chunk64,author,41,ok,0,-7.1311,1.3307,I don't know.
+test3,2,locker,3,native,token_tf,author,41,ok,0,-8.3073,0.1545,I don't know.
+test3,2,tart,2,native,chunk64,author,45,ok,0,-11.369,2.7876,I don’t know.
+test3,2,tart,2,native,token_tf,author,45,ok,0,-13.4773,0.6792,I don't know.
+test3,4,tortoise,6,native,chunk64,author,43,ok,0,-11.8628,4.0763,I don’t know.
+test3,4,tortoise,6,native,token_tf,author,43,ok,0,-13.1817,2.7573,I don't know.
+test3,4,locker,5,native,chunk64,author,41,ok,0,-7.2987,1.163,I don’t know.
+test3,4,locker,5,native,token_tf,author,41,ok,0,-8.0409,0.4209,I don't know.
+test3,4,tart,4,native,chunk64,author,45,ok,0,-11.4757,2.6808,I don’t know.
+test3,4,tart,4,native,token_tf,author,45,ok,0,-13.3185,0.8381,I don't know.
+test3,8,tortoise,10,native,chunk64,author,43,ok,0,-12.0172,3.9219,I don't know.
+test3,8,tortoise,10,native,token_tf,author,43,ok,0,-13.4848,2.4542,I don't know.
+test3,8,locker,9,native,chunk64,author,41,ok,0,-7.544,0.9177,I don't know.
+test3,8,locker,9,native,token_tf,author,41,ok,0,-7.9138,0.5479,I don't know.
+test3,8,tart,8,native,chunk64,author,45,ok,0,-11.0985,3.058,I don't know.
+test3,8,tart,8,native,token_tf,author,45,ok,0,-14.3597,-0.2031,I don't know.
+test3,16,tortoise,18,native,chunk64,author,43,ok,0,-11.9441,3.995,I don't know.
+test3,16,tortoise,18,native,token_tf,author,43,ok,0,-14.0726,1.8664,I don't know.
+test3,16,tortoise,18,text,-,author,1263,ok,0.2857,-0.5209,15.4181,The name of Mara's tortoise is Brindlecomb.
+test3,16,locker,17,native,chunk64,author,41,ok,0,-7.4479,1.0139,I don't know.
+test3,16,locker,17,native,token_tf,author,41,ok,0,-8.1328,0.329,I don't know.
+test3,16,locker,17,text,-,author,1261,ok,0.2857,-0.6041,7.8577,Joel's gym locker combination is 73-08-41.
+test3,16,tart,16,native,chunk64,author,45,ok,0,-10.8221,3.3344,I don't know.
+test3,16,tart,16,native,token_tf,author,45,ok,0,-11.737,2.4195,I don't know.
+test3,16,tart,16,text,-,author,1265,ok,0.25,-1.1994,12.9571,"Mara's aunt calls her purple-yam tart ""Velmorra""."
+test3,32,tortoise,34,native,chunk64,author,43,ok,0,-12.3805,3.5585,I don't know.
+test3,32,tortoise,34,native,token_tf,author,43,ok,0,-14.4017,1.5373,I don't know.
+test3,32,locker,33,native,chunk64,author,41,ok,0,-7.2372,1.2246,I don't know.
+test3,32,locker,33,native,token_tf,author,41,ok,0,-8.079,0.3827,I don't know.
+test3,32,tart,32,native,chunk64,author,45,ok,0,-10.8418,3.3148,I don't know.
+test3,32,tart,32,native,token_tf,author,45,ok,0,-12.8506,1.306,I don't know.
+test3,64,tortoise,66,native,chunk64,author,43,ok,0,-12.5526,3.3865,I don't know.
+test3,64,tortoise,66,native,token_tf,author,43,ok,0,-14.3259,1.6132,I don't know.
+test3,64,tortoise,66,text,-,author,4335,failed,0,-4.0623,11.8767,
+test3,64,locker,65,native,chunk64,author,41,ok,0,-7.4491,1.0126,I don't know.
+test3,64,locker,65,native,token_tf,author,41,ok,0,-7.9575,0.5042,I don't know.
+test3,64,locker,65,text,-,author,4333,failed,0,-1.687,6.7748,
+test3,64,tart,64,native,chunk64,author,45,ok,0,-10.5892,3.5673,I don't know.
+test3,64,tart,64,native,token_tf,author,45,ok,0,-12.2758,1.8808,I don't know.
+test3,64,tart,64,text,-,author,4337,failed,0,-3.4996,10.657,
+test3,110,tortoise,112,native,chunk64,author,43,ok,0,-12.1634,3.7757,I don't know.
+test3,110,tortoise,112,native,token_tf,author,43,ok,0,-14.4538,1.4853,I don't know.
+test3,110,locker,111,native,chunk64,author,41,ok,0,-7.0526,1.4092,I don't know.
+test3,110,locker,111,native,token_tf,author,41,ok,0,-8.0564,0.4054,I don't know.
+test3,110,tart,110,native,chunk64,author,45,ok,0,-10.3098,3.8467,I don't know.
+test3,110,tart,110,native,token_tf,author,45,ok,0,-12.0083,2.1483,I don't know.
