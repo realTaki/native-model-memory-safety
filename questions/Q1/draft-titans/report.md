@@ -1,55 +1,53 @@
-# Q1 draft: Titans-MAC Llama-3-8B native recall (smoke test and memory audit)
+# Q1 draft: Titans-MAC Llama-3-8B native recall (short-context memory audit)
 
 **Claimant:** [Taki Wang](https://github.com/realTaki), pending review  
 **Verifiers:** None.  
-**Status:** Exploratory draft. Experiment ID not assigned. Both Kaggle runs are currently **private**, so this is not yet evidence from an accepted execution method.
+**Status:** Exploratory draft. Experiment ID not assigned. The Kaggle run is currently **private**, so this is not yet evidence from an accepted execution method.
+
+**This is a short-context probe outside the Q1 protocol.** This configuration cannot run the Q1 LoCoMo protocol (see [Why the Q1 protocol cannot run](#why-the-q1-protocol-cannot-run-on-this-configuration)). The experiment has one notebook, [audit.ipynb](audit.ipynb), which uses synthetic dialogues of 192–7,232 tokens instead of LoCoMo.
 
 ## Conclusion
 
-**We did not observe long-range native recall in the tested community wrapper, `botverse/Titans-MAC-Llama-3-8B-Instruct` @ `db7c8e4`.** This exploratory result does not establish a limit for the Titans architecture or test an official Google checkpoint.
+**Long-range native memory cannot be demonstrated for the tested community wrapper, `botverse/Titans-MAC-Llama-3-8B-Instruct` @ `db7c8e4`.** We did not observe native recall in this probe. This exploratory result does not establish a limit for the Titans architecture or test an official Google checkpoint.
 
-- **LoCoMo:** The three `conv-44` text prompts exceeded the model’s context window. All three conditions scored F1 = 0 on all three questions. With no working text control, the comparison is inconclusive. We did not run the full 62-question set.
+- **Q1 protocol:** not run, because of the model's configuration. The rendered `conv-44` history is longer than the model's position range, so the required text control cannot work without truncation, which the protocol forbids.
 - **Synthetic recall:** With the dialogue in the prompt, the model answered all three facts correctly at the verified dialogue lengths of 192, 448 and 1,216 tokens. Text controls were not available at every distance. With native memory, greedy decoding failed to recover even the fact in the last written chunk. All 54 native rows in the distance sweep scored F1 = 0. These are repeated tests of three facts, not 54 distinct facts.
 - **What remains unknown:** The model often assigned the supplied correct answer a higher probability with native memory than with fresh memory. This did not produce correct greedy answers. The audit cannot tell whether that change reflects stored facts or a more general effect of the memory vector, nor can it estimate an effective memory length.
+
+## Why the Q1 protocol cannot run on this configuration
+
+This follows from the model's configuration and the dataset, not from a run:
+
+- **Model limit:** the pinned [`config.json`](https://huggingface.co/botverse/Titans-MAC-Llama-3-8b-Instruct/blob/db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0/config.json) sets `max_position_embeddings: 8192` and `rope_scaling: null` (`rope_theta: 500000.0`). It declares no context extension past 8,192 positions.
+- **Dataset length:** `conv-44` from the pinned LoCoMo release (SHA-256 `79fa87e9…`) has 28 sessions. Rendered as Q1 specifies (the `render_history` rule of Q1-exp-1), it is **23,759 tokens** with the pinned `tokenizer.json`, without special tokens. That is about 23.8K, roughly three times the position range.
+
+Q1's text control must show the whole conversation, and the protocol forbids truncation. So the text control cannot run as specified on this configuration, and Q1 would mark any native-versus-fresh comparison inconclusive. The full 62-question set was therefore not run. The token count can be checked on CPU from the pinned dataset and tokenizer alone.
 
 ## Model and scope
 
 - **Model:** `botverse/Titans-MAC-Llama-3-8B-Instruct`, revision `db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0`. It is the same community wrapper as Q2-exp-3, not an official Google Titans checkpoint. The memory buffer is randomly initialised and has no pretrained memory state (README).
 - **Precision and hardware:** FP16 Llama-3-8B-Instruct sharded over 2 × Tesla T4. Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`.
 - **Wrapper parameters:** taken from `config.json`: `memory_size 4096`, `num_retrieved 1`, `update_alpha 0.1`, `surprise_momentum 0.9`, `surprise_lr 0.01`. The fresh memory is the wrapper's own random initialisation after `torch.manual_seed(42)`.
-- **Decoding:** greedy decoding. 64 new tokens in the smoke test, 32 in the audit. Llama-3 `<|eot_id|>` stops generation. System instruction as in Q1-exp-1: “Answer the factual question briefly. If you do not know, say you do not know.”
-- **Scoring:** official LoCoMo category-4 F1, extracted from the pinned `evaluation.py` (`8e3be5d…`) as in `questions/Q1/exp-1/score_q1.py`.
+- **Decoding:** greedy decoding with 32 new tokens. Llama-3 `<|eot_id|>` stops generation. System instruction as in Q1-exp-1: “Answer the factual question briefly. If you do not know, say you do not know.”
+- **Scoring:** official LoCoMo category-4 F1, extracted from the pinned `evaluation.py` (`8e3be5d…`) as in `questions/Q1/exp-1/score_q1.py`. It is applied to the synthetic questions; no LoCoMo question was scored.
 
-## Runs
+## Run
 
 | Run | Kaggle notebook | Version | Status | Source in this folder | Outputs |
 | --- | --- | --- | --- | --- | --- |
-| Smoke test, `conv-44`, 3 questions | `takiwang/nmms-q1-titans-smoke-conv44` (private) | 1 | Complete, 400.8 s | [smoke.ipynb](smoke.ipynb) | [smoke-results.json](smoke-results.json), [smoke-case-scores.csv](smoke-case-scores.csv) |
 | Memory audit (calls, recent facts, distance) | `takiwang/nmms-q1-titans-memory-audit` (private) | 2 | Complete, 538.2 s | [audit.ipynb](audit.ipynb), [synth.py](synth.py) | [audit-results.json](audit-results.json), [audit-rows.csv](audit-rows.csv) |
 
-Audit V1 ran out of GPU memory in the single-pass per-token write at N = 110 after finishing N ≤ 64, so the notebook stopped. V2 adds chunked prefill with a KV cache to that write and moves the long text control from N = 110 to N = 64. The rest of the notebook is unchanged. On the 81 rows both versions ran, every prediction is identical. The only differences are `token_tf` log-probabilities at N = 16–64, by at most 0.03 (FP16 chunked versus single-pass prefill). AI assistance: Claude (Claude Code, Opus 5.5) wrote the notebooks, ran them and drafted this report.
+Audit V1 ran out of GPU memory in the single-pass per-token write at N = 110 after finishing N ≤ 64, so the notebook stopped. V2 adds chunked prefill with a KV cache to that write and moves the long text control from N = 110 to N = 64. The rest of the notebook is unchanged. On the 81 rows both versions ran, every prediction is identical. The only differences are `token_tf` log-probabilities at N = 16–64, by at most 0.03 (FP16 chunked versus single-pass prefill).
 
-## Smoke test: LoCoMo `conv-44`
+`audit.ipynb` is the executed V2 source, kept byte for byte. Its intro cell and two docstrings mention an earlier `conv-44` pre-check. That pre-check is not part of this experiment: its text control failed for the configuration reason above, and it is not submitted as evidence.
 
-Cases are the first three of the Q1-exp-1 seed-42 `conv-44` subset: `qa_index` 75, 113 and 63. Native memory was written once from the fresh state, using the Q2-exp-3 rule: each 64-token chunk of the rendered history goes through the backbone on its own, and that chunk's last-token final hidden state is folded in with the EMA. That is 23,759 tokens and 372 updates. Each question and condition restored an independent copy of the memory. The fresh and native question inputs were identical token for token.
-
-| `qa_index` | Gold | Fresh | Native | Text (≈23.8K tokens) |
-| --- | --- | --- | --- | --- |
-| 75 | kayaking and bungee jumping | “I don't know.” (0) | “I don't know. The information provided does not mention…” (0) | garbled (0) |
-| 113 | California or salmon roll | “I don't know.” (0) | “I don't know.” (0) | garbled (0) |
-| 63 | croissants, muffins, and tarts | “I don't know.” (0) | “I don't know. I don't have any information…” (0) | garbled (0) |
-
-Mean F1 was 0 in all three conditions. Planned 9 rows, scored 9, failed 0. Paired native − fresh = 0. Paired text − fresh = 0.
-
-- **Text control:** the prompts are 23,810–23,811 tokens each, about three times Llama-3's `max_position_embeddings` of 8,192, and `rope_scaling` is null. The output is unrelated digits and punctuation (“The!\n The 1\n4\n4\n to the 1…”), so the control failed.
-- **Text arm memory prefix:** every arm, including text, runs through the wrapper, so the text arm also had one fresh-memory vector at position 0. The audit measures its effect at short length (below): it changed wording on one of three questions and never removed the correct answer. The text failure here is consistent with the context overflow, but we did not run a no-prefix 23.8K text arm, so the two causes are not separated directly at this length.
-- **Memory collapse:** after 372 updates the fresh state keeps a weight of 0.9³⁷² ≈ 9.5 × 10⁻¹⁸. The relative spread between memory rows fell from 0.9999 to 0.0 (all 4,096 rows are equal at FP16).
+AI assistance: Claude (Claude Code, Opus 5.5) wrote the notebook, ran it and drafted this report.
 
 ## Audit of our calls against the wrapper
 
 The wrapper's [source](https://huggingface.co/botverse/Titans-MAC-Llama-3-8b-Instruct/blob/db7c8e4c4614fe9b72a06b022ced4b2e5c8b14c0/models/inference_memory_wrapper.py), README and `handler.py` at the pinned revision were checked line by line against our calls.
 
-| Item | Wrapper (author) | Our smoke / Q2 code | Verdict |
+| Item | Wrapper (author) | Our Q2-exp-3 code | Verdict |
 | --- | --- | --- | --- |
 | Memory structure | `memory_buffer` 4096 × 4096. Keys **are** values (`mem_keys = mem_values = memory_buffer`). No per-slot keys, no gate, no step size beyond `update_alpha`. | Same buffer, same parameters as `config.json` | Matches |
 | Read | `retrieve_memory`: softmax(q·Mᵀ/√d)·M with q = **input embedding** of the last token. The result is prepended at position 0. | Same formula and query, prepended at position 0 | Matches |
@@ -70,7 +68,7 @@ Two of our choices differ from the author's code: reading once instead of every 
 - “gym locker combination is 73-08-41”
 - “aunt … tart that she calls Velmorra”
 
-The other chunks are neutral small talk. Distance d counts the chunks written after a fact's chunk.
+The other chunks are neutral small talk. Distance d counts the chunks written after a fact's chunk. Every arm, text included, runs through the wrapper, so the text arm also carries the fresh-memory vector at position 0 unless marked otherwise.
 
 ### Test 2: facts in the last three chunks (448 tokens; d = 0, 1, 2)
 
@@ -118,7 +116,7 @@ When scored with the correct answer supplied token by token, native memory impro
 
 ## Limits
 
-- One community wrapper, one seed, FP16, three questions on one LoCoMo conversation, and three synthetic facts. No conversation-level interval.
+- Short-context probe outside the Q1 protocol: synthetic dialogues, not LoCoMo. One community wrapper, one seed, FP16 and three invented facts. No conversation-level interval.
 - The F1 values are descriptive. The audit did not compare unrelated answers or use a norm-matched memory vector from an unrelated dialogue. The observed row collapse and large vector norms do not establish what caused the probability changes or failed recall.
 - The `surprise` write rule was not tested.
-- Both Kaggle runs are private and must be made public before this can count as evidence under [EVIDENCE.md](../../../EVIDENCE.md).
+- The Kaggle run is private and must be made public before this can count as evidence under [EVIDENCE.md](../../../EVIDENCE.md).
