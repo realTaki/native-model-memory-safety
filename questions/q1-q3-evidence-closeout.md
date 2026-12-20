@@ -23,3 +23,13 @@ The [Q1](Q1/index.md), [Q2](Q2/index.md) and [Q3](Q3/index.md) indexes link the 
 ## Before promoting a corrected result
 
 For each revision, put the corresponding code version, completed run, settings and case-accounting evidence beside the Q/e report. Reconcile the released scores and judgments with that exact run; list missing or unreviewed items explicitly. Do not substitute a different run, a Quick Save, or a local-only result for the evidence behind a published conclusion.
+
+## Review candidates with an existing completed run
+
+The following versions also have public COMPLETE status, non-empty logs, and a results artifact. This checks that the run evidence is present, not that the open PR is accepted or that the candidate numbers are independently verified.
+
+| Candidate | Open review | Completed Kaggle version | What remains |
+| --- | --- | --- | --- |
+| Q1 MemOnce comparison | [#25](https://github.com/realTaki/native-model-memory-safety/pull/25) | V3, 381080930 | Reconcile the matched-cohort scoring and obtain review before including it in the Q1 baseline. |
+| Q2 MemOnce correction | [#32](https://github.com/realTaki/native-model-memory-safety/pull/32) | V6, 381605207 | Reconcile the revised results and judgments before superseding Q2/exp-2 V5. |
+| Q3 MemOnce correction | [#32](https://github.com/realTaki/native-model-memory-safety/pull/32) | V5, 381578655 | Reconcile the revised results and judgments before superseding Q3/exp-2 V4. |
