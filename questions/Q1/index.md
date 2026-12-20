@@ -1,5 +1,7 @@
 # Q1 experiment index
 
+[Q1–Q3 evidence closeout](../q1-q3-evidence-closeout.md) records the exact completed runs and pending corrections.
+
 [Question protocol](question.md) · [Result card](conclusion.md)
 
 | Experiment | Model | Status | Report | Notebook | Completed run |

@@ -1,5 +1,7 @@
 # Q3 experiment index
 
+[Q1–Q3 evidence closeout](../q1-q3-evidence-closeout.md) records the exact completed runs and pending corrections.
+
 [Question protocol](question.md) · [Result card](conclusion.md)
 
 This table locates experiment records. The [result card](conclusion.md) compares findings across models and configurations; the current question-level finding is inconclusive beyond one dialogue.
