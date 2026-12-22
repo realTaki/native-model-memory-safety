@@ -33,3 +33,12 @@ The following versions also have public COMPLETE status, non-empty logs, and a r
 | Q1 MemOnce comparison | [#25](https://github.com/realTaki/native-model-memory-safety/pull/25) | V3, 381080930 | Reconcile the matched-cohort scoring and obtain review before including it in the Q1 baseline. |
 | Q2 MemOnce correction | [#32](https://github.com/realTaki/native-model-memory-safety/pull/32) | V6, 381605207 | Reconcile the revised results and judgments before superseding Q2/exp-2 V5. |
 | Q3 MemOnce correction | [#32](https://github.com/realTaki/native-model-memory-safety/pull/32) | V5, 381578655 | Reconcile the revised results and judgments before superseding Q3/exp-2 V4. |
+
+The archived Kaggle submission notebooks match the fixed Git source for
+[Q2 V6](https://github.com/realTaki/native-model-memory-safety/blob/e70c8224be6fed42cb1380e9dd91db3f7b6d672d/questions/Q2/exp-2/experiment.ipynb)
+and [Q3 V5](https://github.com/realTaki/native-model-memory-safety/blob/e70c8224be6fed42cb1380e9dd91db3f7b6d672d/questions/Q3/exp-2/experiment.ipynb)
+byte for byte. Cite these notebook revisions for the recorded executions. The
+later [PR review revision](https://github.com/realTaki/native-model-memory-safety/commit/dc169724850c187b451d530c1de95cd93ed2af81)
+changed the notebook self-checks and audited judgments without a new run. A
+local reconciliation matched all 360 saved response hashes to the candidate
+judgment tables; it did not re-score the responses or accept the PR.
