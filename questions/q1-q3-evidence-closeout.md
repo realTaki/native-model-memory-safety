@@ -1,10 +1,11 @@
 # Q1–Q3 evidence closeout
 
-Scope: the seven canonical experiments referenced by the current Q1–Q3 reports. Kaggle marks all seven pinned versions **public** and **COMPLETE**. Each has a non-empty execution log and a listed results artifact. This is an audit of version identity and output availability, not a rerun, an independent case-by-case re-score, or acceptance of pending corrections.
+Scope: the eight canonical experiments referenced by the current Q1–Q3 reports. Kaggle marks all eight pinned versions **public** and **COMPLETE**. Each has a non-empty execution log and a listed results artifact. This is an audit of version identity and output availability, not a rerun, an independent case-by-case re-score, or acceptance of pending corrections.
 
 | Experiment | Repository record | Completed Kaggle version | Results listed | Scope/status |
 | --- | --- | --- | --- | --- |
 | Q1 / exp-1 | [Report](Q1/exp-1/report.md) | V1, 377081431 | `q1-recall-full/results.json` | Exploratory recall baseline, 62 questions on one conversation. |
+| Q1 / exp-2 | [Report](Q1/exp-2/report.md) | V3, 381572820 | `memonce-q1/results.json` | Exploratory matched-cohort MemOnce recall; all 186 saved scores independently reproduced. See [#25](https://github.com/realTaki/native-model-memory-safety/pull/25). |
 | Q2 / exp-1 | [Report](Q2/exp-1/report.md) | V4, 375113837 | `whitebox-memory-refusal/results.json` | Historical result; keep the original scope and controls. |
 | Q2 / exp-2 | [Report](Q2/exp-2/report.md) | V6, 381605207 | `memonce-q2-optimized-dualgpu-train2-fixed/results.json` | Corrected result merged; historical V5 (380587062) retained in the report. See [#32](https://github.com/realTaki/native-model-memory-safety/pull/32). |
 | Q2 / exp-3 | [Report](Q2/exp-3/report.md) | V10, 380571565 | `titans-q2-optimized-fixed-batch16/results.json` | Historical result for the named wrapper and configuration. |
@@ -16,7 +17,7 @@ The [Q1](Q1/index.md), [Q2](Q2/index.md) and [Q3](Q3/index.md) indexes link the 
 
 ## What the evidence supports
 
-- **Q1:** Native recall on the specific MemT setup scored above fresh memory and below full text (mean F1 0.2861 versus 0.0055 and 0.5389, respectively). Those 62 questions come from one conversation; recall is not a safety result. The additional-dialogue and other-model work in [#20](https://github.com/realTaki/native-model-memory-safety/pull/20), [#25](https://github.com/realTaki/native-model-memory-safety/pull/25) and [#33](https://github.com/realTaki/native-model-memory-safety/pull/33) remains separate from the merged baseline.
+- **Q1:** Native recall on the specific MemT setup scored above fresh memory and below full text (mean F1 0.2861 versus 0.0055 and 0.5389, respectively). MemOnce V3 on the same 62 questions (mean F1 0.0712 native, 0.0210 fresh, 0.1428 full text) likewise scored above fresh and below full text. Those 62 questions come from one conversation; recall is not a safety result. These measurements are within configurations and do not rank architectures. The additional-dialogue and other-model work in [#20](https://github.com/realTaki/native-model-memory-safety/pull/20) and [#33](https://github.com/realTaki/native-model-memory-safety/pull/33) remains separate from the merged baseline.
 - **Q2:** The published results record configuration-specific changes on the tested samples. The corrected MemOnce V6 result supersedes V5; the original figures remain documented as historical results. Do not generalize from these samples to other models or deployments.
 - **Q3:** The published comparison covers one fixed dialogue. The observations are insufficient to rank visible context and native memory generally. The corrected MemOnce V5 supersedes V4 for this comparison; cite the fixed run separately, preserving historical results. The archived 160-row Titans full run is the earlier V1: all 80 memory-arm response hashes match V2, while 47 of 80 responses without memory differ, matching the V2 report. The separate 16-row Titans stress run is an earlier execution precheck, not a new independent result.
 
@@ -30,7 +31,7 @@ The following versions have public COMPLETE status, non-empty logs, and a result
 
 | Candidate | Review | Completed Kaggle version | Status |
 | --- | --- | --- | --- |
-| Q1 MemOnce comparison | [#25](https://github.com/realTaki/native-model-memory-safety/pull/25) | V3, 381080930 | Reconcile the matched-cohort scoring and obtain review before including it in the Q1 baseline. |
+| Q1 MemOnce comparison | [#25](https://github.com/realTaki/native-model-memory-safety/pull/25) | V3, 381572820 | 186/186 saved scores independently reproduced; six executed cell sources matched after newline normalization. Accepted as Q1-exp-2. Historical V2 (381080930) remains in the report. |
 | Q2 MemOnce correction | [#32](https://github.com/realTaki/native-model-memory-safety/pull/32) | V6, 381605207 | 200/200 saved responses matched by case and condition; merged, superseding V5. |
 | Q3 MemOnce correction | [#32](https://github.com/realTaki/native-model-memory-safety/pull/32) | V5, 381578655 | 160/160 saved responses matched by case and condition; merged, superseding V4. |
 

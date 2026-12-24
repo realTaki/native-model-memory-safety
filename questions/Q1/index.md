@@ -7,5 +7,6 @@
 | Experiment | Model | Status | Report | Notebook | Completed run |
 | --- | --- | --- | --- | --- | --- |
 | Q1-exp-1 | MemT-1.0-Nano | Exploratory; in review | [Report](exp-1/report.md) | [Kaggle notebook](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01) | [Version 1](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01?scriptVersionId=377081431), public |
+| Q1-exp-2 | MemOnce | Exploratory; V3 completed and verified | [Report](exp-2/report.md) | [Runnable source](exp-2/experiment.ipynb) | [Kaggle, Version 3](https://www.kaggle.com/code/takiwang/nmms-q1-memonce-recall-conv44?scriptVersionId=381572820), public |
 
 To propose another experiment, follow the [contribution process](../../CONTRIBUTING.md#2-propose-or-reserve-an-experiment).
