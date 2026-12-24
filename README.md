@@ -8,7 +8,7 @@ The [research index](index.md) shows which questions are open. Each question has
 
 ## Q1: factual recall across dialogues
 
-The original MemT-1.0-Nano run tested 62 questions from one conversation. A separate [follow-up run](questions/Q1/exp-1/run-2/report.md) tests 54 questions from nine other dialogues: native memory improved mean LoCoMo F1 over fresh memory in all nine. The runs are reported separately and not pooled. External verification of the follow-up execution is still pending.
+The original MemT-1.0-Nano run tested 62 questions from one conversation. A separate [follow-up run](questions/Q1/exp-1/run-2/report.md) tests 54 questions from nine other dialogues: native memory improved mean LoCoMo F1 over fresh memory in all nine. The runs are reported separately and not pooled. A [separate public execution](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-cross-dialogue-rerun?scriptVersionId=387274243) reproduced all 162 original response hashes and per-case F1 values.
 
 ## Planned coverage
 
