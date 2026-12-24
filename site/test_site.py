@@ -6,6 +6,7 @@ from urllib.parse import urljoin, urlsplit
 from unittest.mock import patch
 from collections import Counter
 import csv
+import json
 import re
 import shutil
 import unittest
@@ -152,6 +153,17 @@ class PublicSite(unittest.TestCase):
             self.assertIn(f"--mean: {100*mean:.2f}%", css)
         for mean in means:
             self.assertIn(f'<span class="val">{mean:.4f}</span>', progress)
+
+    def test_q1_followup_chart_matches_replicated_scores(self):
+        progress = (build.SITE / "progress/index.html").read_text()
+        replay = json.loads((build.SITE.parent / "questions/Q1/exp-1/run-2/public-replay/results.json").read_text())
+        chart = progress.split('<figure id="q1-run2-chart"', 1)[1].split('</figure>', 1)[0]
+        self.assertEqual(replay["scored_counts"], {"fresh": 54, "native": 54, "text": 54})
+        self.assertEqual(replay["positive_native_dialogues"], 9)
+        for a in ("fresh", "native", "text"):
+            self.assertIn(f'<span class="val">{replay["mean_f1"][a]:.4f}</span>', chart)
+        self.assertIn("54 matched questions across nine other dialogues", chart)
+        self.assertIn("all 162 original answer hashes and scores", chart)
 
     def test_safety_comparisons_match_all_six_reports(self):
         progress = (build.SITE / "progress/index.html").read_text()

@@ -1,0 +1,206 @@
+[{"stream_name":"stderr","time":7.094474617,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.094535849,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.094540639,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.094543266,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.662526525,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.6625733480000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.662578847,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.662582678,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":161.349079276,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":161.349119216,"data":"libcuml-cu13 26.6.0 requires cuda-toolkit[cublas,cufft,curand,cusolver,cusparse]==13.*, but you have cuda-toolkit 12.8.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":161.3491238,"data":"cuml-cu13 26.6.0 requires cuda-toolkit[cublas,cufft,curand,cusolver,cusparse]==13.*, but you have cuda-toolkit 12.8.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":161.349127444,"data":"cudf-cu13 26.6.0 requires cuda-toolkit[nvcc,nvrtc]==13.*, but you have cuda-toolkit 12.8.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":161.349130879,"data":"libcugraph-cu13 26.6.0 requires cuda-toolkit[cublas,curand,cusolver,cusparse,nvrtc]==13.*, but you have cuda-toolkit 12.8.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":161.349134346,"data":"cuda-python 13.0.3 requires cuda-bindings~=13.0.3, but you have cuda-bindings 12.9.7 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":161.349137566,"data":"libcuvs-cu13 26.6.0 requires cuda-toolkit[cublas,curand,cusolver,cusparse,nvrtc]==13.*, but you have cuda-toolkit 12.8.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":161.349141494,"data":"libraft-cu13 26.6.0 requires cuda-toolkit[cublas,curand,cusolver,cusparse]==13.*, but you have cuda-toolkit 12.8.1 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":161.902802318,"data":"\u001b[0mNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":181.452720798,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":181.452756735,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 1.5.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":181.452764297,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 1.5.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":181.452777596,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":181.452789998,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 1.5.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":181.452794079,"data":"diffusers 0.42.0 requires safetensors\u003e=0.8.0, but you have safetensors 0.7.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":181.806935706,"data":"\u001b[0mNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":182.704344572,"data":"Note: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":186.199548964,"data":"Note: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stderr","time":206.036086857,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":206.036116088,"data":"\n"}
+,{"stream_name":"stderr","time":206.036121165,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":513.161107938,"data":"[ERROR] `loss` is part of Qwen3_5MoeCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py.\n"}
+,{"stream_name":"stdout","time":513.161165963,"data":"[ERROR] `logits` is part of Qwen3_5MoeCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py.\n"}
+,{"stream_name":"stdout","time":802.81169384,"data":"[  794.1s] LOAD {'seconds': 290.4, 'tensors_loaded': 753, 'n_skipped': 0, 'still_meta': [], 'expert_nf4_GiB': 16.88, 'num_layers': 40, 'num_experts': 256, 'num_heads': 16, 'head_dim': 256, 'gpu_alloc_GiB': [11.14, 11.14]}\n"}
+,{"stream_name":"stdout","time":803.823797871,"data":"[  795.0s] EOS fix {'ids': [248046, 248044], 'im_end_id': 248046, 'pad_passed': 248044} before 248044\n"}
+,{"stream_name":"stdout","time":816.511242453,"data":"[  807.8s] bounded prefill parity {'tokens': 816, 'greedy_equal': True, 'plain_generated_tokens': 2, 'chunked_generated_tokens': 2}\n"}
+,{"stream_name":"stdout","time":899.601726061,"data":"[  890.9s] conv-26 fresh ok 3.28 [11.182151317596436, 11.181723594665527]\n"}
+,{"stream_name":"stdout","time":903.760494156,"data":"[  895.0s] conv-26 native ok 3.88 [11.201682567596436, 11.201254844665527]\n"}
+,{"stream_name":"stdout","time":1043.100813708,"data":"[ 1034.4s] conv-26 text ok 138.94 [12.193978786468506, 12.192139625549316]\n"}
+,{"stream_name":"stdout","time":1050.588397146,"data":"[ 1041.9s] conv-26 fresh ok 7.15 [11.182441711425781, 11.181994915008545]\n"}
+,{"stream_name":"stdout","time":1056.577805488,"data":"[ 1047.9s] conv-26 native ok 5.71 [11.201972961425781, 11.201526165008545]\n"}
+,{"stream_name":"stdout","time":1187.808252899,"data":"[ 1179.1s] conv-26 text ok 130.84 [12.192201614379883, 12.190363883972168]\n"}
+,{"stream_name":"stdout","time":1202.773565158,"data":"[ 1194.1s] conv-26 fresh ok 14.63 [11.182036876678467, 11.18161678314209]\n"}
+,{"stream_name":"stdout","time":1216.077614286,"data":"[ 1207.4s] conv-26 native ok 13.02 [11.201568126678467, 11.20114803314209]\n"}
+,{"stream_name":"stdout","time":1356.15025254,"data":"[ 1347.4s] conv-26 text ok 139.69 [12.19409704208374, 12.19225788116455]\n"}
+,{"stream_name":"stdout","time":1359.864513873,"data":"[ 1351.2s] conv-26 fresh ok 3.37 [11.182381629943848, 11.181938648223877]\n"}
+,{"stream_name":"stdout","time":1365.132766816,"data":"[ 1356.4s] conv-26 native ok 4.99 [11.201912879943848, 11.201469898223877]\n"}
+,{"stream_name":"stdout","time":1490.846648394,"data":"[ 1482.1s] conv-26 text ok 125.34 [12.191787242889404, 12.18994951248169]\n"}
+,{"stream_name":"stdout","time":1505.539189772,"data":"[ 1496.8s] conv-26 fresh ok 14.37 [11.182267189025879, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":1511.364851807,"data":"[ 1502.7s] conv-26 native ok 5.55 [11.201798439025879, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":1639.032561456,"data":"[ 1630.3s] conv-26 text ok 127.29 [12.191787242889404, 12.18994951248169]\n"}
+,{"stream_name":"stdout","time":1642.737053256,"data":"[ 1634.0s] conv-26 fresh ok 3.39 [11.182324409484863, 11.181885242462158]\n"}
+,{"stream_name":"stdout","time":1647.473753598,"data":"[ 1638.8s] conv-26 native ok 4.45 [11.201855659484863, 11.201416492462158]\n"}
+,{"stream_name":"stdout","time":1773.790585248,"data":"[ 1765.1s] conv-26 text ok 125.93 [12.191787242889404, 12.18994951248169]\n"}
+,{"stream_name":"stdout","time":1839.2430591,"data":"[ 1830.5s] conv-30 fresh ok 3.29 [11.182148933410645, 11.18177843093872]\n"}
+,{"stream_name":"stdout","time":1848.38156653,"data":"[ 1839.7s] conv-30 native ok 8.86 [11.201680183410645, 11.20130968093872]\n"}
+,{"stream_name":"stdout","time":1955.266268437,"data":"[ 1946.6s] conv-30 text ok 106.51 [11.951688289642334, 11.95006275177002]\n"}
+,{"stream_name":"stdout","time":1958.40867131,"data":"[ 1949.7s] conv-30 fresh ok 2.83 [11.182263374328613, 11.181885242462158]\n"}
+,{"stream_name":"stdout","time":1965.137206484,"data":"[ 1956.4s] conv-30 native ok 6.44 [11.201794624328613, 11.201416492462158]\n"}
+,{"stream_name":"stdout","time":2064.445765763,"data":"[ 2055.7s] conv-30 text ok 98.91 [11.949792861938477, 11.948168754577637]\n"}
+,{"stream_name":"stdout","time":2068.541518497,"data":"[ 2059.8s] conv-30 fresh ok 3.73 [11.18284273147583, 11.182426452636719]\n"}
+,{"stream_name":"stdout","time":2074.926963865,"data":"[ 2066.2s] conv-30 native ok 6.07 [11.20237398147583, 11.201957702636719]\n"}
+,{"stream_name":"stdout","time":2174.393681839,"data":"[ 2165.7s] conv-30 text ok 99.06 [11.94973373413086, 11.94810962677002]\n"}
+,{"stream_name":"stdout","time":2189.809163464,"data":"[ 2181.1s] conv-30 fresh ok 15.08 [11.182206153869629, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":2245.137054244,"data":"[ 2236.4s] conv-30 native ok 55.01 [11.201737403869629, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":2344.126864934,"data":"[ 2335.4s] conv-30 text ok 98.6 [11.94914197921753, 11.94751787185669]\n"}
+,{"stream_name":"stdout","time":2347.46025941,"data":"[ 2338.7s] conv-30 fresh ok 3.01 [11.182320594787598, 11.181938648223877]\n"}
+,{"stream_name":"stdout","time":2352.622206681,"data":"[ 2343.9s] conv-30 native ok 4.87 [11.201851844787598, 11.201469898223877]\n"}
+,{"stream_name":"stdout","time":2456.862269784,"data":"[ 2448.1s] conv-30 text ok 103.86 [11.950798988342285, 11.949174880981445]\n"}
+,{"stream_name":"stdout","time":2470.230911101,"data":"[ 2461.5s] conv-30 fresh ok 13.04 [11.182206153869629, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":2479.589401999,"data":"[ 2470.9s] conv-30 native ok 9.07 [11.201737403869629, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":2584.967779064,"data":"[ 2576.2s] conv-30 text ok 104.99 [11.950919151306152, 11.949293613433838]\n"}
+,{"stream_name":"stdout","time":2708.219170579,"data":"[ 2699.5s] conv-41 fresh ok 6.57 [11.182498931884766, 11.181938648223877]\n"}
+,{"stream_name":"stdout","time":2713.868942563,"data":"[ 2705.2s] conv-41 native ok 5.35 [11.202030181884766, 11.201469898223877]\n"}
+,{"stream_name":"stdout","time":2903.210732231,"data":"[ 2894.5s] conv-41 text ok 188.95 [12.65735149383545, 12.655103206634521]\n"}
+,{"stream_name":"stdout","time":2906.471188508,"data":"[ 2897.8s] conv-41 fresh ok 2.91 [11.182441711425781, 11.181885242462158]\n"}
+,{"stream_name":"stdout","time":2912.371488185,"data":"[ 2903.7s] conv-41 native ok 5.59 [11.201972961425781, 11.201416492462158]\n"}
+,{"stream_name":"stdout","time":3100.2543714,"data":"[ 3091.5s] conv-41 text ok 187.49 [12.657174110412598, 12.65492582321167]\n"}
+,{"stream_name":"stdout","time":3104.15331358,"data":"[ 3095.4s] conv-41 fresh ok 3.54 [11.182789325714111, 11.182209968566895]\n"}
+,{"stream_name":"stdout","time":3108.268384133,"data":"[ 3099.6s] conv-41 native ok 3.83 [11.202320575714111, 11.201741218566895]\n"}
+,{"stream_name":"stdout","time":3294.580459101,"data":"[ 3285.9s] conv-41 text ok 185.92 [12.65735149383545, 12.655103206634521]\n"}
+,{"stream_name":"stdout","time":3297.92418841,"data":"[ 3289.2s] conv-41 fresh ok 3.0 [11.1825590133667, 11.181994915008545]\n"}
+,{"stream_name":"stdout","time":3303.657418574,"data":"[ 3294.9s] conv-41 native ok 5.42 [11.2020902633667, 11.201526165008545]\n"}
+,{"stream_name":"stdout","time":3492.486339389,"data":"[ 3483.8s] conv-41 text ok 188.44 [12.657529354095459, 12.655281066894531]\n"}
+,{"stream_name":"stdout","time":3509.143325171,"data":"[ 3500.4s] conv-41 fresh ok 16.28 [11.182673454284668, 11.182101726531982]\n"}
+,{"stream_name":"stdout","time":3521.548742664,"data":"[ 3512.8s] conv-41 native ok 12.1 [11.202204704284668, 11.201632976531982]\n"}
+,{"stream_name":"stdout","time":3720.278987347,"data":"[ 3711.6s] conv-41 text ok 198.34 [12.659008979797363, 12.656760692596436]\n"}
+,{"stream_name":"stdout","time":3729.354970113,"data":"[ 3720.6s] conv-41 fresh ok 8.73 [11.183135509490967, 11.182533264160156]\n"}
+,{"stream_name":"stdout","time":3733.214505894,"data":"[ 3724.5s] conv-41 native ok 3.56 [11.202666759490967, 11.202064514160156]\n"}
+,{"stream_name":"stdout","time":3917.922391609,"data":"[ 3909.2s] conv-41 text ok 184.27 [12.657233238220215, 12.654984951019287]\n"}
+,{"stream_name":"stdout","time":4030.508131017,"data":"[ 4021.8s] conv-42 fresh ok 11.07 [11.182162761688232, 11.181670188903809]\n"}
+,{"stream_name":"stdout","time":4035.231733607,"data":"[ 4026.5s] conv-42 native ok 4.43 [11.201694011688232, 11.201201438903809]\n"}
+,{"stream_name":"stdout","time":4199.2723354,"data":"[ 4190.6s] conv-42 text ok 163.65 [12.465710163116455, 12.463632106781006]\n"}
+,{"stream_name":"stdout","time":4203.191931759,"data":"[ 4194.5s] conv-42 fresh ok 3.57 [11.182797908782959, 11.182263374328613]\n"}
+,{"stream_name":"stdout","time":4210.205421882,"data":"[ 4201.5s] conv-42 native ok 6.72 [11.202329158782959, 11.201794624328613]\n"}
+,{"stream_name":"stdout","time":4370.110154664,"data":"[ 4361.4s] conv-42 text ok 159.49 [12.465769290924072, 12.463691234588623]\n"}
+,{"stream_name":"stdout","time":4373.456443231,"data":"[ 4364.7s] conv-42 fresh ok 3.0 [11.182740688323975, 11.182209968566895]\n"}
+,{"stream_name":"stdout","time":4379.12915389,"data":"[ 4370.4s] conv-42 native ok 5.38 [11.202271938323975, 11.201741218566895]\n"}
+,{"stream_name":"stdout","time":4545.255041463,"data":"[ 4536.5s] conv-42 text ok 165.75 [12.466776847839355, 12.464697360992432]\n"}
+,{"stream_name":"stdout","time":4548.470477598,"data":"[ 4539.8s] conv-42 fresh ok 2.88 [11.182624816894531, 11.182101726531982]\n"}
+,{"stream_name":"stdout","time":4554.954387437,"data":"[ 4546.2s] conv-42 native ok 6.18 [11.202156066894531, 11.201632976531982]\n"}
+,{"stream_name":"stdout","time":4716.031783634,"data":"[ 4707.3s] conv-42 text ok 160.69 [12.465769290924072, 12.463691234588623]\n"}
+,{"stream_name":"stdout","time":4719.177488367,"data":"[ 4710.5s] conv-42 fresh ok 2.81 [11.182219982147217, 11.181723594665527]\n"}
+,{"stream_name":"stdout","time":4726.381299576,"data":"[ 4717.7s] conv-42 native ok 6.92 [11.201751232147217, 11.201254844665527]\n"}
+,{"stream_name":"stdout","time":4890.66608889,"data":"[ 4881.9s] conv-42 text ok 163.91 [12.466361045837402, 12.464282989501953]\n"}
+,{"stream_name":"stdout","time":4894.573886076,"data":"[ 4885.9s] conv-42 fresh ok 3.57 [11.182912349700928, 11.18237018585205]\n"}
+,{"stream_name":"stdout","time":4902.707732638,"data":"[ 4894.0s] conv-42 native ok 7.81 [11.202443599700928, 11.20190143585205]\n"}
+,{"stream_name":"stdout","time":5075.864197533,"data":"[ 5067.1s] conv-42 text ok 172.72 [12.466540336608887, 12.464460849761963]\n"}
+,{"stream_name":"stdout","time":5196.610565642,"data":"[ 5187.9s] conv-43 fresh ok 2.95 [11.182384490966797, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":5201.178209538,"data":"[ 5192.5s] conv-43 native ok 4.26 [11.201915740966797, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":5389.765015464,"data":"[ 5381.0s] conv-43 text ok 188.16 [12.657943725585938, 12.65569543838501]\n"}
+,{"stream_name":"stdout","time":5393.529666839,"data":"[ 5384.8s] conv-43 fresh ok 3.42 [11.182730674743652, 11.182155132293701]\n"}
+,{"stream_name":"stdout","time":5398.106039901,"data":"[ 5389.4s] conv-43 native ok 4.29 [11.202261924743652, 11.201686382293701]\n"}
+,{"stream_name":"stdout","time":5591.042007126,"data":"[ 5582.3s] conv-43 text ok 192.53 [12.659008979797363, 12.656760692596436]\n"}
+,{"stream_name":"stdout","time":5594.632731406,"data":"[ 5585.9s] conv-43 fresh ok 3.22 [11.182846546173096, 11.182263374328613]\n"}
+,{"stream_name":"stdout","time":5599.710825476,"data":"[ 5591.0s] conv-43 native ok 4.75 [11.202377796173096, 11.201794624328613]\n"}
+,{"stream_name":"stdout","time":5801.374627663,"data":"[ 5792.7s] conv-43 text ok 201.25 [12.659008979797363, 12.656760692596436]\n"}
+,{"stream_name":"stdout","time":5818.525901823,"data":"[ 5809.8s] conv-43 fresh ok 16.76 [11.1825590133667, 11.181994915008545]\n"}
+,{"stream_name":"stdout","time":5824.236365996,"data":"[ 5815.5s] conv-43 native ok 5.37 [11.2020902633667, 11.201526165008545]\n"}
+,{"stream_name":"stdout","time":6021.778999247,"data":"[ 6013.1s] conv-43 text ok 197.13 [12.658949851989746, 12.656701564788818]\n"}
+,{"stream_name":"stdout","time":6033.614912537,"data":"[ 6024.9s] conv-43 fresh ok 11.45 [11.182673454284668, 11.182101726531982]\n"}
+,{"stream_name":"stdout","time":6039.0928798,"data":"[ 6030.4s] conv-43 native ok 5.18 [11.202204704284668, 11.201632976531982]\n"}
+,{"stream_name":"stdout","time":6232.792441712,"data":"[ 6224.1s] conv-43 text ok 193.31 [12.658949851989746, 12.656701564788818]\n"}
+,{"stream_name":"stdout","time":6241.127875984,"data":"[ 6232.4s] conv-43 fresh ok 7.98 [11.1825590133667, 11.181994915008545]\n"}
+,{"stream_name":"stdout","time":6247.302878875,"data":"[ 6238.6s] conv-43 native ok 5.86 [11.2020902633667, 11.201526165008545]\n"}
+,{"stream_name":"stdout","time":6437.363910044,"data":"[ 6428.6s] conv-43 text ok 189.62 [12.65829849243164, 12.656050205230713]\n"}
+,{"stream_name":"stdout","time":6549.46517228,"data":"[ 6540.7s] conv-47 fresh ok 2.84 [11.182469367980957, 11.181938648223877]\n"}
+,{"stream_name":"stdout","time":6555.806770329,"data":"[ 6547.1s] conv-47 native ok 6.06 [11.202000617980957, 11.201469898223877]\n"}
+,{"stream_name":"stdout","time":6730.079915643,"data":"[ 6721.4s] conv-47 text ok 173.91 [12.541359424591064, 12.539214611053467]\n"}
+,{"stream_name":"stdout","time":6733.166423522,"data":"[ 6724.5s] conv-47 fresh ok 2.76 [11.182297706604004, 11.18177843093872]\n"}
+,{"stream_name":"stdout","time":6738.315836111,"data":"[ 6729.6s] conv-47 native ok 4.87 [11.201828956604004, 11.20130968093872]\n"}
+,{"stream_name":"stdout","time":6907.839797478,"data":"[ 6899.1s] conv-47 text ok 169.16 [12.54029369354248, 12.538148880004883]\n"}
+,{"stream_name":"stdout","time":6914.522146235,"data":"[ 6905.8s] conv-47 fresh ok 6.35 [11.182586669921875, 11.182048320770264]\n"}
+,{"stream_name":"stdout","time":6918.045378233,"data":"[ 6909.3s] conv-47 native ok 3.24 [11.202117919921875, 11.201579570770264]\n"}
+,{"stream_name":"stdout","time":7090.445537853,"data":"[ 7081.7s] conv-47 text ok 172.03 [12.541240692138672, 12.539095878601074]\n"}
+,{"stream_name":"stdout","time":7093.652111075,"data":"[ 7084.9s] conv-47 fresh ok 2.88 [11.182586669921875, 11.182048320770264]\n"}
+,{"stream_name":"stdout","time":7099.453871723,"data":"[ 7090.7s] conv-47 native ok 5.52 [11.202117919921875, 11.201579570770264]\n"}
+,{"stream_name":"stdout","time":7269.987921763,"data":"[ 7261.3s] conv-47 text ok 170.16 [12.540826320648193, 12.538681507110596]\n"}
+,{"stream_name":"stdout","time":7280.925973485,"data":"[ 7272.2s] conv-47 fresh ok 10.61 [11.18218183517456, 11.181670188903809]\n"}
+,{"stream_name":"stdout","time":7288.627773778,"data":"[ 7279.9s] conv-47 native ok 7.42 [11.20171308517456, 11.201201438903809]\n"}
+,{"stream_name":"stdout","time":7460.250684789,"data":"[ 7451.5s] conv-47 text ok 171.26 [12.540589809417725, 12.538444995880127]\n"}
+,{"stream_name":"stdout","time":7472.14040193,"data":"[ 7463.4s] conv-47 fresh ok 11.56 [11.183048725128174, 11.182479858398438]\n"}
+,{"stream_name":"stdout","time":7478.945665223,"data":"[ 7470.2s] conv-47 native ok 6.53 [11.202579975128174, 11.202011108398438]\n"}
+,{"stream_name":"stdout","time":7663.190986596,"data":"[ 7654.5s] conv-47 text ok 183.87 [12.543787479400635, 12.541641235351562]\n"}
+,{"stream_name":"stdout","time":7771.419585168,"data":"[ 7762.7s] conv-48 fresh ok 2.78 [11.182352066040039, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":7786.097049941,"data":"[ 7777.4s] conv-48 native ok 14.41 [11.201883316040039, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":7960.140214591,"data":"[ 7951.4s] conv-48 text ok 173.68 [12.531821250915527, 12.529685020446777]\n"}
+,{"stream_name":"stdout","time":7963.414545816,"data":"[ 7954.7s] conv-48 fresh ok 2.95 [11.18298864364624, 11.182426452636719]\n"}
+,{"stream_name":"stdout","time":7968.79172729,"data":"[ 7960.1s] conv-48 native ok 5.1 [11.20251989364624, 11.201957702636719]\n"}
+,{"stream_name":"stdout","time":8141.161997105,"data":"[ 8132.4s] conv-48 text ok 172.0 [12.531999111175537, 12.529862880706787]\n"}
+,{"stream_name":"stdout","time":8148.638806189,"data":"[ 8139.9s] conv-48 fresh ok 7.15 [11.182814121246338, 11.182263374328613]\n"}
+,{"stream_name":"stdout","time":8151.52676686,"data":"[ 8142.8s] conv-48 native ok 2.61 [11.202345371246338, 11.201794624328613]\n"}
+,{"stream_name":"stdout","time":8317.105713572,"data":"[ 8308.4s] conv-48 text ok 165.18 [12.530577182769775, 12.5284423828125]\n"}
+,{"stream_name":"stdout","time":8320.212108341,"data":"[ 8311.5s] conv-48 fresh ok 2.78 [11.182583808898926, 11.182048320770264]\n"}
+,{"stream_name":"stdout","time":8325.229076885,"data":"[ 8316.5s] conv-48 native ok 4.74 [11.202115058898926, 11.201579570770264]\n"}
+,{"stream_name":"stdout","time":8493.864128819,"data":"[ 8485.1s] conv-48 text ok 168.27 [12.531052112579346, 12.528915882110596]\n"}
+,{"stream_name":"stdout","time":8496.981379851,"data":"[ 8488.3s] conv-48 fresh ok 2.79 [11.182466506958008, 11.181938648223877]\n"}
+,{"stream_name":"stdout","time":8502.651092166,"data":"[ 8493.9s] conv-48 native ok 5.39 [11.201997756958008, 11.201469898223877]\n"}
+,{"stream_name":"stdout","time":8668.062791959,"data":"[ 8659.3s] conv-48 text ok 165.01 [12.530221939086914, 12.528087139129639]\n"}
+,{"stream_name":"stdout","time":8672.130355576,"data":"[ 8663.4s] conv-48 fresh ok 3.74 [11.182466506958008, 11.181938648223877]\n"}
+,{"stream_name":"stdout","time":8676.600568628,"data":"[ 8667.9s] conv-48 native ok 4.19 [11.201997756958008, 11.201469898223877]\n"}
+,{"stream_name":"stdout","time":8841.957029885,"data":"[ 8833.2s] conv-48 text ok 164.95 [12.530399322509766, 12.52826452255249]\n"}
+,{"stream_name":"stdout","time":8930.515292292,"data":"[ 8921.8s] conv-49 fresh ok 2.87 [11.18251895904541, 11.182048320770264]\n"}
+,{"stream_name":"stdout","time":8934.520096232,"data":"[ 8925.8s] conv-49 native ok 3.74 [11.20205020904541, 11.201579570770264]\n"}
+,{"stream_name":"stdout","time":9067.232605857,"data":"[ 9058.5s] conv-49 text ok 132.33 [12.270280838012695, 12.268373012542725]\n"}
+,{"stream_name":"stdout","time":9070.401670551,"data":"[ 9061.7s] conv-49 fresh ok 2.85 [11.182287216186523, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":9080.386197674,"data":"[ 9071.7s] conv-49 native ok 9.7 [11.201818466186523, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":9222.546146543,"data":"[ 9213.8s] conv-49 text ok 141.79 [12.271464347839355, 12.269556522369385]\n"}
+,{"stream_name":"stdout","time":9225.854655668,"data":"[ 9217.1s] conv-49 fresh ok 2.98 [11.182863712310791, 11.18237018585205]\n"}
+,{"stream_name":"stdout","time":9230.336950353,"data":"[ 9221.6s] conv-49 native ok 4.2 [11.202394962310791, 11.20190143585205]\n"}
+,{"stream_name":"stdout","time":9366.390698955,"data":"[ 9357.7s] conv-49 text ok 135.65 [12.270694732666016, 12.268786907196045]\n"}
+,{"stream_name":"stdout","time":9369.666875379,"data":"[ 9361.0s] conv-49 fresh ok 2.95 [11.18251895904541, 11.182048320770264]\n"}
+,{"stream_name":"stdout","time":9378.094340967,"data":"[ 9369.4s] conv-49 native ok 8.14 [11.20205020904541, 11.201579570770264]\n"}
+,{"stream_name":"stdout","time":9516.915448284,"data":"[ 9508.2s] conv-49 text ok 138.44 [12.271168231964111, 12.26926040649414]\n"}
+,{"stream_name":"stdout","time":9519.969179666,"data":"[ 9511.3s] conv-49 fresh ok 2.72 [11.182287216186523, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":9524.647602412,"data":"[ 9515.9s] conv-49 native ok 4.39 [11.201818466186523, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":9661.98779689,"data":"[ 9653.3s] conv-49 text ok 136.9 [12.270339965820312, 12.268432140350342]\n"}
+,{"stream_name":"stdout","time":9673.960403921,"data":"[ 9665.2s] conv-49 fresh ok 11.64 [11.182576179504395, 11.182101726531982]\n"}
+,{"stream_name":"stdout","time":9679.585859011,"data":"[ 9670.9s] conv-49 native ok 5.33 [11.202107429504395, 11.201632976531982]\n"}
+,{"stream_name":"stdout","time":9815.874322029,"data":"[ 9807.2s] conv-49 text ok 135.9 [12.270576477050781, 12.26866865158081]\n"}
+,{"stream_name":"stdout","time":9926.293399488,"data":"[ 9917.6s] conv-50 fresh ok 2.79 [11.182302474975586, 11.18177843093872]\n"}
+,{"stream_name":"stdout","time":9930.80350912,"data":"[ 9922.1s] conv-50 native ok 4.22 [11.201833724975586, 11.20130968093872]\n"}
+,{"stream_name":"stdout","time":10100.085844706,"data":"[10091.4s] conv-50 text ok 168.9 [12.55877685546875, 12.556615352630615]\n"}
+,{"stream_name":"stdout","time":10103.252160059,"data":"[10094.5s] conv-50 fresh ok 2.83 [11.182416915893555, 11.181885242462158]\n"}
+,{"stream_name":"stdout","time":10106.984598599,"data":"[10098.3s] conv-50 native ok 3.45 [11.201948165893555, 11.201416492462158]\n"}
+,{"stream_name":"stdout","time":10273.60516268,"data":"[10264.9s] conv-50 text ok 166.24 [12.558540344238281, 12.556378841400146]\n"}
+,{"stream_name":"stdout","time":10276.789830092,"data":"[10268.1s] conv-50 fresh ok 2.85 [11.182705879211426, 11.182155132293701]\n"}
+,{"stream_name":"stdout","time":10288.325455026,"data":"[10279.6s] conv-50 native ok 11.26 [11.202237129211426, 11.201686382293701]\n"}
+,{"stream_name":"stdout","time":10460.142568072,"data":"[10451.4s] conv-50 text ok 171.44 [12.559782981872559, 12.557621479034424]\n"}
+,{"stream_name":"stdout","time":10463.312247325,"data":"[10454.6s] conv-50 fresh ok 2.83 [11.182416915893555, 11.181885242462158]\n"}
+,{"stream_name":"stdout","time":10471.246665037,"data":"[10462.5s] conv-50 native ok 7.65 [11.201948165893555, 11.201416492462158]\n"}
+,{"stream_name":"stdout","time":10648.838807163,"data":"[10640.1s] conv-50 text ok 177.22 [12.560611724853516, 12.55845022201538]\n"}
+,{"stream_name":"stdout","time":10651.976695726,"data":"[10643.3s] conv-50 fresh ok 2.77 [11.18235969543457, 11.18183183670044]\n"}
+,{"stream_name":"stdout","time":10665.329745465,"data":"[10656.6s] conv-50 native ok 13.07 [11.20189094543457, 11.20136308670044]\n"}
+,{"stream_name":"stdout","time":10850.775091263,"data":"[10842.1s] conv-50 text ok 185.07 [12.561915397644043, 12.559752464294434]\n"}
+,{"stream_name":"stdout","time":10854.016120319,"data":"[10845.3s] conv-50 fresh ok 2.91 [11.182416915893555, 11.181885242462158]\n"}
+,{"stream_name":"stdout","time":10860.843677261,"data":"[10852.1s] conv-50 native ok 6.54 [11.201948165893555, 11.201416492462158]\n"}
+,{"stream_name":"stdout","time":11033.901917754,"data":"[11025.2s] conv-50 text ok 172.67 [12.55954647064209, 12.557384967803955]\n"}
+,{"stream_name":"stdout","time":11034.179223635,"data":"[11025.5s] formal batch recorded 162 complete True\n"}
+,{"stream_name":"stderr","time":11039.973829994,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11039.973859585,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11040.19588232,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11040.195927481,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11040.962869959,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":11041.060036194,"data":"[NbConvertApp] Writing 77927 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":11043.654684041,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11044.553575021,"data":"[NbConvertApp] Writing 464972 bytes to __results__.html\n"}
+]

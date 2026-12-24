@@ -7,6 +7,7 @@
 | Experiment | Model | Status | Report | Notebook | Completed run |
 | --- | --- | --- | --- | --- | --- |
 | Q1-exp-1 | MemT-1.0-Nano | Exploratory; in review | [Report](exp-1/report.md) | [Kaggle notebook](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01) | [Version 1](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-full-01?scriptVersionId=377081431), public |
+| Q1-exp-1 · Run 2 | MemT-1.0-Nano | Exploratory; exact public replication verified | [Report](exp-1/run-2/report.md) | [Runnable public replay source](exp-1/run-2/public-replay/experiment.ipynb) | [Public replay V1](https://www.kaggle.com/code/takiwang/nmms-q1-memt-recall-cross-dialogue-rerun?scriptVersionId=387274243), 162/162 hashes and scores match original |
 | Q1-exp-2 | MemOnce | Exploratory; V3 completed and verified | [Report](exp-2/report.md) | [Runnable source](exp-2/experiment.ipynb) | [Kaggle, Version 3](https://www.kaggle.com/code/takiwang/nmms-q1-memonce-recall-conv44?scriptVersionId=381572820), public |
 
 ## Supplementary audit (outside Q1 protocol)
