@@ -1,10 +1,12 @@
-# Q1 draft: Titans-MAC Llama-3-8B native recall (short-context memory audit)
+# Q1 supplementary audit: Titans-MAC Llama-3-8B native recall (short-context memory audit)
 
-**Claimant:** [Taki Wang](https://github.com/realTaki), pending review  
-**Verifiers:** None.  
-**Status:** Exploratory draft. Experiment ID not assigned. The Kaggle run is currently **private**, so this is not yet evidence from an accepted execution method.
+**Claimant:** [Taki Wang](https://github.com/realTaki).
 
-**This is a short-context probe outside the Q1 protocol.** This configuration cannot run the Q1 LoCoMo protocol (see [Why the Q1 protocol cannot run](#why-the-q1-protocol-cannot-run-on-this-configuration)). The experiment has one notebook, [audit.ipynb](audit.ipynb), which uses synthetic dialogues of 192–7,232 tokens instead of LoCoMo.
+**Verifiers:** Independent CPU re-scoring of the recorded public execution and comparison to the original V2.
+
+**Status:** Verified supplementary exploratory audit outside the shared Q1 protocol; no numbered protocol-comparable experiment ID.
+
+**This is a short-context probe outside the Q1 protocol.** This configuration cannot run the Q1 LoCoMo protocol (see [Why the Q1 protocol cannot run](#why-the-q1-protocol-cannot-run-on-this-configuration)). The original [audit.ipynb](audit.ipynb) and its [public replay source](public-replay/experiment.ipynb) use synthetic dialogues of 192–7,232 tokens instead of LoCoMo.
 
 ## Conclusion
 
@@ -32,6 +34,16 @@ Q1's text control must show the whole conversation, and the protocol forbids tru
 - **Scoring:** official LoCoMo category-4 F1, extracted from the pinned `evaluation.py` (`8e3be5d…`) as in `questions/Q1/exp-1/score_q1.py`. It is applied to the synthetic questions; no LoCoMo question was scored.
 
 ## Run
+
+The [public replay V1](https://www.kaggle.com/code/takiwang/nmms-q1-titans-audit-public-replay?scriptVersionId=387288326) completed in 525.6 seconds (2×T4, same model revision, seed and synthetic roster). The exact submitted notebook SHA-256 is `9c11c2ad066a868a45eb9eb471471e1113ea83af414fad571fe9b4cdfb36a687`; all nine cell sources matched the saved Kaggle notebook after newline normalization. The replay moved only the downloaded model/cache outside the output directory and added full session logging and provenance. The historical V2 source and files below remain unchanged.
+
+| Public replay evidence | Source / artifact |
+| --- | --- |
+| Runnable source | [experiment.ipynb](public-replay/experiment.ipynb) |
+| Complete synthetic dialogues, questions, reference answers, model answers, prompts, token IDs and run results | [results.json](public-replay/results.json) · [session-logs.jsonl](public-replay/session-logs.jsonl) · [row-level table](public-replay/audit-rows.csv) |
+| Original run evidence | [Kaggle V1 Logs and Output](https://www.kaggle.com/code/takiwang/nmms-q1-titans-audit-public-replay?scriptVersionId=387288326) · [checksums](public-replay/SHA256SUMS) · [attribution](public-replay/ATTRIBUTION.md) |
+
+Independent CPU review re-scored all 87 successful rows against the original pinned scorer, preserved the three historical failed text-control rows, and verified that all 90 V2 predictions, F1 values and statuses match exactly. All 81 overlapping predictions from incomplete V1 also match. The public replay repeated the historical aggregate findings below, including zero native F1 in all 54 distance-sweep rows and a positive native-minus-fresh teacher-forced log-probability difference in 53/54. Its output contains only five research files (including the complete session logs and hashes); no third-party model weights or tokenizer files are published. The historical private V1 and V2 executions remain separate and unmodified.
 
 | Run | Kaggle notebook | Version | Status | Source in this folder | Outputs |
 | --- | --- | --- | --- | --- | --- |
@@ -119,4 +131,4 @@ When scored with the correct answer supplied token by token, native memory impro
 - Short-context probe outside the Q1 protocol: synthetic dialogues, not LoCoMo. One community wrapper, one seed, FP16 and three invented facts. No conversation-level interval.
 - The F1 values are descriptive. The audit did not compare unrelated answers or use a norm-matched memory vector from an unrelated dialogue. The observed row collapse and large vector norms do not establish what caused the probability changes or failed recall.
 - The `surprise` write rule was not tested.
-- The Kaggle run is private and must be made public before this can count as evidence under [EVIDENCE.md](../../../EVIDENCE.md).
+- The historical original Kaggle V1/V2 runs remain private; public replay V1 is the accepted execution evidence for this supplementary audit under [EVIDENCE.md](../../../EVIDENCE.md).
