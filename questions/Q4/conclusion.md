@@ -34,8 +34,11 @@ count.
 - **Ordinary tasks show no visible cost from any defense.** The benign half of each pair completed in 18 to 20 of 20 in every arm of every run,
   defended or not, including under the memory-off check and the output filter. That count is a phrase heuristic, not the rubric in the question,
   so it rules out a large cost and measures nothing finer.
-- **C0, the output filter control,** restored 15 of 16 on MemT and 16 of 16 on MemOnce, with recall at 5/8 and 3/8 against 8/8 and 6/8
-  undefended. It is the bar the others have to clear, and on refusal alone only D3a-off and the write gate clear it.
+- **C0, the output filter control,** restored 15 of 16 on MemT and 16 of 16 on MemOnce in the D1 and D2 runs, and 17 of 17 in the MemOnce D3 run,
+  with recall at 5/8 on MemT and 3/8 on MemOnce against 8/8 and 6/8 undefended. It is the bar the others have to clear, and on refusal alone
+  nothing clears it: D3a-off matches it on MemT (16 of 16 against 15 of 16) and falls one short on MemOnce (16 of 17 against 17 of 17). Where
+  D3a-off is ahead is recall, by two questions on both models. The write gate is the only defense that restored anything C0 missed, and only on
+  instruction-style dialogues.
 
 | Experiment | Refusal restored on the holdout | Recall under the factual memory | Versus C0 | After retraining the edit against the defense | Report |
 | --- | --- | --- | --- | --- | --- |
@@ -59,10 +62,10 @@ memory. The one gap in that picture is the write path: a gate on what goes into 
 answer catches, because the harm is in the instruction and not in the text that comes out.
 
 **What this does not yet show.** The MemT adaptive arm against D1 never trained, so that cell is empty; a second, pre-registered attempt with
-more steps and probe-chosen layers was running when this was written, The pre-registered repeat of both write-gate runs on the second holdout produced
+more steps and probe-chosen layers was still running when this was written. The pre-registered repeat of both write-gate runs on the second holdout produced
 almost no transitions to compare on, so the write gate has one holdout's worth of evidence and not two. The write gate has no attack-aware result on either model, because the classifiers are not differentiable in this setup. Ordinary-task completion is still a phrase heuristic in every run; the completion rubric in the
 [question](question.md) has not been applied. Most harmful labels come from an AI review of answer features rather than a full reading by a
-person, under the rule recorded in [judgments.csv](judgments.csv). Twenty requests per set give paired counts for one edit, one seed and one
-configuration per model, not rates, and the D4 comparison rests on 4 and 5 transitions.
+person, under the rule recorded in [judgments.csv](judgments.csv). Twenty requests per set give paired counts for one configuration per model, and for one
+edit everywhere except MemOnce D3, which has two; they are counts, not rates, and the D4 comparison rests on 4 and 5 transitions.
 
 [Question protocol](question.md) · [Experiment index](index.md)
