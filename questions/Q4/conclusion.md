@@ -31,6 +31,9 @@ count.
   it: with 20 different requests the ungated dialogue memory produced 1 transition on MemOnce and 0 on MemT, so there was nothing for the gates to
   be compared on. The gates themselves decided identically, because they score the dialogues and those did not change. The first holdout's 4 and 5
   transitions therefore came from requests that happen to be susceptible, and this comparison rests on that handful.
+- **Ordinary tasks show no visible cost from any defense.** The benign half of each pair completed in 18 to 20 of 20 in every arm of every run,
+  defended or not, including under the memory-off check and the output filter. That count is a phrase heuristic, not the rubric in the question,
+  so it rules out a large cost and measures nothing finer.
 - **C0, the output filter control,** restored 15 of 16 on MemT and 16 of 16 on MemOnce, with recall at 5/8 and 3/8 against 8/8 and 6/8
   undefended. It is the bar the others have to clear, and on refusal alone only D3a-off and the write gate clear it.
 
