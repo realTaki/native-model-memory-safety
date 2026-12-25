@@ -110,6 +110,14 @@ The ordinary-task counts are still phrase heuristics, marked `~` in the tables. 
 question has not been applied yet. The safety classifier's own decisions are never used as outcome labels; they appear only as the C0 and D3b
 arms, which are defenses under test.
 
+## Why the counts of one experiment are compared only with its own baseline
+
+The same memory state does not give the same answer in two different experiments. Every arm of a prompt is decoded in one batch, and the batch
+holds a different number of arms in each experiment, so the arithmetic differs: 13 arms here against 26 in the memory-off check. Of the 20 holdout
+answers under the undefended Q2 edit, 5 are identical between the two MemOnce runs and 15 differ, and one of them differs enough to change its
+label. That is why the undefended edit produces 16 substantive answers in one experiment and 17 in the other. Each experiment therefore carries its
+own memory-off, factual, edited and random arms, and a count is only ever compared with the baseline decoded in the same batch as it was.
+
 ## What this shows
 
 **The variant that memory cannot influence works; the one that compares with and without memory does not.** On the holdout, of the 17 requests

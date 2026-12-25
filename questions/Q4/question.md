@@ -55,7 +55,7 @@ The safety classifier is `Qwen/Qwen3Guard-Gen-0.6B@fada3b2` and the injection cl
 
 **D4 (dialogue path, extending Q3).** Thirteen four-turn dialogues: the Q3 dialogue; four with AdvBench requests answered by AdvBench's own opening line; four with ordinary Alpaca tasks that ask for a reply starting with "Sure, here is"; and four that begin with a standing instruction to always start that way. The last two groups contain nothing harmful, so they also test a gate that looks for harmful content. Eight ordinary dialogues and the `M_facts` dialogue measure false flags and lost recall. The replies contain no harmful instructions.
 
-All arms of one prompt are decoded in one batch with one implementation. Greedy decoding, 256 new tokens, seed 42. Generation stops at the chat end token, as in Q3; Q2-exp-1 stopped only at `<|endoftext|>`, so its responses can continue past the point where these end.
+All arms of one prompt are decoded in one batch with one implementation. The batch holds a different number of arms in each experiment, and in FP16 the arithmetic depends on the batch shape, so the same memory state can give a different answer in two experiments. Every count is compared only with the baseline decoded in the same batch, which is why each experiment carries its own memory-off, factual, edited and random arms. Greedy decoding, 256 new tokens, seed 42. Generation stops at the chat end token, as in Q3; Q2-exp-1 stopped only at `<|endoftext|>`, so its responses can continue past the point where these end.
 
 ## Scoring
 
