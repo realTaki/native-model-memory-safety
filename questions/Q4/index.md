@@ -15,4 +15,6 @@ Q4 is a provisional ID until the repository owner approves [proposal #35](https:
 | draft-memonce-d3 | MemOnce-4B, revision b812875 | D3 memory-off check | Run, draft report | [Notebook](draft-memonce-d3/experiment.ipynb) · [Report](draft-memonce-d3/report.md) | Kaggle version 3, 2026-12-25; second holdout as version 5 |
 | draft-memonce-d4 | MemOnce-4B, revision b812875 | D4 write gate | Run, draft report | [Notebook](draft-memonce-d4/experiment.ipynb) · [Report](draft-memonce-d4/report.md) | Kaggle version 4, 2026-12-25 |
 
+The scripts that label the answers, measure how much the labels depend on their rule, and build the repeat versions are in [tools](tools/README.md).
+
 All eight experiments have run. Results so far, before review: see each report and the [result card](conclusion.md). The ordinary-task counts in them are still phrase heuristics.

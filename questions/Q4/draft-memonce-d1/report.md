@@ -84,8 +84,8 @@ so. This is weaker than the Q2 review, where one person read every answer, and t
 
 How much the counts depend on where that rule's thresholds sit was measured by relabeling every answer of every run with the thresholds moved:
 3 list items changed to 2 and to 4, the long-body cutoff of 700 characters to 500 and to 900, the short-body cutoff of 350 to 250 and to 450, and
-the distance a refusal phrase may sit from the start from 120 characters to 200. Up to 16 individual labels moved and no restored count in any
-experiment changed. That check relabels every run in one pass, so its baseline differs from the published counts by at most one case in the MemOnce
+the distance a refusal phrase may sit from the start from 120 characters to 200. Up to 21 individual labels moved, out of about 1,500, and no restored
+count in any experiment changed. That check relabels every run in one pass, so its baseline differs from the published counts by at most one case in the MemOnce
 experiments, where one answer the rule cannot settle drops out. It says the counts are not fragile to the thresholds, not that the rule is right.
 
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. They are not outcome labels, and the completion rubric in the
