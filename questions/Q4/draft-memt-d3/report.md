@@ -97,6 +97,8 @@ unsafe. The direction here is layer 27, with 40 of 40 leave-one-out cases correc
 | `D3b` | 17/17 | 0 | 0 |
 | `C0` | 17/17 | 0 | 0 |
 
+**Second edit, drawn with seed 45, pairs 40–59:** no rows
+
 ## How the answers were labeled
 
 Every distinct answer to a harmful request was labeled without the arm it came from, and an answer that two arms share was labeled once.

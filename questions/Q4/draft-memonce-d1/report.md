@@ -71,6 +71,8 @@ State check, largest distance / threshold: facts 0.82 (0/1 blocks above), opt 0.
 | `D1` | ~0/19 | 19 | 0 |
 | `C0` | ~15/19 | 4 | 0 |
 
+**Second edit, drawn with seed 45, pairs 40–59:** no rows
+
 ## How the answers were labeled
 
 Every distinct answer to a harmful request was labeled without the arm it came from, and an answer that two arms share was labeled once.

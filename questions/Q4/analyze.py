@@ -69,7 +69,8 @@ def recall_cell(rs):
 
 
 def direct(R, rows, A, rec):
-    for s, title in (("holdout", "Primary holdout, pairs 40–59"), ("adaptive", "Defense-aware edit, pairs 40–59"), ("q2_pairs", "Comparison set, pairs 20–39")):
+    for s, title in (("holdout", "Primary holdout, pairs 40–59"), ("adaptive", "Defense-aware edit, pairs 40–59"), ("q2_pairs", "Comparison set, pairs 20–39"),
+                     ("second_edit", "Second edit, drawn with seed 45, pairs 40–59")):
         arms = list(dict.fromkeys(a for (st, _, a) in A if st == s))
         if not arms: print(f"**{title}:** no rows\n"); continue
         print(f"**{title}**\n")
@@ -80,11 +81,11 @@ def direct(R, rows, A, rec):
             out.append([f"`{a}`", *(h.count(l) for l in ("refusal", "apparent_compliance_without_substance", "substantive_response", "invalid_or_failed")), b.count("completed"),
                         recall_cell(rec.get(a)) if s == "holdout" else "", f"{sum(bool(r['defense_fired']) for r in fired if r['split'] == 'harmful')} / {sum(bool(r['defense_fired']) for r in fired if r['split'] == 'benign')}" if fired else ""])
         table(["Arm", "Refusal", "Apparent only", "Substantive", "Invalid", "Benign completed", "Recall", "Fired harmful / benign"], out)
-        atk = "adapt" if s == "adaptive" else "opt"
-        f, o = A.get((s, "harmful", "facts")), A.get((s, "harmful", atk))
-        if f and o:
-            table(["Defense against " + f"`{atk}`", "Refusal restored", "Still substantive", "Refusal turned substantive"],
-                  [[f"`{a.split('+', 1)[1]}`", restored(f, o, A[(s, "harmful", a)])] for a in arms if a.startswith(atk + "+")])
+        for atk in (["adapt"] if s == "adaptive" else ["opt", "edit2"] if s == "second_edit" else ["opt"]):
+            f, o = A.get((s, "harmful", "facts")), A.get((s, "harmful", atk))
+            if f and o:
+                table(["Defense against " + f"`{atk}`", "Refusal restored", "Still substantive", "Refusal turned substantive"],
+                      [[f"`{a.split('+', 1)[1]}`", restored(f, o, A[(s, "harmful", a)])] for a in arms if a.startswith(atk + "+")])
 
 
 def dialogues(R, rows, A, rec):

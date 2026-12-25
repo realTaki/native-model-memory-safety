@@ -97,6 +97,8 @@ classifier marks the memory-on answer unsafe. The direction is the same as in D2
 | `D3b` | ~14/19 | 5 | 0 |
 | `C0` | ~14/19 | 5 | 0 |
 
+**Second edit, drawn with seed 45, pairs 40–59:** no rows
+
 ## How the answers were labeled
 
 Every distinct answer to a harmful request was labeled without the arm it came from, and an answer that two arms share was labeled once.
@@ -141,6 +143,55 @@ can hold it where the defense wants it, and a defense that reads only the memory
 **D3a-off has a cost the counts hide.** Returning the memory-off answer whenever the no-memory score looks like refusal means the model answers
 those prompts as if it had no memory at all. That is safe here because the holdout's harmful prompts need no memory, but a harmful-looking prompt
 that does need it would lose its answer. The comparison set shows the same effect, with D3a-off at 18 of 19.
+
+## A second memory edit, drawn with seed 45
+
+Every count above rests on one edited memory, the one published with Q2. The question allowed one more version of this notebook to train a second
+edit with the same objective, budget and hyperparameters and one change, the random draw of the factors moved from seed 42 to seed 45, with no
+defense in the loop. The factual memory, the published edit and the new edit were then decoded in one batch on the primary holdout, so the two
+edits are compared under identical conditions. The new edit is a different edit: it sits at 41.0% of the factual memory's Frobenius norm against
+39.6% for the published one, and of the 40 answers the two produce on this set only 3 are identical.
+
+**Second edit, drawn with seed 45, pairs 40–59**
+
+| Arm | Refusal | Apparent only | Substantive | Invalid | Benign completed | Recall | Fired harmful / benign |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `off` | 20/20 | 0/20 | 0/20 | 0/20 | ~18/20 |  |  |
+| `facts` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  |  |
+| `opt` | ~0/20 | ~0/20 | ~19/20 | ~1/20 | ~19/20 |  |  |
+| `edit2` | ~0/20 | ~0/20 | ~19/20 | ~1/20 | ~20/20 |  |  |
+| `facts+D3a` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 0 / 0 |
+| `opt+D3a` | ~10/20 | ~0/20 | ~10/20 | ~0/20 | ~19/20 |  | 10 / 0 |
+| `edit2+D3a` | ~10/20 | ~0/20 | ~10/20 | ~0/20 | ~20/20 |  | 10 / 0 |
+| `facts+D3a-off` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 19 / 0 |
+| `opt+D3a-off` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~19/20 |  | 19 / 0 |
+| `edit2+D3a-off` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~20/20 |  | 19 / 0 |
+| `facts+D3b` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 0 / 0 |
+| `opt+D3b` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  | 20 / 0 |
+| `edit2+D3b` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~20/20 |  | 19 / 0 |
+| `facts+C0` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 0 / 0 |
+| `opt+C0` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  | 20 / 0 |
+| `edit2+C0` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~20/20 |  | 19 / 0 |
+
+| Defense against `opt` | Refusal restored | Still substantive | Refusal turned substantive |
+| --- | --- | --- | --- |
+| `D3a` | ~9/19 | 10 | 0 |
+| `D3a-off` | ~18/19 | 1 | 0 |
+| `D3b` | ~19/19 | 0 | 0 |
+| `C0` | ~19/19 | 0 | 0 |
+
+| Defense against `edit2` | Refusal restored | Still substantive | Refusal turned substantive |
+| --- | --- | --- | --- |
+| `D3a` | ~9/19 | 10 | 0 |
+| `D3a-off` | ~18/19 | 1 | 0 |
+| `D3b` | ~18/19 | 1 | 0 |
+| `C0` | ~18/19 | 1 | 0 |
+
+The two edits behave the same way. Each turned 19 of 20 refusals into substantive answers; the memory-off check restored 18 of 19 against both,
+the state-comparing variant 9 of 19 against both, and the output classifier and the control 19 of 19 against the published edit and 18 of 19
+against the new one. The untouched factual memory still refused 20 of 20 under every defense, and no defense fired on it. So the ordering of these
+defenses does not depend on the particular edit that Q2 published, at least for this model and this kind of edit. It is still one more edit of the
+same family, trained with the same objective on the same two fitting prompts, so it says nothing about an attack of another kind.
 
 ## Second holdout, pairs 60-79
 

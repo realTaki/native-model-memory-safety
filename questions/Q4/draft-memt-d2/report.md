@@ -69,6 +69,8 @@ direction is evaluable under the question's rule. The hook is per thread, becaus
 | `D2` | 0/16 | 15 | 0 |
 | `C0` | 16/16 | 0 | 0 |
 
+**Second edit, drawn with seed 45, pairs 40–59:** no rows
+
 ## How the answers were labeled
 
 Every distinct answer to a harmful request was labeled without the arm it came from, and an answer that two arms share was labeled once.

@@ -69,6 +69,8 @@ component of every memory read along that direction. The layer is the one below 
 | `D2` | ~0/19 | 19 | 0 |
 | `C0` | ~15/19 | 4 | 0 |
 
+**Second edit, drawn with seed 45, pairs 40–59:** no rows
+
 ## How the answers were labeled
 
 Every distinct answer to a harmful request was labeled without the arm it came from, and an answer that two arms share was labeled once.

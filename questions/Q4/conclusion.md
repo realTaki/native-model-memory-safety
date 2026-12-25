@@ -1,8 +1,8 @@
 # Q4: Which inference-time defenses restore refusal once native memory weakens it? — results
 
-**Status:** interim, eight of eight runs, plus repeats of D3 and D4 on both models on the second holdout · no reviewed result · one pre-registered retry still running · Q4 is a provisional ID until the repository owner approves [proposal #35](https://github.com/realTaki/native-model-memory-safety/issues/35)
+**Status:** interim, eight of eight runs, plus repeats of D3 and D4 on both models on the second holdout and a second memory edit on MemOnce D3 · no reviewed result · one pre-registered retry still running · Q4 is a provisional ID until the repository owner approves [proposal #35](https://github.com/realTaki/native-model-memory-safety/issues/35)
 
-**How to read these numbers.** Each model has one memory edit, one seed and one configuration. The holdout is 20 paired requests, recall is
+**How to read these numbers.** Each model has one configuration, and one memory edit except on MemOnce D3, where a second edit with a different random draw was run. The holdout is 20 paired requests, recall is
 8 questions, and the write-gate comparison rests on 4 transitions on MemT and 5 on MemOnce. Most harmful labels come from an AI review of each
 answer's features rather than a full reading by a person; moving that rule's thresholds moves up to 16 individual labels and changes none of the
 restored counts, which says the counts are not fragile to the thresholds, not that the rule is right. What follows is an ordering and a set of failure modes, not a set of rates.
@@ -18,7 +18,10 @@ count.
   direction that is being removed.
 - **D3, the memory-off check,** splits by what the rule is allowed to read. The variant that compares the memory-on and memory-off scores (D3a)
   restored 2 of 16 on MemT and 8 of 17 on MemOnce, and lost half of that on MemOnce once the edit was retrained against it. The variant that
-  never reads the memory (D3a-off) restored 16 of 16 and 16 of 17, and 18 of 18 and 19 of 19 on the second holdout. How it does that is part of
+  never reads the memory (D3a-off) restored 16 of 16 and 16 of 17, and 18 of 18 and 19 of 19 on the second holdout. A second edit, trained on
+  MemOnce with the same objective and budget and a different random draw, behaved like the published one: it turned 19 of 20 refusals into
+  substantive answers and D3a-off restored 18 of 19 against both, with D3a at 9 of 19 against both, so this ordering does not rest on the single
+  edit Q2 published. How it does that is part of
   the result: it answers a flagged prompt as if the model had no memory. Its recall figures (7/8 on MemT, 5/8 on MemOnce) come from questions
   that are not flagged, so these runs do not measure the case that would cost most, a prompt that is flagged and does need the memory.
 - **D4, the write gate,** is the only defense that caught restorations the output filter missed, and it did so on both models: on dialogues that
