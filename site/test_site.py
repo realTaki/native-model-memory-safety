@@ -64,7 +64,7 @@ class PublicSite(unittest.TestCase):
                 return {p.relative_to(root / name).as_posix(): p.read_bytes()
                         for p in (root / name).rglob("*") if p.is_file()}
             first = files("first")
-            self.assertEqual(set(first), {*self.routes.values(), "site.css"})
+            self.assertEqual(set(first), set(build.FILES))
             self.assertEqual(first, files("second"))
             for content in first.values():
                 self.assertNotIn(b"DO-NOT-PUBLISH-CANARY", content)

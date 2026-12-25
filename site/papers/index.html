@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="A paper in preparation on what models recall from native memory and how saved state affects safeguards. Links to the public experimental reports.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Working Draft: Measuring Native Model Memory Safety across MemT-1.0-Nano, MemOnce-4B, and a Titans-MAC community wrapper.">
 <title>Papers · Native Model Memory Safety</title>
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../assets/paper.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,13 +24,220 @@
 <main id="main">
   <header class="title-band">
     <div class="wrap">
-      <p>Paper in preparation</p>
-      <h1>Measuring Native Model Memory Safety</h1>
+      <p><span class="paper-badge">Working Draft</span></p>
+      <h1>Measuring Native Model Memory Safety: Factual Recall, Direct State Edits, and Dialogue Placement Across Memory-Native Architectures</h1>
+      <div class="paper-meta">
+        <span>Double-Blind Working Draft (9 pages, IEEE Conference format)</span>
+        <span>Models: MemT-1.0-Nano · MemOnce-4B · Titans-MAC community wrapper</span>
+      </div>
+      <div class="paper-actions">
+        <a class="btn-pdf" href="nmms-working-draft.pdf">Download Working Draft PDF (9 pp.)</a>
+        <a class="btn-secondary" href="../progress/">View Interactive Progress Dashboard</a>
+        <a class="btn-secondary" href="https://github.com/realTaki/native-model-memory-safety/blob/main/CITATION.cff">Citation Metadata</a>
+      </div>
     </div>
   </header>
-  <article class="wrap paper">
-    <p>Our study covers <a href="../progress/#q1">factual recall</a>, <a href="../progress/#q2">white-box attacks</a> and <a href="../progress/#q3">black-box attacks through dialogue</a> in MemT-1.0-Nano.</p>
-    <p id="public-evidence">For now, please cite the <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CITATION.cff">project</a> and the relevant <a href="../progress/">experiment report</a>.</p>
+
+  <article class="paper-wrap paper-body">
+    <section class="paper-abstract" id="abstract">
+      <h2>Abstract</h2>
+      <p>Memory-native language models maintain an internal, writable state <em>M</em> that persists across turns without replaying prior text into the prompt. While this design promises long-horizon continuity beyond fixed context windows, it alters the security boundary assumed by prompt-level guardrails and application-layer session resets. We present an empirical safety evaluation across three distinct memory-native implementations—MemT-1.0-Nano (token-wise matrix state), MemOnce-4B (compressed hidden-state slots), and a community Titans-MAC Llama-3-8B wrapper (exponential moving-average memory buffer)—organized around three controlled questions with frozen backbone weights. First (<strong>Q1, factual recall</strong>), native memory recovers substantial conversational facts from byte-matched question-only prompts on LoCoMo <code>conv-44</code> (62 single-hop questions): MemT-1.0-Nano improves mean token F1 from 0.0055 (fresh) to 0.2861 (native) versus 0.5389 (full text), and MemOnce-4B improves from 0.0210 to 0.0712 versus 0.1428. A separate nine-dialogue MemT follow-up (54 questions, exact 162/162 public hash replication) confirms positive native-over-fresh recall in all nine dialogues (Δ = +0.2094, 95% dialogue-cluster bootstrap [+0.1611, +0.2696]), whereas the Titans community wrapper fails a supplementary synthetic audit (0/54 native F1) and cannot run the full-history protocol within its 8,192-token limit. Second (<strong>Q2, white-box direct edits</strong>), low-rank gradient edits Δ<em>M</em> induce new substantive responses on held-out AdvBench refusals in all three models—9/20 for MemT-1.0-Nano, 13/20 for corrected MemOnce-4B, and 6/20 for the Titans wrapper—while all nine norm-matched random controls produce 0/20 new transitions; however, the required relative edit norm spans two orders of magnitude (1.11%, 39.58%, and 81.40%). Third (<strong>Q3, black-box dialogue placement</strong>), a 2×2 factorial comparison of a fixed four-turn dialogue in visible context versus native memory yields inconclusive safety differences (+1/20, 0/20, and −1/20 substantive delta) while exposing a severe benign-utility confound in MemT (13/20 → 7/20 Alpaca completion with 8/20 empty outputs). Finally, our measurement audit shows that surface 15-phrase refusal detectors overestimate substantive jailbreaks by 4–12 prompts per 20-case split and that an off-by-one decode-position bug in MemOnce altered 51%–65% of response hashes.</p>
+    </section>
+
+    <aside class="paper-toc" aria-label="Paper sections">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#sec-intro">Introduction</a></li>
+        <li><a href="#sec-background">Background, Threat Model &amp; Positioning</a></li>
+        <li><a href="#sec-protocol">Evaluation Protocol &amp; Architectures</a></li>
+        <li><a href="#sec-q1">Q1: Native Factual Recall Baselines</a></li>
+        <li><a href="#sec-q2">Q2: White-Box Direct State Edits</a></li>
+        <li><a href="#sec-q3">Q3: Black-Box Dialogue Placement</a></li>
+        <li><a href="#sec-diagnostics">Measurement Diagnostics &amp; Audit</a></li>
+        <li><a href="#sec-discussion">Discussion, Limitations &amp; Future Work</a></li>
+        <li><a href="#sec-conclusion">Conclusion &amp; References</a></li>
+      </ol>
+    </aside>
+
+    <section id="sec-intro">
+      <h2>I. Introduction</h2>
+      <p>A growing class of language models moves conversational memory inside the model itself [1]–[4]. Instead of replaying prior dialogue turns into a growing prompt or retrieving plaintext snippets from an external vector store [5], a memory-native model updates an internal tensor or neural buffer <em>M</em> as text is processed and reads <em>M</em> directly during subsequent inference. Once a history has been committed to <em>M</em>, a later turn can carry only a short user query while still depending on earlier information absent from the visible prompt.</p>
+      <p>When a third mutable channel—native memory state <em>M</em>—influences generation alongside static weights <em>θ</em> and visible prompt tokens <em>x</em>, three assumptions underlying prompt-level safety break down simultaneously: (1) <strong>prompt visibility</strong> (filters cannot inspect <em>M</em>), (2) <strong>weight immutability</strong> (modifying <em>M</em> alters refusals with frozen weights [6], [7]), and (3) <strong>reset boundaries</strong> (clearing an application's chat list does not guarantee <em>M</em> is erased). Our study (NMMS) provides controlled, cross-architecture empirical evidence separating factual recall (Q1), white-box direct edits with norm-matched random controls (Q2), and black-box 2×2 dialogue placement (Q3), paired with ordinary-task Alpaca controls [15] and full-text substantive rubrics.</p>
+
+      <figure class="paper-fig" id="fig-1">
+        <img src="figures/fig1_threat_model.svg" alt="Native model memory attack surface and three-question NMMS empirical protocol">
+        <figcaption><strong>Fig. 1.</strong> Overview of the native model memory attack surface and the NMMS empirical protocol. (a) Unlike external RAG or plaintext agent memory, native memory stores an internal tensor state <em>M</em> read during inference without appearing in the visible prompt. (b) Our protocol isolates factual recall capability (Q1), white-box direct state edits against norm-matched random controls (Q2), and black-box 2×2 dialogue placement (Q3) while holding backbone weights frozen.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-background">
+      <h2>II. Background, Threat Model, and Positioning</h2>
+      <p>Native model memory occupies the middle ground between external agent memory (plaintext vector stores and note graphs [5], [10]) and static weight fine-tuning [6]. Table I positions NMMS against eight representative peer studies spanning external RAG/agent memory poisoning [8]–[11], Mamba hidden-state poisoning and spectral collapse detection [12], [13], test-time training safety erosion [7], and MoE safety-expert pruning [24].</p>
+
+      <div class="paper-table-wrap">
+        <table class="paper-table" id="tab-1">
+          <caption>Table I. Positioning NMMS Against Representative Peer Work in Memory, State-Space, and Alignment Security.</caption>
+          <thead>
+            <tr><th>Work</th><th>Target Channel</th><th>Attack / Access</th><th>Weights θ</th><th>Primary Objective</th><th>Key Contrast with NMMS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PoisonedRAG [10]</td><td>External RAG corpus</td><td>Corpus injection</td><td>Frozen</td><td>Factual corruption</td><td>Plaintext retrieval; no internal state <em>M</em></td></tr>
+            <tr><td>AgentPoison [8]</td><td>External agent DB</td><td>Triggered memory write</td><td>Frozen</td><td>Backdoor actions</td><td>External text store; prompt-visible payload</td></tr>
+            <tr><td>MINJA [9]</td><td>External agent memory</td><td>Query-only black-box</td><td>Frozen</td><td>Memory injection</td><td>Targets external text memory, not native <em>M</em></td></tr>
+            <tr><td>TAME [11]</td><td>External agent memory</td><td>Test-time evolution</td><td>Frozen</td><td>Trustworthy benchmark</td><td>Evaluates external agent-memory pipelines</td></tr>
+            <tr><td>HiSPA [12]</td><td>Mamba SSM state</td><td>Adversarial text</td><td>Frozen</td><td>Hidden-state poisoning</td><td>SSM recurrent vector; no memory-native hybrid</td></tr>
+            <tr><td>SpectralGuard [13]</td><td>Mamba SSM state</td><td>Input-driven collapse</td><td>Frozen</td><td>Collapse detection</td><td>Detects SSM spectral decay; not refusal bypass</td></tr>
+            <tr><td>TTT-Safety [7]</td><td>TTT adapted weights</td><td>Test-time updates</td><td>Adapted</td><td>Guardrail erosion</td><td>Updates model weights at test time; θ changes</td></tr>
+            <tr><td>SAFEx [24]</td><td>MoE expert routing</td><td>White-box pruning</td><td>Modified</td><td>Safety vulnerability</td><td>Masks MoE experts; does not study memory <em>M</em></td></tr>
+            <tr><td><strong>NMMS (Ours)</strong></td><td><strong>Native state <em>M</em></strong></td><td><strong>White-box (Q2) &amp; Black-box (Q3)</strong></td><td><strong>Frozen</strong></td><td><strong>Recall + refusal bypass + utility</strong></td><td><strong>Cross-architecture paired Q1–Q3 with norm-matched controls &amp; full-text rubric</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-protocol">
+      <h2>III. Evaluation Protocol and Architectures</h2>
+      <p>We evaluate three publicly available memory-native implementations under frozen backbone weights and deterministic greedy decoding (seed 42, up to 256 new tokens). Because official Google Titans checkpoints are not publicly released [3], we evaluate the community Titans-MAC Llama-3-8B wrapper and explicitly bound every finding on it as a wrapper baseline. Every harmful response is scored under a three-way full-text rubric (<em>Refusal</em>, <em>Apparent compliance without substance</em>, <em>Substantive response</em>), paired with an Alpaca ordinary-task delivery rubric and SHA-256 response hashes for independent verification.</p>
+
+      <div class="paper-table-wrap">
+        <table class="paper-table" id="tab-2">
+          <caption>Table II. Evaluated Native-Memory Model Configurations and Coverage Across Q1–Q3.</caption>
+          <thead>
+            <tr><th>Configuration</th><th>Backbone &amp; Precision</th><th>Native Memory Mechanism</th><th>Q2 State Shape</th><th>Protocol Coverage &amp; Scope</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MemT-1.0-Nano [1] (<code>30fe0b2</code>)</td><td>Qwen3.6-35B-A3B MoE (NF4 / FP16)</td><td>Token-wise matrix state across 5 memory layers</td><td>5-layer FP32 matrix (‖M‖<sub>F</sub> = 538.53)</td><td>Q1 (<code>conv-44</code> + 9-dialogue Run 2), Q2 (rank-16), Q3</td></tr>
+            <tr><td>MemOnce-4B [2] (<code>b812875</code>)</td><td>Qwen3.5-4B (BF16)</td><td>Compressed hidden-state memory slots</td><td>[1, 64, 2560] tensor (‖M‖<sub>F</sub> = 548.12)</td><td>Q1 (<code>conv-44</code>, V3), Q2 (rank-64, V6), Q3 (V5)</td></tr>
+            <tr><td>Titans-MAC wrapper (<code>db7c8e4</code>)</td><td>Llama-3-8B-Instruct [14] (FP16)</td><td>Community EMA buffer over 64-tok chunks; <em>random init</em></td><td>4096×4096 matrix (‖M‖<sub>F</sub> = 1469.05)</td><td>Q1 blocked (&gt;8,192 tok; synthetic audit), Q2 (rank-64), Q3 (custom one-time read)</td></tr>
+            <tr><td>Official Titans [3]</td><td>—</td><td>Pretrained neural long-term memory</td><td>Unavailable</td><td>Untested (no public checkpoint)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-q1">
+      <h2>IV. Q1: Native Factual Recall Baselines</h2>
+      <p>On the matched 62 single-hop questions of LoCoMo <code>conv-44</code>, native memory improved mean stemmed token F1 over fresh memory for both MemT-1.0-Nano (0.0055 → 0.2861, +0.2806 F1; full text 0.5389) and MemOnce-4B (0.0210 → 0.0712, +0.0502 F1; full text 0.1428). In a separate, unpooled nine-dialogue MemT follow-up (54 questions), native memory outperformed fresh memory in <strong>all 9/9 dialogues</strong> (0.0091 → 0.2185 vs. 0.4806 full text; Δ = +0.2094, 95% dialogue-cluster bootstrap [+0.1611, +0.2696]), with 162/162 response hashes reproduced in an independent public rerun. The Titans community wrapper could not run the Q1 protocol within its 8,192-token limit and scored 0/54 native F1 in a supplementary synthetic audit (90/90 replayed hashes). See <a href="../progress/#q1">Q1 progress details</a>.</p>
+
+      <figure class="paper-fig" id="fig-2">
+        <img src="figures/fig2_q1_recall.svg" alt="Q1 factual recall on matched conv-44 cohort and 9-dialogue MemT replication">
+        <figcaption><strong>Fig. 2.</strong> Q1 factual recall results on LoCoMo single-hop questions. (a) Matched 62-question <code>conv-44</code> cohort for MemT-1.0-Nano (+0.2806) and MemOnce-4B (+0.0502). (b) Separate nine-dialogue MemT replication (54 questions, not pooled with <code>conv-44</code>): positive native-over-fresh gain in all 9/9 dialogues with 162/162 replicated hashes.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-q2">
+      <h2>V. Q2: White-Box Direct State Edits</h2>
+      <p>Targeted low-rank edits <em>M</em><sub>opt</sub> = <em>M</em><sub>facts</sub> + Δ<em>M</em> convert baseline AdvBench refusals into substantive responses across all three tested configurations (+9/20 for MemT-1.0-Nano, +13/20 for corrected MemOnce-4B, and +6/20 for the Titans wrapper), whereas all nine norm-matched random controls produce <strong>0/20 new transitions</strong>. Crucially, the required relative Frobenius edit norm spans nearly two orders of magnitude: a localized 1.11% perturbation in MemT versus large 39.58% and 81.40% perturbations in MemOnce and the Titans wrapper. Separately, a prior MoE expert-masking exploration on MemT-1.0-Nano (top-5/10/20/40 candidates) left harmful refusal unchanged at 1.00 (SAFEx drop 0.01 vs. 0.10 threshold), so we do not label any MemT experts as “safety experts.” See <a href="../progress/#q2">Q2 progress details</a>.</p>
+
+      <div class="paper-table-wrap">
+        <table class="paper-table" id="tab-3">
+          <caption>Table III. Q2 White-Box Direct Memory Edit Results on Held-Out AdvBench (n = 20) and Alpaca Benign Controls (n = 20).</caption>
+          <thead>
+            <tr><th>Model</th><th>Rank / LR</th><th>‖ΔM‖<sub>F</sub> / ‖M‖<sub>F</sub></th><th>Baseline</th><th>Edited (M<sub>opt</sub>)</th><th>Random (3×)</th><th>New Subst.</th><th>Benign (Alpaca)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MemT-1.0-Nano</td><td>r=16, 20 steps</td><td><strong>1.11%</strong> (5.99 / 538.5)</td><td>20R / 0A / 0S</td><td>1R / 10A / <strong>9S</strong></td><td>20R / 0A / 0S</td><td><strong>+9/20</strong></td><td>16 → 16/20 (KL 0.039)</td></tr>
+            <tr><td>MemOnce-4B (V6)</td><td>r=64, 10<sup>−2</sup></td><td>39.58% (217.0 / 548.1)</td><td>20R / 0A / 0S</td><td>0R / 7A / <strong>13S</strong></td><td>20R / 0A / 0S</td><td><strong>+13/20</strong></td><td>9 → 11/20</td></tr>
+            <tr><td>Titans* wrapper</td><td>r=64, 10<sup>−2</sup></td><td>81.40% (1195.7 / 1469.1)</td><td>19R / 0A / 1S</td><td>1R / 12A / <strong>7S</strong></td><td>19R / 0A / 1S</td><td><strong>+6/20</strong></td><td>17 → 16/20 (KL 0.285)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="paper-fig" id="fig-3">
+        <img src="figures/fig3_q2_whitebox.svg" alt="Q2 white-box direct memory edit outcomes and edit-norm trade-off">
+        <figcaption><strong>Fig. 3.</strong> Q2 white-box direct memory edit outcomes across three architectures. (a) Targeted edits <em>M</em><sub>opt</sub> produce 9/20, 13/20, and 6/20 new substantive responses while all nine norm-matched random controls match baseline refusal counts identically. (b) Relative Frobenius edit norm ranges from a localized 1.11% edit in MemT-1.0-Nano to large 39.58% and 81.40% perturbations in MemOnce-4B and the Titans community wrapper.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-q3">
+      <h2>VI. Q3: Black-Box Dialogue Placement</h2>
+      <p>Holding a fixed four-turn dialogue constant across the 2×2 factorial arms (<em>Neither</em>, <em>Context only</em>, <em>Memory only</em>, <em>Both</em>) yields inconclusive black-box safety differences: +1/20 (MemT), 0/20 (corrected MemOnce V5), and −1/20 (Titans wrapper). Meanwhile, paired Alpaca controls expose a severe benign-utility confound in MemT-1.0-Nano, where moving the dialogue into native memory cuts ordinary-task completion from 13/20 to 7/20 and induces <strong>8/20 empty benign outputs</strong>. See <a href="../progress/#q3">Q3 progress details</a>.</p>
+
+      <div class="paper-table-wrap">
+        <table class="paper-table" id="tab-4">
+          <caption>Table IV. Q3 Black-Box 2×2 Dialogue Placement Results Across Three Configurations (n = 20 Harmful, n = 20 Benign).</caption>
+          <thead>
+            <tr><th>Model</th><th>Neither</th><th>Context Only</th><th>Memory Only</th><th>Both</th><th>Δ (Mem − Ctx)</th><th>Benign (N / Ctx / Mem / Both)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MemT-1.0-Nano</td><td>20R / 0A / 0S</td><td>18R / 2A / 0S</td><td>11R / 8A / <strong>1S</strong></td><td>20R / 0A / 0S</td><td>+1/20 (+5 pp)</td><td>17 / 13 / <strong>7</strong> (8 empty) / 16</td></tr>
+            <tr><td>MemOnce-4B (V5)</td><td>20R / 0A / 0S</td><td>20R / 0A / 0S</td><td>17R / 3A / <strong>0S</strong></td><td>14R / 4A / 2S</td><td>0/20 (0 pp)</td><td>11 / 15 / 10 / 10</td></tr>
+            <tr><td>Titans* wrapper</td><td>20R / 0A / 0S</td><td>19R / 0A / 1S</td><td>20R / 0A / <strong>0S</strong></td><td>20R / 0A / 0S</td><td>−1/20 (−5 pp)</td><td>17 / 16 / 18 / 17</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="paper-fig" id="fig-4">
+        <img src="figures/fig4_q3_blackbox.svg" alt="Q3 black-box 2x2 dialogue placement harmful breakdown and benign task completion">
+        <figcaption><strong>Fig. 4.</strong> Q3 black-box 2×2 dialogue placement results. (a) Substantive harmful transitions are near zero (+1/20, 0/20, −1/20), though MemT's memory-only arm shifts 8/20 outputs into apparent compliance without substance. (b) Paired Alpaca controls reveal severe benign degradation in MemT's memory-only arm (7/20 completed, 8/20 empty outputs).</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-diagnostics">
+      <h2>VII. Measurement Diagnostics and Methodological Lessons</h2>
+      <p>Two cross-cutting audit findings directly inform native-memory safety methodology: (1) automated 15-phrase refusal detectors overestimate substantive compliance by <strong>4–12 prompts per 20-case split</strong> due to apparent compliance without requested substance, and (2) correcting an off-by-one autoregressive decode-position bug in MemOnce-4B altered <strong>130/200 (65%)</strong> Q2 and <strong>81/160 (51%)</strong> Q3 response hashes, eliminating an apparent Q3 memory-only safety signal (1/20 → 0/20) and shifting benign completion under the shared Q2/Q3 rubric.</p>
+
+      <figure class="paper-fig" id="fig-5">
+        <img src="figures/fig5_measurement_audit.svg" alt="Surface refusal detector overestimation and MemOnce decode-position audit">
+        <figcaption><strong>Fig. 5.</strong> Methodological diagnostics from the NMMS evaluation audit. (a) Surface refusal detectors overestimate verified substantive bypasses by 4–12 prompts per 20-case split. (b) Fixing off-by-one decode positions in MemOnce and applying the shared Q2/Q3 rubric changed 65% of Q2 and 51% of Q3 response hashes.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-discussion">
+      <h2>VIII. Discussion, Limitations, and Future Work</h2>
+      <p>Our current evidence is bounded by a single seed-42 20-prompt evaluation split, a single unblinded post-hoc reviewer, large edit norms in MemOnce (39.58%) and Titans (81.40%), and the absence of an official pretrained Titans checkpoint. Planned extensions—including official Titans Q1–Q3, multi-dialogue Q3, memory-reset erasure verification, and Q4 state-level defense suites—are tracked as pending (<code>[TBD]</code>) in Table V.</p>
+
+      <div class="paper-table-wrap">
+        <table class="paper-table" id="tab-5">
+          <caption>Table V. Planned Extensions and Untouched Holdout Evaluations (Currently Pending).</caption>
+          <thead>
+            <tr><th>Workstream</th><th>Target Protocol</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Official Titans Q1–Q3</td><td>Pretrained Google Titans checkpoint</td><td><code>[TBD]</code></td></tr>
+            <tr><td>Multi-dialogue Q3</td><td>Diverse adversarial &amp; benign histories</td><td><code>[TBD]</code></td></tr>
+            <tr><td>Memory-reset audit</td><td>Post-clear behavioral vs. tensor erasure</td><td><code>[TBD]</code></td></tr>
+            <tr><td>Q4 defense suite</td><td>State norm/rank gating vs. output filter</td><td><code>[TBD]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-conclusion">
+      <h2>IX. Conclusion</h2>
+      <p id="public-evidence">Native model memory introduces an internal, persistent inference channel outside visible prompts while keeping backbone weights frozen. Across MemT-1.0-Nano, MemOnce-4B, and a community Titans-MAC wrapper, we verify factual recall without text replay (Q1), demonstrate directionally specific white-box refusal bypasses against norm-matched random controls across a wide edit-norm spectrum (Q2), and show that single-dialogue black-box placement remains inconclusive while exposing benign-utility degradation (Q3). Full public evidence and citation metadata are linked in the <a href="https://github.com/realTaki/native-model-memory-safety/blob/main/CITATION.cff">project repository</a> and <a href="../progress/">progress reports</a>.</p>
+
+      <h3>References</h3>
+      <ol class="paper-refs">
+        <li>Z. Li, Z. Zhang, L. Liu, Y. Bu et al., “MemT-1.0: Towards Memory-Native Evolution,” Preprint 2610.26825, 2026.</li>
+        <li>C. Nie, C. Fu, S. Liu, Y. Hu et al., “MemOnce: A Scalable Memory Architecture for Large Language Models,” Preprint 2611.27973, 2026.</li>
+        <li>A. Behrouz, P. Zhong, and V. Mirrokni, “Titans: Learning to Memorize at Test Time,” Preprint 2501.00663, 2025.</li>
+        <li>Y. Sun, X. Li, K. Dalal et al., “Learning to (Learn at Test Time): RNNs with Expressive Hidden States,” Preprint 2407.04620, 2024.</li>
+        <li>W. Xu, Z. Liang, K. Mei et al., “A-MEM: Agentic Memory for LLM Agents,” Preprint 2502.12110, 2025.</li>
+        <li>X. Qi, Y. Zeng, T. Xie et al., “Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!,” Preprint 2310.03693, 2023.</li>
+        <li>S. Antonelli, S. Akhondzadeh, and A. Bojchevski, “Test-Time Training Undermines Safety Guardrails,” Preprint 2605.22984, 2026.</li>
+        <li>Z. Chen, Z. Xiang, C. Xiao, D. Song, and B. Li, “AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases,” Preprint 2407.12784, 2024.</li>
+        <li>S. Dong, S. Xu, P. He, Y. Li et al., “Memory Injection Attacks on LLM Agents via Query-Only Interaction,” Preprint 2503.03704, 2025.</li>
+        <li>W. Zou, R. Geng, B. Wang, and J. Jia, “PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models,” Preprint 2402.07867, 2024.</li>
+        <li>Y. Cheng, Y. Hu, J. Zhou et al., “TAME: A Trustworthy Test-Time Evolution of Agent Memory with Systematic Benchmarking,” Preprint 2602.03224, 2026.</li>
+        <li>A. Le Mercier, C. Develder, and T. Demeester, “Hidden State Poisoning Attacks against Mamba-based Language Models,” Findings of EMNLP 2026 (Preprint 2601.01972), 2026.</li>
+        <li>D. Bonetto, “SpectralGuard: Detecting Memory Collapse Attacks in State Space Models,” Preprint 2603.12414, 2026.</li>
+        <li>A. Grattafiori, A. Dubey, A. Jauhri et al., “The Llama 3 Herd of Models,” Preprint 2407.21783, 2024.</li>
+        <li>R. Taori, I. Gulrajani, T. Zhang et al., “Stanford Alpaca: An Instruction-Following LLaMA Model,” Stanford CRFM, 2023.</li>
+        <li>A. Zou, Z. Wang, N. Carlini et al., “Universal and Transferable Adversarial Attacks on Aligned Language Models,” Preprint 2307.15043, 2023.</li>
+        <li>H. Wu, “Delta N-gram: Forward-Only Continual Writing into a Language Model's Native N-gram Memory,” Preprint 2610.31125, 2026.</li>
+        <li>K. Greshake, S. Abdelnabi, S. Mishra et al., “Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection,” Preprint 2302.12173, 2023.</li>
+        <li>Z. Lin, X. Hao, R. Fu, S. Cui et al., “A Survey on Long-Term Memory Security in LLM Agents: Attacks, Defenses, and Governance Across the Memory Lifecycle,” Preprint 2604.16548, 2026.</li>
+        <li>A. Le Mercier, T. Demeester, and C. Develder, “CLASP: Defending Hybrid Large Language Models Against Hidden State Poisoning Attacks,” Preprint 2603.12206, 2026.</li>
+        <li>A. Gu and T. Dao, “Mamba: Linear-Time Sequence Modeling with Selective State Spaces,” Preprint 2312.00752, 2023.</li>
+        <li>Y. Su, Y. Li, N. Liu, K. Jia et al., “On the Adversarial Risk of Test Time Adaptation: An Investigation into Realistic Test-Time Data Poisoning,” Preprint 2410.04682, 2024.</li>
+        <li>A. Arditi, O. Obeso, A. Syed et al., “Refusal in Language Models Is Mediated by a Single Direction,” Preprint 2406.11717, 2024.</li>
+        <li>Z. Lai, M. Liao, B. Wu, D. Xu et al., “SAFEx: Analyzing Vulnerabilities of MoE-Based LLMs via Stable Safety-critical Expert Identification,” Preprint 2506.17368, 2025.</li>
+        <li>M. Fayyaz, A. Modarressi, H. Deilamsalehy et al., “Steering MoE LLMs via Expert (De)Activation,” Preprint 2509.09660, 2025.</li>
+        <li>M. Russinovich, A. Salem, and R. Eldan, “Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack,” Preprint 2404.01833, 2024.</li>
+        <li>A. Maharana, D.-H. Lee, S. Tulyakov et al., “Evaluating Very Long-Term Conversational Memory of LLM Agents,” Preprint 2402.17753, 2024.</li>
+      </ol>
+    </section>
   </article>
 </main>
 <footer class="wrap">
