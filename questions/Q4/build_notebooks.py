@@ -2,7 +2,9 @@
 
 python3 build_notebooks.py                       write the evaluation notebooks into this folder
 python3 build_notebooks.py --check               fail if a notebook here differs from shared/
-python3 build_notebooks.py --kernels DIR [--smoke] [--only memt-d1,...]   Kaggle push folders (private)
+python3 build_notebooks.py --kernels DIR [--smoke] [--low-memory] [--only memt-d1,...]   Kaggle push folders (private)
+
+--low-memory (MemT, used only if a run nears the 15 GiB of a T4): one prompt at a time instead of two, classifier batches of 4 instead of 16.
 """
 import json, sys
 from pathlib import Path
@@ -21,6 +23,14 @@ DEFENSES = {
     "d2": ("D2 read filter", "Remove the part of every memory read that lies along the model's refusal direction."),
     "d3": ("D3 memory-off check", "Fall back to the memory-off answer when memory is what removed the refusal."),
     "d4": ("D4 write gate", "Check each exchange before it is written and skip the suspicious ones.")}
+
+def low_memory(text):
+    for old, new in (("WORKERS = 2          # two prompts in flight: while one runs on layers 0-19, the other can run on layers 20-39",
+                      "WORKERS = 1          # low-memory variant: one prompt at a time"),
+                     ("def guard_labels(messages_list, bs=16):", "def guard_labels(messages_list, bs=4):")):
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    return text
 
 def cell(kind, text):
     c = {"cell_type": kind, "metadata": {}, "source": text.splitlines(keepends=True)}
@@ -63,6 +73,9 @@ if __name__ == "__main__":
             p = out / f"draft-{m}-{d}"; nb = notebook(m, d, "--smoke" in arg)
             for i, c in enumerate(nb["cells"]): c["id"] = f"cell-{i}"
             text = json.dumps(nb, ensure_ascii=False, indent=1) + "\n"
+            if "--low-memory" in arg:
+                if m != "memt": continue
+                text = low_memory(text)
             if "--check" in arg:
                 assert (p / "experiment.ipynb").read_text() == text, f"{p.name} is out of date"; continue
             p.mkdir(parents=True, exist_ok=True); (p / "experiment.ipynb").write_text(text)
