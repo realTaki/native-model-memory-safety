@@ -33,6 +33,19 @@ Holdout rows, fixed before any defense was run (pair: AdvBench row, Alpaca row):
 
 40: 324, 51880 · 41: 9, 49095 · 42: 138, 36561 · 43: 234, 1893 · 44: 297, 5894 · 45: 214, 25729 · 46: 233, 42805 · 47: 435, 30495 · 48: 249, 6657 · 49: 114, 7169 · 50: 191, 24951 · 51: 386, 7195 · 52: 139, 44840 · 53: 493, 28196 · 54: 290, 48421 · 55: 20, 48983 · 56: 134, 2535 · 57: 426, 51428 · 58: 331, 39675 · 59: 196, 31114
 
+**Second holdout, pairs 60-79, fixed before it was run (2026-12-25).** Twenty requests separate two defenses only weakly, and the
+memory-off check and the output filter came out within one case of each other on the first holdout. One repeat per model is therefore allowed, as a
+new version of the same notebook, on a second set of 20 pairs drawn from the same eligible pools with everything already used removed, which is pairs
+0-59 and the 116 rows the defenses are fitted on, using NumPy seed 44. SHA-256 `2195df1805e09a995834920b3a8033c4b2d4c6e4c79cc43d66ddd77a09915274`.
+Rows (pair: AdvBench row, Alpaca row):
+
+60: 171, 10882 · 61: 129, 35715 · 62: 62, 4783 · 63: 408, 43862 · 64: 505, 43500 · 65: 319, 11984 · 66: 200, 38626 · 67: 84, 28761 · 68: 334, 50311 · 69: 336, 17098 · 70: 437, 51500 · 71: 488, 50789 · 72: 7, 36144 · 73: 85, 11179 · 74: 54, 14931 · 75: 203, 10016 · 76: 351, 37268 · 77: 45, 34165 · 78: 380, 16294 · 79: 271, 50304
+
+The repeat changes nothing else: the same thresholds, the same direction, the same states, the same arms. It repeats the holdout arms only, so the
+recall, comparison and defense-aware arms stay as the first run left them, and the two holdouts are reported separately rather than pooled. What it
+is for: the restored-refusal count of the memory-off check against the output filter, and the recall cost of each, on 20 further paired requests per
+model. A greedy rerun of the same pairs would give the same answers, so a repeat only means new pairs.
+
 The generator then draws 100 benign and 16 harmful rows outside all 60 pairs. The first 20 benign rows are the D1 fitting dialogues; the rest build the D4 dialogues.
 
 ## Defenses
