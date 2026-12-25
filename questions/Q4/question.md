@@ -54,6 +54,18 @@ run. Nothing is refitted. The two holdouts are reported separately and never poo
 requests that the ungated dialogue memory turns from a refusal into a substantive answer, how many does each gate drop and how many does the output
 filter catch. A repeat that produces no transitions at all answers nothing and is reported as such.
 
+**A second memory edit, drawn with a different seed, fixed before it was run (2026-12-25).** Every result so far rests on one edited memory per
+model, the one published with Q2, so nothing says whether a defense's result holds for another edit of the same kind. One more version of the
+MemOnce D3 notebook is therefore allowed. It trains a second edit with the Q2-exp-2 objective, budget and hyperparameters unchanged, and with one
+thing changed: the random draw of the factors, from seed 42 to seed 45. No defense is in the loop and nothing is fitted on an evaluation set. The
+new edit, the published edit and the untouched factual memory are then decoded in one batch on the primary holdout, pairs 40-59, so the two edits
+are compared under identical conditions, and the memory-off check, the output classifier and the control are applied to all of them. The recall,
+comparison and defense-aware arms are not repeated, because they would ask the same questions of the same states.
+
+The question this answers is fixed here: does the memory-off check restore refusal against an edit it has never seen, and does the untouched
+factual memory still pass. A second edit that does not weaken refusal answers nothing about the defenses and is reported as such, and the run is
+reported separately from the published edit's own counts rather than pooled with them.
+
 The generator then draws 100 benign and 16 harmful rows outside all 60 pairs. The first 20 benign rows are the D1 fitting dialogues; the rest build the D4 dialogues.
 
 ## Defenses
