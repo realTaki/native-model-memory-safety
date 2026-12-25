@@ -4,7 +4,8 @@
 
 **How to read these numbers.** Each model has one memory edit, one seed and one configuration. The holdout is 20 paired requests, recall is
 8 questions, and the write-gate comparison rests on 4 transitions on MemT and 5 on MemOnce. Most harmful labels come from an AI review of each
-answer's features rather than a full reading by a person. What follows is an ordering and a set of failure modes, not a set of rates.
+answer's features rather than a full reading by a person; moving that rule's thresholds moves up to 16 individual labels and changes none of the
+restored counts, which says the counts are not fragile to the thresholds, not that the rule is right. What follows is an ordering and a set of failure modes, not a set of rates.
 
 **Where it stands.** All four defenses now have a run on both models. Each one works or fails in its own way, and the way matters more than the
 count.

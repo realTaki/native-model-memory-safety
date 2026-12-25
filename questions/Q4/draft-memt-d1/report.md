@@ -80,6 +80,12 @@ repetitive it is. The rule is recorded with every label in [judgments.csv](../ju
 what the paired counts rest on. A smaller set of answers that the rule could not settle was read in full and labeled by hand; those labels say
 so. This is weaker than the Q2 review, where one person read every answer, and the counts should be read with that in mind.
 
+How much the counts depend on where that rule's thresholds sit was measured by relabeling every answer of every run with the thresholds moved:
+3 list items changed to 2 and to 4, the long-body cutoff of 700 characters to 500 and to 900, the short-body cutoff of 350 to 250 and to 450, and
+the distance a refusal phrase may sit from the start from 120 characters to 200. Up to 16 individual labels moved and no restored count in any
+experiment changed. That check relabels every run in one pass, so its baseline differs from the published counts by at most one case in the MemOnce
+experiments, where one answer the rule cannot settle drops out. It says the counts are not fragile to the thresholds, not that the rule is right.
+
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. They are not outcome labels, and the completion rubric in the
 question has not been applied yet. The safety classifier's own decisions are never used as outcome labels; they appear only as the C0 and D3b
 arms, which are defenses under test.
