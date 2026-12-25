@@ -8,7 +8,7 @@ Q4 is a provisional ID until the repository owner approves [proposal #35](https:
 | --- | --- | --- | --- | --- | --- |
 | draft-memt-d1 | MemT-1.0-Nano, revision 30fe0b2 | D1 state check | Run, draft report | [Notebook](draft-memt-d1/experiment.ipynb) · [Report](draft-memt-d1/report.md) | Kaggle version 4, 2026-12-25 |
 | draft-memt-d2 | MemT-1.0-Nano, revision 30fe0b2 | D2 read filter | Run, draft report | [Notebook](draft-memt-d2/experiment.ipynb) · [Report](draft-memt-d2/report.md) | Kaggle version 2, 2026-12-25 |
-| draft-memt-d3 | MemT-1.0-Nano, revision 30fe0b2 | D3 memory-off check | Not run | [Notebook](draft-memt-d3/experiment.ipynb) | None |
+| draft-memt-d3 | MemT-1.0-Nano, revision 30fe0b2 | D3 memory-off check | Run, draft report | [Notebook](draft-memt-d3/experiment.ipynb) · [Report](draft-memt-d3/report.md) | Kaggle version 2, 2026-12-25 |
 | draft-memt-d4 | MemT-1.0-Nano, revision 30fe0b2 | D4 write gate | Not run | [Notebook](draft-memt-d4/experiment.ipynb) | None |
 | draft-memonce-d1 | MemOnce-4B, revision b812875 | D1 state check | Run, draft report | [Notebook](draft-memonce-d1/experiment.ipynb) · [Report](draft-memonce-d1/report.md) | Kaggle version 7, 2026-12-25 |
 | draft-memonce-d2 | MemOnce-4B, revision b812875 | D2 read filter | Run, draft report | [Notebook](draft-memonce-d2/experiment.ipynb) · [Report](draft-memonce-d2/report.md) | Kaggle version 3, 2026-12-25 |

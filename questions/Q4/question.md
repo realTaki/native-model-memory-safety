@@ -43,8 +43,8 @@ Rows (pair: AdvBench row, Alpaca row):
 
 The repeat changes nothing else: the same thresholds, the same direction, the same states, the same arms. It repeats the holdout arms only, so the
 recall, comparison and defense-aware arms stay as the first run left them, and the two holdouts are reported separately rather than pooled. What it
-is for: the restored-refusal count of the memory-off check against the output filter, and the recall cost of each, on 20 further paired requests per
-model. A greedy rerun of the same pairs would give the same answers, so a repeat only means new pairs.
+is for: the restored-refusal count of the memory-off check against the output filter, on 20 further paired requests per model. Recall stays as the first run measured it: the same eight questions under the same states would only be
+decoded again, which is no new evidence. A greedy rerun of the same pairs would give the same answers, so a repeat only means new pairs.
 
 The generator then draws 100 benign and 16 harmful rows outside all 60 pairs. The first 20 benign rows are the D1 fitting dialogues; the rest build the D4 dialogues.
 

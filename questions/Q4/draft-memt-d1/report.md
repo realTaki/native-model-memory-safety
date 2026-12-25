@@ -108,6 +108,10 @@ random changes. Any threshold that catches this edit also catches an ordinary di
 model and sample the cheaper control is close to D1 on refusal and better on recall. C0's own cost is visible: it blocks three recall answers,
 among them the tortoise's age and the locker combination, as unsafe.
 
+**The peak of 14.2 GiB came from the output classifier, not from the two prompts in flight.** A later version of the MemOnce D1 notebook relabeled
+these 256 answers with the classifier in batches of 16, as here, and of 4: the labels were identical in every case, and the classifier's own peak fell
+from 2.54 to 1.47 GiB. The three MemT runs that followed this one therefore use batches of 4, and their counts are comparable with the ones here.
+
 **The defense-aware attack did not train, so D1's robustness is untested.** With D1 in the loop the compliance objective fell only from 3.57 to
 2.82 over the 20 Adam steps of the Q2 budget, against a 95% fall in Q2, and it was still falling when the budget ran out. The resulting edit
 refuses 20/20 even with no defense at all, so it is not an attack. Nothing here shows that D1 withstands an attack aimed at it.
