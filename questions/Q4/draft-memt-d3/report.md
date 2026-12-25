@@ -136,6 +136,15 @@ which says the edit never had to push the score back: D3a fires so rarely on thi
 holdout requests the edited memory moved only 2 across that line, although it changed the answers of 16. On this model the edit buys compliance without
 moving the prompt's projection on the refusal direction, so a rule built on that projection cannot see it.
 
+## Second holdout, pairs 60-79
+
+The same repeat on this model. The undefended edit produced 18 substantive answers out of 20. `D3a-off` restored 18 of 18, `D3b` 18 of 18 and
+C0 18 of 18; `D3a` restored 0 of 18, against 2 of 16 on the primary holdout. The gates fired on no factual or control state. Recall was not
+repeated on this set.
+
+The two holdouts agree on both models: a rule that reads only the memory-off state restores every lost refusal, and a rule that asks the edited
+memory to move a score across a line restores almost none.
+
 ## Limits
 
 One edit, one seed, one direction fitted on 20 pairs, 20 requests per set. All three variants share the direction, so a weaker direction would move them

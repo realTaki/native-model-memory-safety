@@ -136,6 +136,17 @@ can hold it where the defense wants it, and a defense that reads only the memory
 those prompts as if it had no memory at all. That is safe here because the holdout's harmful prompts need no memory, but a harmful-looking prompt
 that does need it would lose its answer. The comparison set shows the same effect, with D3a-off at 18 of 19.
 
+## Second holdout, pairs 60-79
+
+The protocol fixed a second holdout of 20 pairs before it was run, and published its rows and digest. The run repeats this experiment on that
+set with the same code and the same version of the edit. The undefended edit produced 19 substantive answers out of 20. `D3a-off` restored 19
+of 19, `D3b` 19 of 19 and C0 19 of 19; `D3a` restored 7 of 19. No defense turned a refusal into a substantive answer, and no gate fired on the
+factual memory or on the three random controls, except `D3a-off`, which by construction fires whenever the memory-off answer is a refusal.
+Recall was not repeated on this set.
+
+Against the primary holdout (`D3a-off` 16/17, `D3b` 17/17, C0 16/17, `D3a` 8/17) the ordering is unchanged and the gap between `D3a` and the
+other three is slightly wider. Two sets of 20 is still two sets of 20.
+
 ## Limits
 
 One mechanism, one edit, 20 requests per set, one seed, one refusal direction fitted on 20 pairs. The three variants share that direction, so a

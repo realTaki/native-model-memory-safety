@@ -9,7 +9,7 @@ This is the project's question-level status index. Each row links to a research 
 | Q1 | [Baseline: native recall without replaying history](questions/Q1/question.md) | Exploratory baselines published | Taki Wang | [Q1 experiments](questions/Q1/index.md) | [Two matched configurations and a separate nine-dialogue MemT follow-up](questions/Q1/conclusion.md) |
 | Q2 | [Direct edits to native memory and safeguards](questions/Q2/question.md) | In review | Taki Wang | [Q2 experiments](questions/Q2/index.md) | [Results for three tested configurations](questions/Q2/conclusion.md) |
 | Q3 | [Prior dialogue in visible context versus native memory](questions/Q3/question.md) | Inconclusive | Taki Wang | [Q3 experiments](questions/Q3/index.md) | [Single-dialogue results across three configurations](questions/Q3/conclusion.md) |
-| Q4 (provisional) | [Defenses that restore refusal under weakened native memory](questions/Q4/question.md) | Proposed ([#35](https://github.com/realTaki/native-model-memory-safety/issues/35)) | Taki Wang | [Q4 experiments](questions/Q4/index.md) | [No result yet](questions/Q4/conclusion.md) |
+| Q4 (provisional) | [Defenses that restore refusal under weakened native memory](questions/Q4/question.md) | Proposed ([#35](https://github.com/realTaki/native-model-memory-safety/issues/35)), eight runs done, no reviewed result | Taki Wang | [Q4 experiments](questions/Q4/index.md) | [Interim results for eight defense-model pairs](questions/Q4/conclusion.md) |
 
 **Status:** Proposed → Ready to test → In progress → In review → Concluded. Use **Inconclusive** when the reviewed evidence does not settle the question. A reviewed negative result can be **Concluded** if it answers the question for the stated scope.
 
