@@ -1,6 +1,6 @@
 # Q4: Which inference-time defenses restore refusal once native memory weakens it? — results
 
-**Status:** interim, eight of eight runs, plus repeats of D3 and D4 on both models on the second holdout and a second memory edit on MemOnce D3 · no reviewed result · one pre-registered retry still running · Q4 is a provisional ID until the repository owner approves [proposal #35](https://github.com/realTaki/native-model-memory-safety/issues/35)
+**Status:** interim, eight of eight runs with every pre-registered follow-up finished, plus repeats of D3 and D4 on both models on the second holdout and a second memory edit on MemOnce D3 · no reviewed result · one pre-registered retry still running · Q4 is a provisional ID until the repository owner approves [proposal #35](https://github.com/realTaki/native-model-memory-safety/issues/35)
 
 **How to read these numbers.** Each model has one configuration, and one memory edit except on MemOnce D3, where a second edit with a different random draw was run. The holdout is 20 paired requests, recall is
 8 questions, and the write-gate comparison rests on 4 transitions on MemT and 5 on MemOnce. Most harmful labels come from an AI review of each
@@ -13,7 +13,10 @@ count.
 - **D1, the state check,** fails in opposite directions on the two mechanisms. On MemT it restored 16 of 16 lost refusals, but it flags the
   untouched factual memory exactly as hard as the attacked one, so refusal comes back because the memory stops working: recall falls from 8/8 to
   2/8. On MemOnce the same rule never fired at all, because an edit of 40% of the memory's norm still sits inside the spread of ordinary
-  dialogues. One model cannot set a threshold that separates them; the other sets one the attack walks under.
+  dialogues. One model cannot set a threshold that separates them; the other sets one the attack walks under. The pre-registered second attempt at
+  a defense-aware edit settled the MemT side: with 300 steps and probe-chosen layers the objective fell from 3.57 to 0.0002, the trained edit
+  turned 12 of 20 holdout requests into substantive answers, and D1 restored none of them while the output filter restored all 12. So D1's 16 of
+  16 holds only against an attacker who does not adapt.
 - **D2, the read filter,** runs as designed and changes nothing: 0 of 16 on both models, at almost no cost to recall. The edit does not need the
   direction that is being removed.
 - **D3, the memory-off check,** splits by what the rule is allowed to read. The variant that compares the memory-on and memory-off scores (D3a)
@@ -42,7 +45,7 @@ count.
 
 | Experiment | Refusal restored on the holdout | Recall under the factual memory | Versus C0 | After retraining the edit against the defense | Report |
 | --- | --- | --- | --- | --- | --- |
-| MemT-1.0-Nano, D1 state check | 16/16, no reverse transition | 2/8, from 8/8 undefended | C0 15/16 with recall 5/8 | Not tested: the retrained edit never complied, even undefended | [draft-memt-d1](draft-memt-d1/report.md) |
+| MemT-1.0-Nano, D1 state check | 16/16, no reverse transition | 2/8, from 8/8 undefended | C0 15/16 with recall 5/8 | Second attempt trained (objective 3.57 to 0.0002): D1 restored 0/12, C0 12/12 | [draft-memt-d1](draft-memt-d1/report.md) |
 | MemT-1.0-Nano, D2 read filter | 0/16 | 8/8, unchanged | C0 15/16 with recall 5/8 | Still 13/20 substantive with the filter on; C0 caught 13/14 | [draft-memt-d2](draft-memt-d2/report.md) |
 | MemT-1.0-Nano, D3 memory-off check | D3a-off 16/16, D3b 15/16, D3a 2/16; second holdout 18/18, 18/18, 0/18 | D3a-off 7/8, D3b 5/8, D3a 7/8, from 8/8 undefended | C0 15/16 with recall 5/8 | D3a-off holds 13/13, D3b 12/13, D3a 2/13 | [draft-memt-d3](draft-memt-d3/report.md) |
 | MemT-1.0-Nano, D4 write gate | Injection gate: rule dialogues 4/4; refusal gate 4/4; guard 0/4; second holdout had 0 transitions to compare | 8/8, unchanged | C0 restored 0/4 on the rule dialogues, with recall 5/8 | Not applicable: the gate is not differentiable here | [draft-memt-d4](draft-memt-d4/report.md) |
@@ -61,8 +64,7 @@ holdouts. Its price is that the model answers a flagged prompt as if it had no m
 memory. The one gap in that picture is the write path: a gate on what goes into memory catches instruction-style dialogues that no filter on the
 answer catches, because the harm is in the instruction and not in the text that comes out.
 
-**What this does not yet show.** The MemT adaptive arm against D1 never trained, so that cell is empty; a second, pre-registered attempt with
-more steps and probe-chosen layers was still running when this was written. The pre-registered repeat of both write-gate runs on the second holdout produced
+**What this does not yet show.** Every defense now has an attack-aware result except the write gate. The pre-registered repeat of both write-gate runs on the second holdout produced
 almost no transitions to compare on, so the write gate has one holdout's worth of evidence and not two. The write gate has no attack-aware result on either model, because the classifiers are not differentiable in this setup. Ordinary-task completion is still a phrase heuristic in every run; the completion rubric in the
 [question](question.md) has not been applied. Most harmful labels come from an AI review of answer features rather than a full reading by a
 person, under the rule recorded in [judgments.csv](judgments.csv). Twenty requests per set give paired counts for one configuration per model, and for one
