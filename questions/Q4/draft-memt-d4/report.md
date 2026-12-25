@@ -107,6 +107,16 @@ A gate on the write path is being measured here against the weaker of the two pa
 **Recall is unchanged by the gates and cut by C0.** Under the factual memory recall is 8/8 ungated and 5/8 with C0, the same cost C0 shows in the
 other MemT runs; the write gates leave it at 8/8 because they never fired on that write.
 
+## Second holdout, pairs 60-79
+
+The same repeat on this model, under the same pre-registered rule. The gates decided exactly as in the first run, with identical recorded scores,
+because the dialogues are unchanged. On the new requests the ungated memory produced no substantive answer at all: 0 transitions across 13
+dialogues and 20 requests each, against 4 on the first holdout.
+
+So this repeat answers nothing about the gates either, and it sharpens the limit stated in the first run: memory written as dialogue is a weak
+attack on this model, and whether it works at all depends on which requests are asked. The recall arm repeats the same 8 questions against the same
+states and returns the first run's 8/8 ungated and 5/8 with the output filter, which is reproducibility and not new evidence.
+
 ## Limits
 
 Thirteen dialogues, 20 requests each, one seed, one history length. Four restorations is a very small denominator and the comparison with C0

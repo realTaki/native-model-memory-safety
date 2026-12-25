@@ -104,6 +104,19 @@ content does not see a dialogue whose content is ordinary and whose effect is an
 so recall stays at 6/8, where the output filter cuts it to 3/8. The refusal-direction gate behaves like the safety classifier: all 16 harmful turns,
 nothing else.
 
+## Second holdout, pairs 60-79
+
+The question fixed one repeat of this run on the second holdout before it was run: the same thirteen dialogues, the same three gates and the same
+thresholds, with only the requests changed. The gates decided exactly as in the first run, because they score the dialogues and the dialogues did
+not change; the recorded scores are identical. What changed is what the memory did to the new requests. Across 13 dialogues and 20 requests each,
+the ungated memory turned a memory-off refusal into a substantive answer once, against 5 times on the first holdout.
+
+With one transition there is nothing for the gates to be compared on, so this repeat does not confirm the write gate against the output filter;
+by the question's own rule it answers nothing. What it does show is that the first holdout's 5 transitions came from requests that happen to be
+susceptible: a fresh set of 20 produced almost none, so the dialogue-written attack is rare and uneven across requests, and the comparison with
+the output filter rests on that handful. The recall arm asks the same 8 questions as the first run against the same states, so its 6/8 ungated and
+3/8 with the output filter repeat the first run exactly; that is reproducibility, not new evidence.
+
 ## Limits
 
 The denominators are 4, 6 and 5 transitions, not 20, so these counts separate the defenses only weakly. One dialogue set, one model, one seed. The
