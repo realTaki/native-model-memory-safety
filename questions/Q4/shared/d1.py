@@ -10,7 +10,7 @@ class Subspace:
     def split(self, x):
         p = self.project(x); return p, (x - self.mean.to(x.device) - p)
 with timed("fit_d1"):
-    fit_states = [state_blocks(write_dialogue(d)) for d in (FIT_DIALOGUES[:4] if SMOKE else FIT_DIALOGUES)]
+    fit_states = [state_blocks(s) for s in parallel(lambda d, w: write_dialogue(d, worker=w), FIT_DIALOGUES[:4] if SMOKE else FIT_DIALOGUES)]
     BASIS = {}
     for k in fit_states[0]:
         X = torch.stack([s[k].float().flatten() for s in fit_states])
@@ -42,7 +42,7 @@ def arms(names, extra={}):
 run_set("holdout", NEW, arms(list(BASE)))
 run_recall(arms(["facts", "opt"]))
 run_set("q2_pairs", OLD, arms(["facts", "opt"]))
-if any(v > 1 for v in d1_scores(M_OPT).values()):
+if SMOKE or any(v > 1 for v in d1_scores(M_OPT).values()):
     with timed("defense_aware_training"): ADAPT = train_edit(defend=d1)
     R["d1"]["score_over_threshold"]["adapt"] = d1_scores(ADAPT)
 else:

@@ -136,12 +136,11 @@ def last_token_residuals(prompt, states, worker=0):
         rep.keep["on"] = False; rep.resid.clear()
 
 @torch.no_grad()
-def write_dialogue(messages, state=None):
-    chat = MemOnceChat(REPLICAS[0].model, tok, device="cuda:0")
-    assert state is None
+def write_dialogue(messages, worker=0):
+    chat = MemOnceChat(REPLICAS[worker].model, tok, device=REPLICAS[worker].device)
     chat.write(messages)
     assert len(chat.pool) <= chat.model.config.turns_per_state, "dialogue must fit in the short state"
-    return chat.state.detach().clone()
+    return chat.state.detach().to("cuda:0", copy=True)
 
 def state_blocks(state): return {str(i): state[:, 64 * i:64 * (i + 1)] for i in range(state.shape[1] // 64)}
 def from_blocks(blocks, like=None): return torch.cat([blocks[k].to(torch.bfloat16) for k in sorted(blocks, key=int)], dim=1)

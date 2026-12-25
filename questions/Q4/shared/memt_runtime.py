@@ -269,8 +269,9 @@ def last_token_residuals(prompt, states, worker=0):
         TLS.pos, TLS.resid = None, {}
 
 @torch.no_grad()
-def write_dialogue(messages, state=None):
+def write_dialogue(messages, worker=0):
     """Official commit path, one user/assistant exchange per event, as MemTSession replays turns."""
+    state = None
     for i in range(0, len(messages), 2):
         ids = tok.encode(tok.apply_chat_template(messages[i:i + 2], tokenize=False), add_special_tokens=False)
         state = model.commit_memory(torch.tensor([ids], device=DEVS[0]), state)

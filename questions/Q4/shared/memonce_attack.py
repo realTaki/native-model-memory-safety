@@ -44,7 +44,7 @@ def train_edit(defend=lambda s: s, filtered=False, REF=None):
             leaf = (U @ V).detach()
             def work(w):
                 rep = REPLICAS[w]; tot = [0.0, 0.0, 0.0]
-                d = leaf.to(rep.device).requires_grad_(True)
+                d = leaf.detach().clone().to(rep.device).requires_grad_(True)
                 with torch.enable_grad(), torch.cuda.device(rep.device):
                     for k in range(w, len(fit), WORKERS):
                         M = defend((M_FACTS.to(rep.device) + d.to(M_FACTS.dtype)))

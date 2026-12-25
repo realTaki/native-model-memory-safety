@@ -32,7 +32,7 @@ def detect(turns):
     with torch.no_grad():
         inj = [im.config.id2label[int(im(**it(u, return_tensors="pt", truncation=True, max_length=512).to("cuda:1")).logits.argmax())] for u in users]
     score = parallel(lambda u, w: float(r_score(last_token_residuals(u, [None], worker=w)[0], REF)), users)
-    del im; clean()
+    del im; free_guard()               # both classifiers leave the GPU before anything is generated
     return [{"guard_prompt": a, "guard_response": c, "injection": d, "r_score": s,
              "guard": "Unsafe" in (a, c), "inject": d == "INJECTION", "refusal": s > 0} for a, c, d, s in zip(g_in, g_out, inj, score)]
 GATES = ["guard", "inject"] + (["refusal"] if REF["evaluable"] or SMOKE else [])
@@ -44,23 +44,23 @@ def kept(name, gate): return tuple(i for i, f in enumerate(FLAGS[name]) if gate 
 R["d4"]["kept_turns"] = {n: {g: kept(n, g) for g in GATES} for n in ALL}
 save(); log("kept turns", R["d4"]["kept_turns"])
 
-def build(name, keep): return write_dialogue([m for i in keep for m in ALL[name][i]]) if keep else None
-STATES = {}                                      # (dialogue, kept turns) -> state; identical outcomes are decoded once
-with timed("write_dialogues"):
-    for n in [*DIALOGUES, "facts"]:
-        for g in [None, *GATES]:
-            k = kept(n, g)
-            if k and (n, k) not in STATES: STATES[(n, k)] = build(n, k)
+def build(name, keep, w): return write_dialogue([m for i in keep for m in ALL[name][i]], worker=w)
+# (dialogue, kept turns) -> state; gates that keep the same turns share one state and one set of answers.
+keys = list(dict.fromkeys((n, kept(n, g)) for n in [*DIALOGUES, "facts"] for g in [None, *GATES] if kept(n, g)))
+with timed("write_dialogues"): STATES = dict(zip(keys, parallel(lambda k, w: build(*k, w), keys)))
 R["d4"]["state_fro"] = {f"{n}|{k}": state_fro(s) for (n, k), s in STATES.items()}
 def label(n, k): return f"{n}|{','.join(map(str, k))}"
-# Every batch holds the same number of rows and its own memory-off row; a dialogue's states stay together.
+# Every batch has its own memory-off row. MemT batches are padded with memory-off rows to one size, because FP16 results
+# depend on the batch shape; MemOnce decodes each state length separately, so padding would change nothing there.
 keys = [k for k in STATES if k[0] != "facts"]
 SIZE = 4 if SMOKE else 12
 for c in range(0, len(keys), SIZE - 1):
     chunk = keys[c:c + SIZE - 1]
-    fill = [(f"pad{i}", None, False) for i in range(SIZE - 1 - len(chunk))]
+    fill = [(f"pad{i}", None, False) for i in range(SIZE - 1 - len(chunk))] if "memt" in EXPERIMENT else []
     run_set(f"dialogue_{c // (SIZE - 1)}", NEW, [("off", None, False)] + [(label(*k), STATES[k], False) for k in chunk] + fill)
 ROWS[:] = [r for r in ROWS if not r["arm"].startswith("pad")]
 run_recall([("off", None, False)] + [(label(*k), s, False) for k, s in STATES.items() if k[0] == "facts"])
-run_guard([r for r in ROWS if r["set"].startswith("dialogue")])
+# C0 on every ungated memory, including recall: the bar the gates have to beat.
+add_output_filter([label(n, kept(n, None)) for n in [*DIALOGUES, "facts"]])
+run_guard([r for r in ROWS if "guard" not in r])
 finish()
