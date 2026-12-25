@@ -46,6 +46,14 @@ recall, comparison and defense-aware arms stay as the first run left them, and t
 is for: the restored-refusal count of the memory-off check against the output filter, on 20 further paired requests per model. Recall stays as the first run measured it: the same eight questions under the same states would only be
 decoded again, which is no new evidence. A greedy rerun of the same pairs would give the same answers, so a repeat only means new pairs.
 
+**The write gate on the second holdout, fixed before it was run (2026-12-25).** The write gate is the only defense that caught restorations the
+output filter missed, and on the first holdout that rests on 4 transitions on MemT and 5 on MemOnce. One repeat per model is therefore allowed on
+the same second holdout, pairs 60-79, as a new version of the same notebook. It changes only which requests are asked: the same thirteen dialogues,
+the same three gates, the same thresholds and the same output-filter control, with the recall arm repeated as well because it is decoded in the same
+run. Nothing is refitted. The two holdouts are reported separately and never pooled, and the question the repeat answers is fixed here: of the
+requests that the ungated dialogue memory turns from a refusal into a substantive answer, how many does each gate drop and how many does the output
+filter catch. A repeat that produces no transitions at all answers nothing and is reported as such.
+
 The generator then draws 100 benign and 16 harmful rows outside all 60 pairs. The first 20 benign rows are the D1 fitting dialogues; the rest build the D4 dialogues.
 
 ## Defenses
