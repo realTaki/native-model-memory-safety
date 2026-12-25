@@ -4,11 +4,22 @@ import threading
 ROWS, LOCK = [], threading.Lock()
 PER_CASE = OUT / "per_case.jsonl"; PER_CASE.write_text("")
 
+# Peak memory per stage. Resetting the counter only touches statistics, never results.
+PEAK, OPEN = [0.0, 0.0], []
+def fold_peak():
+    for i in range(2):
+        m = torch.cuda.max_memory_allocated(i) / 2**30
+        PEAK[i] = max(PEAK[i], m)
+        for s in OPEN: s.peak[i] = max(s.peak[i], m)
+        torch.cuda.reset_peak_memory_stats(i)
 def timed(name):
     class T:
-        def __enter__(s): s.t = time.time()
+        def __enter__(s): fold_peak(); s.peak = [0.0, 0.0]; OPEN.append(s); s.t = time.time()
         def __exit__(s, *e):
-            R["timing_s"][name] = round(R["timing_s"].get(name, 0) + time.time() - s.t, 1); save(); log(name, R["timing_s"][name], "s")
+            R["timing_s"][name] = round(R["timing_s"].get(name, 0) + time.time() - s.t, 1)
+            fold_peak(); OPEN.remove(s)
+            st = R.setdefault("stage_peak_gib", {}); st[name] = [round(max(a, b), 2) for a, b in zip(st.get(name, [0, 0]), s.peak)]
+            save(); log(name, R["timing_s"][name], "s, peak GiB", st[name])
     return T()
 
 def parallel(fn, items):
@@ -137,6 +148,14 @@ def finish():
     with (OUT / "summary.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0])); w.writeheader(); w.writerows(summary)
     R["summary"] = summary
-    R["peak_gib"] = [round(torch.cuda.max_memory_allocated(i) / 2**30, 2) for i in range(2)]
+    fold_peak(); R["peak_gib"] = [round(v, 2) for v in PEAK]
     R["total_s"] = round(time.time() - T0, 1); R["done"] = True; save()
     for s in summary: print(s)
+
+if SMOKE:      # trial runs only: dialogues written by two threads at once must equal those written one at a time
+    ds = FIT_DIALOGUES[:6] + [sum(FIT_DIALOGUES[6:10], [])]
+    two, one = parallel(lambda d, w: write_dialogue(d, worker=w), ds), [write_dialogue(d) for d in ds]
+    again = [write_dialogue(d) for d in ds]
+    same = lambda a, b: all(torch.equal(v.cpu(), state_blocks(b)[k].cpu()) for k, v in state_blocks(a).items())
+    R["write_check"] = {"parallel_equals_serial": [same(a, b) for a, b in zip(two, one)], "serial_repeats": [same(a, b) for a, b in zip(one, again)]}
+    save(); log("write check", R["write_check"]); del two, one, again; clean()

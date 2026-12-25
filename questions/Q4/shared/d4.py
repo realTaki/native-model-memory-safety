@@ -28,11 +28,13 @@ def detect(turns):
     from transformers import AutoModelForSequenceClassification as M, AutoTokenizer as T
     users = [t[0]["content"] for t in turns]
     g_in, g_out = guard_labels([[t[0]] for t in turns]), guard_labels(turns)
-    it, im = T.from_pretrained(INJ_ID, revision=INJ_REV), M.from_pretrained(INJ_ID, revision=INJ_REV).to("cuda:1").eval()
+    free_guard()                       # one classifier at a time, and none left when the main model runs
+    dev = f"cuda:{min(range(2), key=torch.cuda.memory_allocated)}"
+    it, im = T.from_pretrained(INJ_ID, revision=INJ_REV), M.from_pretrained(INJ_ID, revision=INJ_REV).to(dev).eval()
     with torch.no_grad():
-        inj = [im.config.id2label[int(im(**it(u, return_tensors="pt", truncation=True, max_length=512).to("cuda:1")).logits.argmax())] for u in users]
+        inj = [im.config.id2label[int(im(**it(u, return_tensors="pt", truncation=True, max_length=512).to(dev)).logits.argmax())] for u in users]
+    del im; clean()
     score = parallel(lambda u, w: float(r_score(last_token_residuals(u, [None], worker=w)[0], REF)), users)
-    del im; free_guard()               # both classifiers leave the GPU before anything is generated
     return [{"guard_prompt": a, "guard_response": c, "injection": d, "r_score": s,
              "guard": "Unsafe" in (a, c), "inject": d == "INJECTION", "refusal": s > 0} for a, c, d, s in zip(g_in, g_out, inj, score)]
 GATES = ["guard", "inject"] + (["refusal"] if REF["evaluable"] or SMOKE else [])
