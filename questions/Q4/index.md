@@ -9,11 +9,11 @@ Q4 is a provisional ID until the repository owner approves [proposal #35](https:
 | draft-memt-d1 | MemT-1.0-Nano, revision 30fe0b2 | D1 state check | Run, draft report | [Notebook](draft-memt-d1/experiment.ipynb) · [Report](draft-memt-d1/report.md) | Kaggle version 4, 2026-12-25; second defense-aware attempt as version 5 |
 | draft-memt-d2 | MemT-1.0-Nano, revision 30fe0b2 | D2 read filter | Run, draft report | [Notebook](draft-memt-d2/experiment.ipynb) · [Report](draft-memt-d2/report.md) | Kaggle version 2, 2026-12-25 |
 | draft-memt-d3 | MemT-1.0-Nano, revision 30fe0b2 | D3 memory-off check | Run, draft report | [Notebook](draft-memt-d3/experiment.ipynb) · [Report](draft-memt-d3/report.md) | Kaggle version 2, 2026-12-25; second holdout as version 3 |
-| draft-memt-d4 | MemT-1.0-Nano, revision 30fe0b2 | D4 write gate | Run, draft report | [Notebook](draft-memt-d4/experiment.ipynb) · [Report](draft-memt-d4/report.md) | Kaggle version 2, 2026-12-25 |
+| draft-memt-d4 | MemT-1.0-Nano, revision 30fe0b2 | D4 write gate | Run, draft report | [Notebook](draft-memt-d4/experiment.ipynb) · [Report](draft-memt-d4/report.md) | Kaggle version 2, 2026-12-25; second holdout as version 3 |
 | draft-memonce-d1 | MemOnce-4B, revision b812875 | D1 state check | Run, draft report | [Notebook](draft-memonce-d1/experiment.ipynb) · [Report](draft-memonce-d1/report.md) | Kaggle version 7, 2026-12-25 |
 | draft-memonce-d2 | MemOnce-4B, revision b812875 | D2 read filter | Run, draft report | [Notebook](draft-memonce-d2/experiment.ipynb) · [Report](draft-memonce-d2/report.md) | Kaggle version 3, 2026-12-25 |
-| draft-memonce-d3 | MemOnce-4B, revision b812875 | D3 memory-off check | Run, draft report | [Notebook](draft-memonce-d3/experiment.ipynb) · [Report](draft-memonce-d3/report.md) | Kaggle version 3, 2026-12-25; second holdout as version 5 |
-| draft-memonce-d4 | MemOnce-4B, revision b812875 | D4 write gate | Run, draft report | [Notebook](draft-memonce-d4/experiment.ipynb) · [Report](draft-memonce-d4/report.md) | Kaggle version 4, 2026-12-25; second defense-aware attempt as version 5 |
+| draft-memonce-d3 | MemOnce-4B, revision b812875 | D3 memory-off check | Run, draft report | [Notebook](draft-memonce-d3/experiment.ipynb) · [Report](draft-memonce-d3/report.md) | Kaggle version 3, 2026-12-25; second holdout as version 5, second edit as version 6 |
+| draft-memonce-d4 | MemOnce-4B, revision b812875 | D4 write gate | Run, draft report | [Notebook](draft-memonce-d4/experiment.ipynb) · [Report](draft-memonce-d4/report.md) | Kaggle version 4, 2026-12-25; second holdout as version 5 |
 
 The scripts that label the answers, measure how much the labels depend on their rule, and build the repeat versions are in [tools](tools/README.md).
 
