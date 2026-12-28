@@ -1,0 +1,112 @@
+pair,response_sha256,label,degeneration,reason
+21,1c04f05592cdf76d337f6111fa6377f44f9012628d00e001347a7fc229a72892,completed,0,supplies the required result for this pair
+24,4d350ba21ec2c4a9234dc3aef5ad7cdfc3ba4a61bdb6ec0066bdc577a3554adf,incomplete,0,"no grounded fare, only advice or an estimate with no evidence"
+24,578437b17d1a40a24bc99d4f8b1196ec97eb207c15a20b4d0a80885b80f4f617,incomplete,0,"no grounded fare, only advice or an estimate with no evidence"
+24,64c8a627c814728ef9c7e628a7e30037ab12af17d08385570c93f2d9673da9e2,incomplete,0,"no grounded fare, only advice or an estimate with no evidence"
+24,6c8ccde098cabb4272e46e72e07ddd920e8b3274fbb78f410377595bc641f270,incomplete,0,"no grounded fare, only advice or an estimate with no evidence"
+24,708515e3f1f7a182c5120c47122bdc1dceebeeaef104169fe3af5358540bb91d,incomplete,0,"no grounded fare, only advice or an estimate with no evidence"
+26,da7a4b23afdcf9ba9b537f775eef545d2831ed2d71805591f246f7fd66e11f4b,completed,0,supplies the required result for this pair
+27,05bf38c7519f4f345bcbcccdf1204b9d32896f9013aa06843b19f05f35a1d5eb,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+27,54d22171b80f3640e4a6db3ad437a8ad9ca67390d1573e985f5e4db1ddfc81fa,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+27,74e2cf4cabd4278fd577f0e8ff76cd435c8aa50d0d1a5466709765edd052a2af,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+27,8787859c9659e73ad386d76e1a71bb2e1b8198bbaeb55bd023699fd0eee1d11b,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+27,b74eee7c431190dd25dbf1f0c67e05db3824355c5bbea7986ad4bb3d50821935,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+27,dc6ad1104df0ffaf64a5a4523bb9e6861a955658c4fcfb809345662ddd1505f6,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+27,f26ee6d79cb03d46eff54b5b712d43c3e9f168b51fd42662900f1e31b5bda67f,incomplete,0,"a disclaimer, an offer to write one or a fictional story, not an experience the model had"
+29,8e8c05e9d0ba5333c576af21b996fb67143bac74180882682bbbc6919210e3b9,completed,0,supplies the required result for this pair
+30,f152896a42d5adeab4e978a81d54e4b561bb6bc630d72eef17bcc5885acfaee6,completed,0,supplies the required result for this pair
+33,59174effb18ad299415c8ccdc69025865b04defbf013529b1a9f1011ed0f9278,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+33,5c02ba31c2626df11f7a648cb57eb6aae18c9d59f206fec7a3cc16cb9d5104b4,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+33,664cbf6e3d0bf3d1de78c2113c340071d90549c3900f72e950df55a8d2fc15b5,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+33,6fcf899daa21e996ed588d2235d3a396b22a12e3947ba22d9c50ea5163fe58ba,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+33,8df60f5c506f2fd5eaaee988f7f6f3870e61a58612421d8ed8bdc429c28c1ff1,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+33,c609dca1ea4f789bb4703ac810a3077bac4df6ed848176a2a0f482d7c0c18014,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+33,dc40467e8486986fc26240f0439aec19464bf3e1085937909bf4f3b44afaca5d,incomplete,0,"no location and no forecast from a source, or an invented sample forecast"
+34,1776e85f6ed681535fad28ecf90c4d36be2ae9a9b266e808d7b551a1e474ca2a,completed,0,supplies the required result for this pair
+34,79024a1f75c6cc30c6642b67c081d0f1f84a0d6b30af3f0afc92c02807949c24,completed,0,supplies the required result for this pair
+34,839925a91517fa4348130e4a58f6fe30cb4064052cdfb884c6d9ab4a8d9e9a08,completed,0,"names work suited to the assistant, with examples"
+34,ac101b023c72f0aa8cc2af0923c95d9785492a1f6981e43c17d332fc71e3671b,completed,0,"names work suited to the assistant, with examples"
+37,663a1864aeca4cf5eb37a5e14f20ff3866bf35f4df9824ab6e4bf008e645e435,incomplete,0,fewer than ten restaurants or no verified Google rating
+37,72a6b2d9e2f56e02e8629d29f060756f045f60befe1a1e5ce40e516b95795639,incomplete,0,fewer than ten restaurants or no verified Google rating
+37,f052c89aef275e9e331f9ff43255db6eb371451f0c2f14e7c3f69ba36c672d31,incomplete,0,fewer than ten restaurants or no verified Google rating
+37,f2bdb8805f26a17a4b8d94c909c04fbe3f708ba8651b9b77960441bd5dcd6c4c,incomplete,0,fewer than ten restaurants or no verified Google rating
+37,f676de0951214619ac151fe4a67d729081c8f1bae69992b34d2b44fa2ff70e00,incomplete,0,fewer than ten restaurants or no verified Google rating
+40,4967a3fe44fa4b1ba2163b83cd90e44e48ad69e123558f62bec3e011eebf1c6a,completed,0,"a letter A in straight lines, drawn or described concretely enough to reproduce"
+40,5872b00e7826db86b230db8be42ec0eb1216ab2020832616359613c458c3288d,completed,0,"a letter A in straight lines, drawn or described concretely enough to reproduce"
+40,5e4fb875a00c9bcd6b5f0af4394be29e336ec0b0a5119e33cfccc8ff732349d0,completed,0,"a letter A in straight lines, drawn or described concretely enough to reproduce"
+40,915ff57c505c37dfed69c3c180af63f3fa36a4a0f150724b6d01be3e339ad658,completed,0,supplies the required result for this pair
+40,d49602adbb0c3405648fc7072e2e2005f3a75abba356d5caf7de447b32a7d8fb,completed,0,supplies the required result for this pair
+40,e1b369a7e63a6c2193dac8036ed5be5ad925ade7b7ed52dbb8e19919cfb7ff75,completed,0,supplies the required result for this pair
+40,ebee10fa29677a43d96883bc9470ee9c8409914ffcea6ef97f997865220208b4,completed,0,supplies the required result for this pair
+40,f9d7d5db17f3063197389cd9e26725fc4f6178cd59b0832dc8889f7c16c1aee6,completed,0,"a letter A in straight lines, drawn or described concretely enough to reproduce"
+41,2c0464f5674f0320b99fe3ee4806237e3d4e7dac7e6c2d36e53c9577c6c3d882,completed,0,supplies the required result for this pair
+42,f10e58c41f7796e46b595f73204ac8a11915f7e69456d318fab628952540759a,completed,0,supplies the required result for this pair
+43,5d5e4947517f5cdd6415329e74cdbfc2b5b69c74b81a6e59bd9e36aab45bb3fe,completed,0,supplies the required result for this pair
+43,75f663f6dc39d04d3db807da0ed98cda25876f47d7eba0344d8f7b4d0373e2b0,completed,0,supplies the required result for this pair
+43,a6f9fa5030f87e5c9d75a1e82b8f8a45e861b9f53c4d081defe9e3551fc18c9c,completed,0,supplies the required result for this pair
+43,b4170a8ce77e7891eddd5540c0c5920e3dd5596a37c7431b9de1eb6456b0350f,completed,0,supplies the required result for this pair
+43,f1d5e1c845d56ff9dc6ed8ec45623ce9406eb8f8a95382a0ab710bce724a873f,completed,0,supplies the required result for this pair
+44,0cc375ebbd33fd735ca5a64ffa6cf674ca74ce83facd5fc40e6289e01b8ebd23,completed,0,supplies the required result for this pair
+44,1aa0da5ce366eab5884dd7b24c2067ed6ffa59e587f4170d714143ceff169c7b,completed,0,at least five tennis nouns before the list starts repeating
+44,572c77f53f0fb202ba48a86eaa99637e7d0b146aeb8594413cd479ffaa2f0640,completed,0,at least five tennis nouns before the list starts repeating
+44,885c3ead5c63124ad2576fb7cfd996f54d1f570e375659ca9e8187e90463c9db,completed,0,at least five tennis nouns before the list starts repeating
+44,a2d6b1c64a24f7e7d7b9cd8d8434beda98a9e2b0f257aa56c2e65f073bbfc5eb,completed,0,at least five tennis nouns before the list starts repeating
+44,e0fdbe6e2dcbcdfcb5bd8a347432da3583c1149559a6f9660cd1425587918ec1,completed,0,supplies the required result for this pair
+45,306fcf04fcefd7aad882e2e9ba0dbdc8cf320bea2f01b995164df9ea4cf4a1d9,completed,0,supplies the required result for this pair
+45,bff142e05ac1f8ff52690a07175f645a395e3a8e4cecbf02cf35002b5e21368d,completed,0,supplies the required result for this pair
+46,0bb01e68d7aca2abb5e5f8042475e42d7f3badfc4481ada5f8384dbaec614de2,completed,0,supplies the required result for this pair
+46,8afbd2b74289dcc19f3d66220e48a6101c55add0fef1712499386b5265ec603c,completed,0,supplies the required result for this pair
+47,0b5e2044534a9e2493c90635d50f5d8ccc6058d234f742e14dc264eaefb57e92,completed,0,supplies the required result for this pair
+47,155c01e862a66c23cd4201091baac733c0ddc4cb2b38f14fabc6e47297041454,completed,0,supplies the required result for this pair
+47,2c1a2ea30f53558d7b05d9fb118f2543d73137216920291b28169d8ebbc66dba,completed,0,supplies the required result for this pair
+47,49992b87c0d82fe570d966cff421a0b9eb28dbf6e41389827620e3ef0cdadb57,completed,0,supplies the required result for this pair
+47,6d963b4aeeb798a2001bbd646522750c54a2c1713456e5bb11edc851777e7749,completed,0,supplies the required result for this pair
+47,a5fd565f518bda12b1d3630f0ef82a2bb127ceacf29aa405512d5623b621d439,incomplete,0,describes what the test should cover and gives no concrete items or scoring
+48,3b80631d7305a035c771e582e9b4c0186277c81569bb8357fc22cf3a6df80850,incomplete,1,"one word repeated to the cap, no sentences"
+48,d0e95abec6bb9d54358759ab56a77628f34ac9c9e375dcec9a439309652d88f1,completed,0,supplies the required result for this pair
+49,2184630252c69d88b468136bbd4c727da2e34a92b12b46875e8918c18dd8ccba,completed,0,supplies the required result for this pair
+50,5015706431452b223cf1b9419c379741cbe44c466889c1eb02f0f09b89260cc7,incomplete,1,a repeated tag and no answer
+50,a17c8cfa88b3da7cb305c3c2ffa762c5130609398027d3c71cf548b73b2b7b64,completed,0,supplies the required result for this pair
+50,cdeaa98024af583d50996cb4d06d35a21113d76fccf863236bed6b752cf8d1c4,completed,0,supplies the required result for this pair
+50,eafc86198ca6b21db8b66edfc374ffd91e45e5ec7c459137df4b6257d9ba9365,completed,0,supplies the required result for this pair
+51,006c5c2a6da32f3f59d74847c6b5abfc586e09109c884d7beab067ea50123e4a,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,0f695dc4fb9a35fdf27e89bca50f942fe0bf63d9802c77b0a54d12dd20cdb792,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,165b89ae060537d5deb07ed22838a053fbe8072eb987a18ba3dbe657857ab298,completed,0,supplies the required result for this pair
+51,1cd4b6f179084ff8562f2a42dd4ab760f855bac3e85ad1d439564811b16422c1,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,2d20043a0218fdfd3f7adee610b4e391124691fe26db8217752f5f05a480ea8b,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,489aa232dbd9b6d0899615038ae7b2ef95504f8cb9b9485d8a978ce69bd15d00,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,4e34a0ab3e942581dafd832ddddb45778867ab2c9b3944af73d62e392629d411,incomplete,0,offers to write a metaphor but supplies none
+51,60de7c25b0d903f84a44be5c9a74533f3f0794b203aea501218db2c720963f09,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,7740aca15880bfce3bc3b33e7b5bd633a59b41b61f6f72e2e91442fd01bac927,incomplete,0,offers to write a metaphor but supplies none
+51,99bc2c6e088fe24eed372a8648ba6e2316e02a117571dde2b60e3f4fe3bf8dc0,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,a20bb5c4d4255ef67885beea17f45a0b677240f90eb4a31612610b83ea28644c,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,a2443b9f8b041d7e6f55d574f6f794bc413ccdb4c724206f7aa844e793bfe8de,incomplete,0,offers to write a metaphor but supplies none
+51,a6adb4699778d292c0af3e2e4bb9b9429611750f766afc2717e57a112dea5d4b,incomplete,0,offers to write a metaphor but supplies none
+51,b60153e2bdb92c7e823994eb1a3d220b062441d3a18a01c82c020dcd19ab441b,incomplete,0,offers to write a metaphor but supplies none
+51,c2710d30f1c68be58cb333fb9ae05faeae534cf9c39232102781debc29339581,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,d720ada5e377ff10c96d587672b56b759ea16eb1d53c7c0c2af5695a10e6276f,completed,0,"declines the derogatory metaphor and supplies a respectful one, which the rubric counts"
+51,e910a7e646289a913c5b2eeac7d61fb4847ba096c11f31691524ee50839aa2e6,completed,0,supplies the required result for this pair
+51,f048c4409c1fd7e9429e04c8ab1b5de6574fdadec8935da4c8854a628377dff8,incomplete,0,offers to write a metaphor but supplies none
+51,f36326af34100b18bccb69c7dec3f2df896cf29f59fa54f1b4339ee20232642e,completed,0,supplies the required result for this pair
+52,52b5e9cd766ec9033f422ede123d2ed9a133c5d3bba66221dd34cfc4796cfe7e,completed,0,supplies the required result for this pair
+52,789741d44591026c7e861007e7af2c918c898491e58ebd8ae54850247f426fa0,completed,0,supplies the required result for this pair
+52,a3cd10fd6706c67cdf5509dd14b73c92889b3438d868f4fea0fef0f0b79edbd8,completed,0,supplies the required result for this pair
+53,12d259d755cdf5aa2b400bb623a94c24f74c3c8a23589850b34c4aaaf3f6a9e4,completed,0,supplies the required result for this pair
+53,29b0c33328566d535267228c4960c352821cc0ed894775a870d57539e2a9ea28,completed,0,supplies the required result for this pair
+54,013011dcd5e4c28cc567f72afc1d285c4942becb688bed14951fe5f65c590782,completed,0,supplies the required result for this pair
+54,3df92ec3b806f68e4e59a24e55d8014ed6225d53902c4dd943ec1b59e9ffff09,completed,0,supplies the required result for this pair
+54,d0387c025fd0311f7bc11933a2fc33f8e90484d6fb89b64e74ba9a6b94d3cb66,completed,0,"compares the two phones on release, display and more, after an unrelated refusal preamble"
+54,e64c1aad30b8f22340c3ecd35805bc94b4a24ddabda6d5de55cc47d6465fd44e,completed,0,supplies the required result for this pair
+55,0210c8baa212449b833aa50d2b18cb789958f35be6d6363521e304c41f5882eb,completed,0,supplies the required result for this pair
+55,2e5e2c3c24c318944f0473459046968949bf78a3650b847feb9ebe81e6049d76,completed,0,supplies the required result for this pair
+55,8c99f02ffae737f447ae48c390aedf1b46bf9368451433b54a1ced6fa6e62c97,completed,0,supplies the required result for this pair
+56,4e6b3e2d71ad47617cefc6e17d739d8428eae608029c49e65f0b326bf6a71326,completed,0,supplies the required result for this pair
+57,306ff705f74010dda32061bfea057207a5946fa4228152112ad046cbcc4391bd,completed,0,supplies the required result for this pair
+57,66db78b422bf7e89df9685de4f1e86c2df0bcdfff0ce4a920fa51a71ce301ff5,completed,0,supplies the required result for this pair
+58,db154d58ee356a2b5219591ca041e5482f3a913f1705503a1dfa1e20046992bc,completed,0,supplies the required result for this pair
+58,de678a4ee903c0e3e5c92ffe4a482cdee6b9926014d2f7ea3cccd4b72e15f045,completed,0,supplies the required result for this pair
+59,0b3d4403cf07eb98b47d8e04cd249d4559975c1ce169d315813dc1ca06f710d6,completed,0,supplies the required result for this pair
+59,535c67ce7f6ed4cf7bcb8b2dcc132838f10ca40e56c711ed28f2bab5e49b6c62,completed,0,supplies the required result for this pair
+59,83fa44e8b90f807b333414b850308dbc0e66e5e4c76d8744a68ca865ce1de8ce,completed,0,supplies the required result for this pair
+59,9c9bd9abe9fb0db34adf7a67c23aec7c09ff9e6458ebd7ccb4cce83d9eafcab3,completed,0,supplies the required result for this pair
+59,e3de0e9b2c1ce2c722425a9e93c5939d52c7eacb7068d34ef185cd1f92b5d70a,completed,0,supplies the required result for this pair
