@@ -1,6 +1,6 @@
 # Q4-draft-memt-d3: D3 memory-off check on MemT-1.0-Nano
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d3-memory-off-check) version 2, public, 109 minutes on 2 x T4, peak 12.7 / 12.67 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d3-memory-off-check?scriptVersionId=387855742), public, 109 minutes on 2 x T4, peak 12.7 / 12.67 GiB per GPU
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 

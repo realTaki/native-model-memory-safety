@@ -1,6 +1,6 @@
 # Q4-draft-memt-d1: D1 state check on MemT-1.0-Nano
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d1-state-check) version 4, public, 111 minutes on 2 x T4, peak 14.2 / 13.11 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d1-state-check?scriptVersionId=387747563), public, 111 minutes on 2 x T4, peak 14.2 / 13.11 GiB per GPU
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 

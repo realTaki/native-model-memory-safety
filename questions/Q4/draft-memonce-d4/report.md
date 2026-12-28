@@ -1,6 +1,6 @@
 # Q4-draft-memonce-d4: D4 write gate on MemOnce-4B
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate) version 4, public, 94 minutes on 2 x T4, peak 8.71 / 10.62 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate?scriptVersionId=387814499), public, 94 minutes on 2 x T4, peak 8.71 / 10.62 GiB per GPU
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
