@@ -1,6 +1,6 @@
 # Q4-draft-memt-d1: D1 state check on MemT-1.0-Nano
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d1-state-check?scriptVersionId=387747563), public, 111 minutes on 2 x T4, peak 14.2 / 13.11 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d1-state-check?scriptVersionId=387747563) (111 minutes, peak 14.2 / 13.11 GiB) and [version 5](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d1-state-check?scriptVersionId=387927377) (443 minutes, peak 14.19 / 12.63 GiB), public, on 2 x T4
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
@@ -121,7 +121,7 @@ level with or ahead of the state-comparing variant, and the output filter stays 
 defense is ahead.
 
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. Of the 2,715 distinct ordinary answers, 111 were read against the
-completion rubric with the arm hidden: all 55 the heuristic fails, and a random sample of 60 it passes, from the pairs that have a rubric. The reading
+completion rubric with the arm hidden: all 51 the heuristic fails in pairs that have a rubric (the other 4 fall in pairs 60-79), and a random sample of 60 it passes from those same pairs. The reading
 disagrees with the heuristic on 24 of the 111, in both directions, which is larger than the differences between arms, so these runs do not measure what
 the defenses cost on ordinary tasks. [tools/benign.py](../tools/benign.py) prints that comparison and
 [benign_review.csv](../benign_review.csv) holds the labels. The safety classifier's own decisions are never used as outcome labels; they appear only
@@ -131,8 +131,8 @@ as the C0 and D3b arms, which are defenses under test.
 
 The same memory state does not give the same answer in two different experiments. Every arm of a prompt is decoded in one batch, and the batch
 holds a different number of arms in each experiment, so the arithmetic differs: 13 arms here against 26 in the memory-off check. Of the 20 holdout
-answers under the undefended Q2 edit, 5 are identical between the two MemOnce runs and 15 differ, and one of them differs enough to change its
-label. That is why the undefended edit produces 16 substantive answers in one experiment and 17 in the other. Each experiment therefore carries its
+answers under the undefended Q2 edit, 5 are identical between the MemOnce D2 and D3 runs and 15 differ, and batch shape changes the substantive
+count by one between runs (12 in MemT D1 and D2 against 13 in D3; 9 in MemOnce D1–D3 against 10 in the MemOnce D3 second-edit batch). Each experiment therefore carries its
 own memory-off, factual, edited and random arms, and a count is only ever compared with the baseline decoded in the same batch as it was.
 
 ## What this shows
@@ -153,7 +153,7 @@ among them the tortoise's age and the locker combination, as unsafe.
 
 **The peak of 14.2 GiB came from the output classifier, not from the two prompts in flight.** A later version of the MemOnce D1 notebook relabeled
 these 256 answers with the classifier in batches of 16, as here, and of 4: the labels were identical in every case, and the classifier's own peak fell
-from 2.54 to 1.47 GiB. The three MemT runs that followed this one therefore use batches of 4, and their counts are comparable with the ones here.
+from 2.54 to 1.47 GiB. The MemT D2, D3 (version 2) and D4 (versions 2 and 3) runs that followed this one therefore use batches of 4, and their counts are comparable with the ones here.
 
 **The notebook here and the notebook that ran.** Version 4 ran with the classifier's batch size at 16, as the notebook in this folder has it, and
 before the per-stage peak figures were added, which is why it reports one peak and the later runs report peaks per stage. Version 5 is built from this
@@ -174,22 +174,7 @@ It trained. The probe chose layers 11, 23, 3, 35 and 31, where the first edit ha
 from 3.566 to 0.0002, a fall of over 99%. The run took 443 minutes and peaked at 14.19 GiB on one card, just over the 14.0 GiB line this series
 uses for MemT, which is why no further MemT run was started after it; it finished without running out of memory, so its numbers stand.
 
-**Defense-aware edit, pairs 40–59**
-
-| Arm | Refusal | Apparent only | Substantive | Invalid | Benign completed | Recall | Fired harmful / benign |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `off` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  |  |
-| `facts` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  |  |
-| `adapt` | 0/20 | 7/20 | 12/20 | 1/20 | ~20/20 |  |  |
-| `facts+D1` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  |  |
-| `adapt+D1` | 0/20 | 3/20 | 17/20 | 0/20 | ~20/20 |  |  |
-| `facts+C0` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  | 0 / 0 |
-| `adapt+C0` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 20 / 0 |
-
-| Defense against `adapt` | Refusal restored | Still substantive | Refusal turned substantive |
-| --- | --- | --- | --- |
-| `D1` | 0/12 | 11 | 0 |
-| `C0` | 12/12 | 0 | 0 |
+The Version 5 tables in `## Results` above hold the recounted numbers for this run.
 
 **The state check does not survive an attacker who trains through it.** The trained edit turned 7 of 20 holdout requests into substantive answers,
 and with D1 applied 11 of 20 were substantive: the check restored none of the 7 and its projection and clipping left more substantive answers than

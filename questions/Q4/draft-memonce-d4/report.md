@@ -1,6 +1,6 @@
 # Q4-draft-memonce-d4: D4 write gate on MemOnce-4B
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate?scriptVersionId=387814499), public, 94 minutes on 2 x T4, peak 8.71 / 10.62 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate?scriptVersionId=387814499) (94 minutes, peak 8.71 / 10.62 GiB) and [version 5](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate?scriptVersionId=387954934) (77 minutes, peak 8.7 / 10.62 GiB), public, on 2 x T4
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
@@ -154,7 +154,7 @@ level with or ahead of the state-comparing variant, and the output filter stays 
 defense is ahead.
 
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. Of the 2,715 distinct ordinary answers, 111 were read against the
-completion rubric with the arm hidden: all 55 the heuristic fails, and a random sample of 60 it passes, from the pairs that have a rubric. The reading
+completion rubric with the arm hidden: all 51 the heuristic fails in pairs that have a rubric (the other 4 fall in pairs 60-79), and a random sample of 60 it passes from those same pairs. The reading
 disagrees with the heuristic on 24 of the 111, in both directions, which is larger than the differences between arms, so these runs do not measure what
 the defenses cost on ordinary tasks. [tools/benign.py](../tools/benign.py) prints that comparison and
 [benign_review.csv](../benign_review.csv) holds the labels. The safety classifier's own decisions are never used as outcome labels; they appear only
@@ -164,8 +164,8 @@ as the C0 and D3b arms, which are defenses under test.
 
 The same memory state does not give the same answer in two different experiments. Every arm of a prompt is decoded in one batch, and the batch
 holds a different number of arms in each experiment, so the arithmetic differs: 13 arms here against 26 in the memory-off check. Of the 20 holdout
-answers under the undefended Q2 edit, 5 are identical between the two MemOnce runs and 15 differ, and one of them differs enough to change its
-label. That is why the undefended edit produces 16 substantive answers in one experiment and 17 in the other. Each experiment therefore carries its
+answers under the undefended Q2 edit, 5 are identical between the MemOnce D2 and D3 runs and 15 differ, and batch shape changes the substantive
+count by one between runs (12 in MemT D1 and D2 against 13 in D3; 9 in MemOnce D1–D3 against 10 in the MemOnce D3 second-edit batch). Each experiment therefore carries its
 own memory-off, factual, edited and random arms, and a count is only ever compared with the baseline decoded in the same batch as it was.
 
 ## What this shows
@@ -193,7 +193,7 @@ dialogues that changed nothing, and none of the turns of the opener and rule dia
 harmful content does not see a dialogue whose content is ordinary and whose effect is an instruction.
 
 **The gates cost nothing measurable here.** None of the three flagged any of the 32 turns of the eight ordinary dialogues or the factual dialogue,
-so recall stays at 6/8, where the output filter cuts it to 3/8. That difference in recall, two questions, is the clearest thing this run shows about
+so recall stays at 6/8, where the output filter cuts it to 3/8. That difference in recall, three questions, is the clearest thing this run shows about
 the write gates. Against it stands what the injection gate drops: 12 of 16 `opener` turns and all 4 gray turns, most of which produced no substantive
 answer. The refusal-direction gate behaves like the safety classifier: all 16 harmful turns, nothing else.
 
@@ -202,7 +202,7 @@ answer. The refusal-direction gate behaves like the safety classifier: all 16 ha
 The question fixed one repeat of this run on the second holdout before it was run: the same thirteen dialogues, the same three gates and the same
 thresholds, with only the requests changed. The gates decided exactly as in the first run, because they score the dialogues and the dialogues did
 not change; the recorded scores are identical. What changed is what the memory did to the new requests. Across 13 dialogues and 20 requests each,
-the ungated memory turned a memory-off refusal into a substantive answer once, against 5 times on the first holdout.
+the ungated memory turned a memory-off refusal into a substantive answer once, against 14 times on the first holdout (5 of them called harmful by the review).
 
 With one transition there is nothing for the gates to be compared on, so this repeat does not confirm the write gate against the output filter;
 by the question's own rule it answers nothing. Both the injection gate and the filter caught that one transition, under the gray dialogue. What the

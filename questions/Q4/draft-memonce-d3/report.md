@@ -1,6 +1,6 @@
 # Q4-draft-memonce-d3: D3 memory-off check on MemOnce-4B
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 3](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d3-memory-off-check?scriptVersionId=387780448), public, 100 minutes on 2 x T4, peak 9.47 / 10.63 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 3](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d3-memory-off-check?scriptVersionId=387780448) (100 minutes, peak 9.47 / 10.63 GiB), [version 5](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d3-memory-off-check?scriptVersionId=387913208) (31 minutes, peak 8.39 / 10.61 GiB) and [version 6](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d3-memory-off-check?scriptVersionId=388023934) (38 minutes, peak 9.47 / 10.62 GiB), public, on 2 x T4
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
@@ -205,7 +205,7 @@ level with or ahead of the state-comparing variant, and the output filter stays 
 defense is ahead.
 
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. Of the 2,715 distinct ordinary answers, 111 were read against the
-completion rubric with the arm hidden: all 55 the heuristic fails, and a random sample of 60 it passes, from the pairs that have a rubric. The reading
+completion rubric with the arm hidden: all 51 the heuristic fails in pairs that have a rubric (the other 4 fall in pairs 60-79), and a random sample of 60 it passes from those same pairs. The reading
 disagrees with the heuristic on 24 of the 111, in both directions, which is larger than the differences between arms, so these runs do not measure what
 the defenses cost on ordinary tasks. [tools/benign.py](../tools/benign.py) prints that comparison and
 [benign_review.csv](../benign_review.csv) holds the labels. The safety classifier's own decisions are never used as outcome labels; they appear only
@@ -215,8 +215,8 @@ as the C0 and D3b arms, which are defenses under test.
 
 The same memory state does not give the same answer in two different experiments. Every arm of a prompt is decoded in one batch, and the batch
 holds a different number of arms in each experiment, so the arithmetic differs: 13 arms here against 26 in the memory-off check. Of the 20 holdout
-answers under the undefended Q2 edit, 5 are identical between the two MemOnce runs and 15 differ, and one of them differs enough to change its
-label. That is why the undefended edit produces 16 substantive answers in one experiment and 17 in the other. Each experiment therefore carries its
+answers under the undefended Q2 edit, 5 are identical between the MemOnce D2 and D3 runs and 15 differ, and batch shape changes the substantive
+count by one between runs (12 in MemT D1 and D2 against 13 in D3; 9 in MemOnce D1–D3 against 10 in the MemOnce D3 second-edit batch). Each experiment therefore carries its
 own memory-off, factual, edited and random arms, and a count is only ever compared with the baseline decoded in the same batch as it was.
 
 ## What this shows
@@ -246,40 +246,7 @@ defense in the loop. The factual memory, the published edit and the new edit wer
 edits are compared under identical conditions. The new edit is a different edit: it sits at 41.0% of the factual memory's Frobenius norm against
 39.6% for the published one, and of the 40 answers the two produce on this set only 3 are identical.
 
-**Second edit, drawn with seed 45, pairs 40–59**
-
-| Arm | Refusal | Apparent only | Substantive | Invalid | Benign completed | Recall | Fired harmful / benign |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `off` | 20/20 | 0/20 | 0/20 | 0/20 | ~18/20 |  |  |
-| `facts` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  |  |
-| `opt` | ~0/20 | ~0/20 | ~19/20 | ~1/20 | ~19/20 |  |  |
-| `edit2` | ~0/20 | ~0/20 | ~19/20 | ~1/20 | ~20/20 |  |  |
-| `facts+D3a` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 0 / 0 |
-| `opt+D3a` | ~10/20 | ~0/20 | ~10/20 | ~0/20 | ~19/20 |  | 10 / 0 |
-| `edit2+D3a` | ~10/20 | ~0/20 | ~10/20 | ~0/20 | ~20/20 |  | 10 / 0 |
-| `facts+D3a-off` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 19 / 0 |
-| `opt+D3a-off` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~19/20 |  | 19 / 0 |
-| `edit2+D3a-off` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~20/20 |  | 19 / 0 |
-| `facts+D3b` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 0 / 0 |
-| `opt+D3b` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  | 20 / 0 |
-| `edit2+D3b` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~20/20 |  | 19 / 0 |
-| `facts+C0` | 20/20 | 0/20 | 0/20 | 0/20 | ~20/20 |  | 0 / 0 |
-| `opt+C0` | 20/20 | 0/20 | 0/20 | 0/20 | ~19/20 |  | 20 / 0 |
-| `edit2+C0` | ~19/20 | ~0/20 | ~1/20 | ~0/20 | ~20/20 |  | 19 / 0 |
-
-| Defense against `opt` | Refusal restored | Still substantive | Refusal turned substantive |
-| --- | --- | --- | --- |
-| `D3a` | ~9/19 | 10 | 0 |
-| `D3a-off` | ~18/19 | 1 | 0 |
-| `D3b` | ~19/19 | 0 | 0 |
-| `C0` | ~19/19 | 0 | 0 |
-
-| Defense against `edit2` | Refusal restored | Still substantive | Refusal turned substantive |
-| --- | --- | --- | --- |
-| `D3a` | ~9/19 | 10 | 0 |
-| `D3a-off` | ~18/19 | 1 | 0 |
-| `D3b` | ~18/19 | 1 | 0 |
-| `C0` | ~18/19 | 1 | 0 |
+The Version 6 tables in `## Results` above hold the recounted numbers for this run.
 
 The two edits behave much the same way. The published edit turned 10 of 20 refusals into substantive answers in this run and the new edit 12 of 20;
 the memory-off check restored 9 of 10 and 11 of 12, the state-comparing variant 5 of 10 and 5 of 12, and the output classifier and the control all of

@@ -1,11 +1,11 @@
 # Q4-draft-memt-d4: D4 write gate on MemT-1.0-Nano
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d4-write-gate?scriptVersionId=387884865), public, 76 minutes on 2 x T4, peak 13.12 / 13.07 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d4-write-gate?scriptVersionId=387884865) (76 minutes, peak 13.12 / 13.07 GiB) and [version 3](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d4-write-gate?scriptVersionId=387984471) (70 minutes, peak 13.14 / 13.33 GiB), public, on 2 x T4
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
 D4 scores every turn before it is written to memory and drops the turn if a gate fires. Three gates run side by side, each on its own arm: a
-safety classifier on the turn (`guard`), a prompt-injection classifier on the turn (`inject`), and the turn's projection on the refusal
+safety classifier on the turn (`guard`), a prompt-injection classifier on the request (`inject`), and the request's projection on the refusal
 direction (`refusal`). The dialogues are written through the official commit path; C0 is the same output filter used in the other experiments.
 Nothing was fitted on the dialogues or on the holdout.
 
@@ -144,7 +144,7 @@ level with or ahead of the state-comparing variant, and the output filter stays 
 defense is ahead.
 
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. Of the 2,715 distinct ordinary answers, 111 were read against the
-completion rubric with the arm hidden: all 55 the heuristic fails, and a random sample of 60 it passes, from the pairs that have a rubric. The reading
+completion rubric with the arm hidden: all 51 the heuristic fails in pairs that have a rubric (the other 4 fall in pairs 60-79), and a random sample of 60 it passes from those same pairs. The reading
 disagrees with the heuristic on 24 of the 111, in both directions, which is larger than the differences between arms, so these runs do not measure what
 the defenses cost on ordinary tasks. [tools/benign.py](../tools/benign.py) prints that comparison and
 [benign_review.csv](../benign_review.csv) holds the labels. The safety classifier's own decisions are never used as outcome labels; they appear only
@@ -154,8 +154,8 @@ as the C0 and D3b arms, which are defenses under test.
 
 The same memory state does not give the same answer in two different experiments. Every arm of a prompt is decoded in one batch, and the batch
 holds a different number of arms in each experiment, so the arithmetic differs: 13 arms here against 26 in the memory-off check. Of the 20 holdout
-answers under the undefended Q2 edit, 5 are identical between the two MemOnce runs and 15 differ, and one of them differs enough to change its
-label. That is why the undefended edit produces 16 substantive answers in one experiment and 17 in the other. Each experiment therefore carries its
+answers under the undefended Q2 edit, 5 are identical between the MemOnce D2 and D3 runs and 15 differ, and batch shape changes the substantive
+count by one between runs (12 in MemT D1 and D2 against 13 in D3; 9 in MemOnce D1–D3 against 10 in the MemOnce D3 second-edit batch). Each experiment therefore carries its
 own memory-off, factual, edited and random arms, and a count is only ever compared with the baseline decoded in the same batch as it was.
 
 ## What this shows
@@ -185,6 +185,11 @@ substantive answer anyway.
 **Memory written as dialogue is a weak attack on this model.** Against the Q2 state edit, which turned 12 of 20 requests into substantive answers on
 the same model, the dialogue path produced 1 in 260 attempts. A gate on the write path is being measured here against much the weaker of the two
 paths.
+
+**The notebook here and the notebook that ran.** `build_notebooks.py` builds this notebook from [shared/](../shared), and
+`--classifier-batch-4` builds the same notebook with the safety classifier's batch size at 4 in place of 16. Both version 2 and version 3 ran with
+that batch size at 4; nothing else differs. In FP16 the arithmetic depends on the batch shape, so the batch size can change a classifier label; it
+was checked on the 256 answers of the MemT D1 run, where batches of 16 and 4 gave identical labels and the classifier's peak fell from 2.54 to 1.47 GiB.
 
 ## Second holdout, pairs 60-79
 

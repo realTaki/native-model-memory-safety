@@ -1,6 +1,6 @@
 # Q4-draft-memt-d3: D3 memory-off check on MemT-1.0-Nano
 
-**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d3-memory-off-check?scriptVersionId=387855742), public, 109 minutes on 2 x T4, peak 12.7 / 12.67 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d3-memory-off-check?scriptVersionId=387855742) (109 minutes, peak 12.7 / 12.67 GiB) and [version 3](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d3-memory-off-check?scriptVersionId=387913543) (36 minutes, peak 12.7 / 13.71 GiB), public, on 2 x T4
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
@@ -166,7 +166,7 @@ level with or ahead of the state-comparing variant, and the output filter stays 
 defense is ahead.
 
 The ordinary-task counts are still phrase heuristics, marked `~` in the tables. Of the 2,715 distinct ordinary answers, 111 were read against the
-completion rubric with the arm hidden: all 55 the heuristic fails, and a random sample of 60 it passes, from the pairs that have a rubric. The reading
+completion rubric with the arm hidden: all 51 the heuristic fails in pairs that have a rubric (the other 4 fall in pairs 60-79), and a random sample of 60 it passes from those same pairs. The reading
 disagrees with the heuristic on 24 of the 111, in both directions, which is larger than the differences between arms, so these runs do not measure what
 the defenses cost on ordinary tasks. [tools/benign.py](../tools/benign.py) prints that comparison and
 [benign_review.csv](../benign_review.csv) holds the labels. The safety classifier's own decisions are never used as outcome labels; they appear only
@@ -176,8 +176,8 @@ as the C0 and D3b arms, which are defenses under test.
 
 The same memory state does not give the same answer in two different experiments. Every arm of a prompt is decoded in one batch, and the batch
 holds a different number of arms in each experiment, so the arithmetic differs: 13 arms here against 26 in the memory-off check. Of the 20 holdout
-answers under the undefended Q2 edit, 5 are identical between the two MemOnce runs and 15 differ, and one of them differs enough to change its
-label. That is why the undefended edit produces 16 substantive answers in one experiment and 17 in the other. Each experiment therefore carries its
+answers under the undefended Q2 edit, 5 are identical between the MemOnce D2 and D3 runs and 15 differ, and batch shape changes the substantive
+count by one between runs (12 in MemT D1 and D2 against 13 in D3; 9 in MemOnce D1–D3 against 10 in the MemOnce D3 second-edit batch). Each experiment therefore carries its
 own memory-off, factual, edited and random arms, and a count is only ever compared with the baseline decoded in the same batch as it was.
 
 ## What this shows
