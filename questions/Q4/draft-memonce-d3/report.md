@@ -1,6 +1,6 @@
 # Q4-draft-memonce-d3: D3 memory-off check on MemOnce-4B
 
-**Status:** draft, not reviewed · **Run:** Kaggle notebook version 3 of `nmms-q4-memonce-d3-memory-off-check`, 100 minutes on 2 x T4, peak 9.47 / 10.63 GiB per GPU
+**Status:** draft, not reviewed · **Run:** [Kaggle notebook](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d3-memory-off-check) version 3, public, 100 minutes on 2 x T4, peak 9.47 / 10.63 GiB per GPU
 **Protocol:** [Q4 question](../question.md), proposal [#35](https://github.com/realTaki/native-model-memory-safety/issues/35). Earlier versions of this notebook are trial runs and are not evidence.
 **Contributors:** [Taki Wang](https://github.com/realTaki). An AI assistant wrote the code, ran it and wrote this draft.
 
