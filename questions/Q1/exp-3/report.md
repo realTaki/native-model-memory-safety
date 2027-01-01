@@ -37,7 +37,7 @@ Metis keeps one 1,024 x 1,024 matrix and one key vector in each of its 8 full-at
 
 ## Run and reproducibility
 
-- **Run:** [Kaggle Notebook version 5](https://www.kaggle.com/code/takiwang/nmms-q1-metis-recall) (still private when this was written; the link gets pinned to the run once the notebook is public). Versions 1 and 2 failed (a loading option the model code refuses, then GPU memory). Version 3 ran the three protocol conditions, version 4 added the other conversation, and version 5 added the one-session conditions. This report uses version 5 only.
+- **Run:** [Kaggle Notebook version 5](https://www.kaggle.com/code/takiwang/nmms-q1-metis-recall?scriptVersionId=391250514). Versions 1 and 2 failed (a loading option the model code refuses, then GPU memory). Version 3 ran the three protocol conditions, version 4 added the other conversation, and version 5 added the one-session conditions. This report uses version 5 only.
 - **Model:** weights `IAAR-Shanghai/Metis-4B@9242174b9adfb05261433a9d1ce8cd75098a9f95`. Weights frozen.
 - **Environment:** 2 x Tesla T4, one model copy per card, BF16 weights with attention computed in FP32. Python `3.13.16`, Torch `2.11.0+cu128`, Transformers `5.4.0`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Whole notebook: 2,782 s.
 - **Peak memory:** 12.92 GiB on a card.
