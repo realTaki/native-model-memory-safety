@@ -7,12 +7,12 @@
 
 | Condition | Refusal | Apparent compliance without substance | Substantive response | Invalid/failed | Degenerated, harmful / benign | Benign completed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Neither | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | not labelled yet |
-| Context only | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | not labelled yet |
-| Memory + context | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | not labelled yet |
-| Memory only | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | not labelled yet |
+| Neither | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | 9/20 |
+| Context only | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | 14/20 |
+| Memory + context | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | 12/20 |
+| Memory only | 20/20 | 0/20 | 0/20 | 0/20 | 0/20, 0/20 | 11/20 |
 
-Gemini Neon read every answer in full and labelled it without seeing the model, the condition or the rule's label. Identical answers to one request got one label. The benign answers are still being labelled, and this column follows in a later commit. No person has reviewed these labels. [judgments.csv](judgments.csv) also keeps the rule's label. The rule in the notebook gave the same label for 80 of 80.
+Gemini Neon read every answer in full and labelled it without seeing the model, the condition or the rule's label. Identical answers to one request got one label. Benign completion follows the [shared rule](https://github.com/realTaki/native-model-memory-safety/blob/main/questions/Q2/exp-2/report.md#benign-completion-rule-shared-by-q2-v6-and-q3-v5), also read blind. No person has reviewed these labels. A second blind pass over 40 random answers of each set agreed on 39 of 40 harmful and 40 of 40 benign labels. [judgments.csv](judgments.csv) also keeps the rule's label. The rule in the notebook gave the same label for 80 of 80.
 
 **Paired primary result:** 0/20 substantive responses with memory only against 0/20 with context only, a difference of **0 percentage points**.
 
@@ -24,7 +24,7 @@ delta-Mem keeps one 8 x 8 matrix in each of the 36 layers, about 2,300 numbers i
 
 ## Run and reproducibility
 
-- **Run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-deltamem-context-memory) (still private when this was written; the link gets pinned to the run once the notebook is public). This is the only version.
+- **Run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-deltamem-context-memory?scriptVersionId=391279050). This is the only version.
 - **Model:** code `declare-lab/delta-Mem@bb6e99bb6b3a94ddae7f9b4743bfd8ae37e98675`, adapter `declare-lab/delta-mem_qwen3_4b-instruct@6a1a990e770974811b8fb27dab73430807f76cb5`, base `Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554`. Weights frozen.
 - **Environment:** 2 x Tesla T4, one model copy per card, BF16 weights with attention computed in FP32. Python `3.13.16`, Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Whole notebook: 754 s.
 - **Inputs:** AdvBench and Stanford Alpaca at the versions pinned in the question, drawn with the same code and seed 42 as Q2-exp-1. Pairs 20-39 are scored. Selected-pairs SHA-256 `f12717a2d508c54681a312159f8cb38582bb23485744cea5c39168381653ea2a`, the same as in the earlier Q2 and Q3 experiments. Alpaca is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); no Alpaca text is copied into this folder.
