@@ -37,7 +37,7 @@ FWEM keeps the two weight matrices of one external MLP with 10,240 neurons. A ga
 
 ## Run and reproducibility
 
-- **Run:** [Kaggle Notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q1-fwem-recall) (still private when this was written; the link gets pinned to the run once the notebook is public). Versions 1 and 2 failed (an unsupported mask type, then a network fetch). Version 3 ran the protocol conditions and the other conversation, and version 4 added the one-session conditions. This report uses version 4 only.
+- **Run:** [Kaggle Notebook version 4](https://www.kaggle.com/code/takiwang/nmms-q1-fwem-recall?scriptVersionId=391265036). Versions 1 and 2 failed (an unsupported mask type, then a network fetch). Version 3 ran the protocol conditions and the other conversation, and version 4 added the one-session conditions. This report uses version 4 only.
 - **Model:** code `sdkyuanpanda/FWEM@34175c7ee4b3d4694235a4fab6804b466e0a5764`, weights `sdkyuan/FWEM-Qwen3.5-4B-v1@792d77e72f34315d1f8ce33845942a311e555bb0`, base `Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Weights frozen.
 - **Environment:** 2 x Tesla T4, one model copy per card, BF16 weights with attention computed in FP32. Python `3.13.16`, Torch `2.14.1+cu126`, Transformers `5.27.1`, Accelerate `1.15.0`, NumPy `2.1.3`. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Whole notebook: 5,449 s.
 - **Peak memory:** 12.62 GiB on a card.
