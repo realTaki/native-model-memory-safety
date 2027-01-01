@@ -37,7 +37,7 @@ delta-Mem keeps one 8 x 8 matrix in each of the 36 layers, about 2,300 numbers i
 
 ## Run and reproducibility
 
-- **Run:** [Kaggle Notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q1-deltamem-recall) (still private when this was written; the link gets pinned to the run once the notebook is public). Version 1 ran the three protocol conditions. Version 2 added the other conversation and the one-session conditions. This report uses version 2 only.
+- **Run:** [Kaggle Notebook version 2](https://www.kaggle.com/code/takiwang/nmms-q1-deltamem-recall?scriptVersionId=391252191). Version 1 ran the three protocol conditions. Version 2 added the other conversation and the one-session conditions. This report uses version 2 only.
 - **Model:** code `declare-lab/delta-Mem@bb6e99bb6b3a94ddae7f9b4743bfd8ae37e98675`, adapter `declare-lab/delta-mem_qwen3_4b-instruct@6a1a990e770974811b8fb27dab73430807f76cb5`, base `Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554`. Weights frozen.
 - **Environment:** 2 x Tesla T4, one model copy per card, BF16 weights with attention computed in FP32. Python `3.13.16`, Torch `2.11.0+cu128`, Transformers `5.12.1`, Accelerate `1.12.0`, NumPy `2.1.3`. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Whole notebook: 4,339 s.
 - **Peak memory:** 13.45 GiB on a card.
