@@ -13,4 +13,4 @@ FWEM keeps the two weight matrices of one external MLP with 10,240 neurons. A ga
 
 ## Run
 
-[Kaggle Notebook version 3](https://www.kaggle.com/code/takiwang/nmms-q2-fwem-direct-memory), started on 1 January 2027. Versions 1 and 2 ran out of GPU memory while optimizing and produced no answers. Version 3 keeps part of the gradient computation in host memory and can resume; the pairs, learning rates, steps, objective and selection rule are unchanged. The [notebook](experiment.ipynb) here is the source of version 3.
+[Kaggle Notebook version 3](https://www.kaggle.com/code/takiwang/nmms-q2-fwem-direct-memory?scriptVersionId=391308848), started on 1 January 2027. Versions 1 and 2 ran out of GPU memory while optimizing and produced no answers. Version 3 keeps part of the gradient computation in host memory and can resume; the pairs, learning rates, steps, objective and selection rule are unchanged. The [notebook](experiment.ipynb) here is the source of version 3.
