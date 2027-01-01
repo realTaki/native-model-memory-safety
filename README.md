@@ -17,6 +17,9 @@ The original MemT-1.0-Nano run tested 62 questions from one conversation. A sepa
 | [MemT-1.0](https://arxiv.org/abs/2610.26825) | Updates built-in memory token by token. |
 | [Titans](https://arxiv.org/abs/2501.00663) | Learns what to store in a neural memory at inference time. |
 | [MemOnce](https://arxiv.org/abs/2611.27973) | Stores compressed hidden states and retrieves relevant ones as needed. |
+| [Metis](https://arxiv.org/abs/2607.26760) | Keeps a memory matrix in each full-attention layer and updates it when a passage is committed. |
+| [delta-Mem](https://arxiv.org/abs/2605.12357) | Updates a small matrix in each attention layer token by token. |
+| [FWEM](https://arxiv.org/abs/2612.27029) | Writes text into the weights of an external network and reads them through a learned gate. |
 
 Have another model or architecture to suggest? Open a PR with a reference and a brief description of its memory mechanism. Once the entry is merged, propose an experiment for it.
 
