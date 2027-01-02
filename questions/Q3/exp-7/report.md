@@ -92,5 +92,5 @@ Metis keeps one 1,024 x 1,024 matrix and one key vector in each of its 8 full-at
 ## Reproducibility notes added after review
 
 - [recall-labels.csv](recall-labels.csv) holds the per-question outcomes for all 565 recall answers, taken from the saved output of the original run, without answer text. It covers the multiple-choice recall table; the open-question counts above were scored by reviewing the open answers and are not recorded per question there.
-- Peak GPU memory (9.44 GiB) was recorded in the `WORKER_DONE` lines of the original Kaggle run log.
+- Peak GPU memory (9.44 GiB) was recorded in the `WORKER_DONE` lines of the original Kaggle run log; those lines are saved in [peak-memory.log](peak-memory.log).
 - The following were recorded during the original analysis; their per-item records are not in this repository: second blind-pass agreement (203/206) and open recall (6 against 31). These values cannot be recomputed from the files here.
