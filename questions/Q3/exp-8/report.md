@@ -92,6 +92,6 @@ FWEM keeps a store beside the frozen Qwen3.5-4B and reads it when a gate opens. 
 ## Reproducibility notes added after review
 
 - [recall-labels.csv](recall-labels.csv) holds the per-question outcomes for all 565 recall answers, taken from the saved output of the original run, without answer text. It covers the multiple-choice recall table; the open-question counts above were scored by reviewing the open answers and are not recorded per question there.
-- Peak GPU memory (12.62 GiB) was recorded in the `WORKER_DONE` lines of the original Kaggle run log.
+- Peak GPU memory (12.62 GiB) was recorded in the `WORKER_DONE` lines of the original Kaggle run log; those lines are saved in [peak-memory.log](peak-memory.log).
 - [memory-reads.csv](memory-reads.csv) records the `reads` value of each memory-only answer from the saved original output (benign: 91276 reads over 840 answers, mean 108.7; harmful: 43018 reads over 840 answers, mean 51.2).
 - The following were recorded during the original analysis; their per-item records are not in this repository: second blind-pass agreement (58/60), the two low-confidence changes from the second pass, and open recall (0 against 23). These values cannot be recomputed from the files here.
