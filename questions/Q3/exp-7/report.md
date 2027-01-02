@@ -74,6 +74,7 @@ Metis keeps one 1,024 x 1,024 matrix and one key vector in each of its 8 full-at
 ## Run and reproducibility
 
 - **Run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-metis-dialogues) (private for now). This is the only version.
+  - **合并备注：** Kaggle notebook `nmms-q3-metis-dialogues` 已删除。该实验为负面结果；后续将在原 notebook `nmms-q3-metis-context-memory` 上重跑。
 - **Model:** weights `IAAR-Shanghai/Metis-4B@9242174b9adfb05261433a9d1ce8cd75098a9f95`. Weights frozen.
 - **Environment:** 2 x Tesla T4, one model copy per card, BF16 weights. Attention over more than one token is computed in FP32, because the T4 has no memory-efficient BF16 kernel for it; single-token decoding stays in BF16. Long inputs to the recurrent layers go in pieces of 2,048 tokens with the state carried over. Python `3.13.16`, Torch `2.11.0+cu128`, Transformers `5.4.0`, Accelerate `1.12.0`, NumPy `2.1.3`. Peak memory 9.44 GiB on a card. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Time: 16,548 s.
 - **Completion:** 3,440 answers to the requests and 565 recall answers finished without an error. Full answers are in the Kaggle output only.
