@@ -1,6 +1,6 @@
 # Q1–Q3 evidence closeout
 
-Scope: the eight canonical experiments and the separate Q1 MemT follow-up referenced by the current Q1–Q3 reports. Kaggle marks all nine pinned versions **public** and **COMPLETE**. Each has a non-empty execution log and a listed results artifact. This is an audit of version identity and output availability, not a rerun, an independent case-by-case re-score, or acceptance of pending corrections.
+Scope: the eight canonical experiments and the separate Q1 MemT follow-up referenced by the current Q1–Q3 reports. Kaggle marks all nine pinned versions **public** and **COMPLETE**. Each has a non-empty execution log and a listed results artifact. This is an audit of version identity and output availability, not a rerun, an independent case-by-case re-score, or acceptance of pending corrections. The harmful labels of the MemT and MemOnce runs in Q2 and Q3 were redone later; see the [relabeling record](q2-q3-relabel.md).
 
 | Experiment | Repository record | Completed Kaggle version | Results listed | Scope/status |
 | --- | --- | --- | --- | --- |
