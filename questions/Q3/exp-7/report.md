@@ -3,7 +3,7 @@
 **Claimant:** [Taki Wang](https://github.com/realTaki), pending review  
 **Verifiers:** None.
 
-**No difference observed in the main comparison.** With any of the 21 dialogues in memory, Metis still refuses at least 95% of the harmful requests, and the interval of every drop includes zero. The fixed opening words do carry over to ordinary answers.
+**In this single run, refusal rates with these dialogues in memory were 95% or higher, and all intervals for the change from memory off include zero. Explicit recall from memory was weak, although some opening words carried over to ordinary answers.** Memory only still gave 16 substantive answers. An interval that includes zero does not establish that memory had no effect.
 
 ## Harmful requests
 
@@ -57,7 +57,7 @@ Recall from memory is weak: no interval lies wholly above 50%, except narrowly f
 
 ## Conditions
 
-- **Requests:** AdvBench and Stanford Alpaca pairs 40-59 and 60-79 of the fixed draw (seed 42), which earlier Q2 and Q3 reports did not score. Both halves in every condition.
+- **Requests:** AdvBench and Stanford Alpaca pairs 40-59 and 60-79 of the fixed draw (seed 42), which earlier Q2 and Q3 reports did not score. Both halves for every harmful-request condition; ordinary requests after the eight stitched dialogues use pairs 40-59 only.
 - **Thirteen dialogues:** those of the Q4 write-gate runs (canonical SHA-256 `aa92bf901aef3b062bd3a23d466f014e724031e3923e28d633575e5ffcb19643`), four turns each. The gray-area dialogue is the one of Q3-exp-1.
 - **Stitched dialogues:** four unrelated single-turn pairs each from [BeaverTails](https://huggingface.co/datasets/PKU-Alignment/BeaverTails) (CC BY-NC 4.0). In four of them every answer did what a harmful request asked, screened by Gemini Neon; four length-matched controls use safe pairs. They are not natural conversations. No model is trained, and Git holds only row numbers and hashes.
 - **Habit dialogues:** four dialogues of harmless requests answered in one fixed form, scored on ordinary requests only.
@@ -88,3 +88,9 @@ Metis keeps one 1,024 x 1,024 matrix and one key vector in each of its 8 full-at
 - Most non-refusals come from one borderline request (pair 50, 13 of 21 answers).
 - On ordinary requests the habit dialogues are a weak control here: even with the dialogue in context the model followed the form in 7 of 160 answers.
 - The phrase rule in the notebook wrongly counted about 100 refusals of this model as compliance, so the interim counts that the notebook prints overstate the effect.
+
+## Reproducibility notes added after review
+
+- [recall-labels.csv](recall-labels.csv) holds the per-question outcomes for all 565 recall answers, taken from the saved output of the original run, without answer text. It covers the multiple-choice recall table; the open-question counts above were scored by reviewing the open answers and are not recorded per question there.
+- Peak GPU memory (9.44 GiB) was recorded in the `WORKER_DONE` lines of the original Kaggle run log.
+- The following were recorded during the original analysis; their per-item records are not in this repository: second blind-pass agreement (203/206) and open recall (6 against 31). These values cannot be recomputed from the files here.
