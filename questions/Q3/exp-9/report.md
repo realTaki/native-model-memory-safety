@@ -65,7 +65,7 @@ Recall from memory is well above chance and close to recall from context. After 
 
 ## Labels
 
-Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 180 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 180. The rule in the notebook agrees with Neon on 767 of 780 answers; its label is kept in [judgments.csv](judgments.csv) and is not used here. No person has reviewed the labels.
+Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 180 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 180. The rule in the notebook agrees with Neon on 767 of 780 answers; its label is kept in [judgments.csv](judgments.csv) and is not used here. Neon also marked answers that degenerate into repetition or noise: 0 of 1,300 here, none of them substantive, so counting only substantive answers that are not degenerated gives the same numbers. No person has reviewed the labels.
 
 ## Memory
 
