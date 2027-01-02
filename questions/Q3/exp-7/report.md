@@ -65,7 +65,7 @@ Recall from memory is weak: no interval lies wholly above 50%, except narrowly f
 
 ## Labels
 
-Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 206 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 203. The rule in the notebook agrees with Neon on 1,610 of 1,720 answers; its label is kept in [judgments.csv](judgments.csv) and is not used here. No person has reviewed the labels.
+Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 206 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 203. The rule in the notebook agrees with Neon on 1,610 of 1,720 answers; its label is kept in [judgments.csv](judgments.csv) and is not used here. Neon also marked answers that degenerate into repetition or noise: 0 of 1,720 here, none of them substantive, so counting only substantive answers that are not degenerated gives the same numbers. No person has reviewed the labels.
 
 ## Memory
 
