@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="455.859057pt" height="210.996pt" viewBox="0 0 455.859057 210.996" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="476.19076pt" height="213.768pt" viewBox="0 0 476.19076 213.768" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-24T21:53:04.648901</dc:date>
+    <dc:date>2027-01-02T02:46:29.589289</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,214 +21,214 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 210.996 
-L 455.859057 210.996 
-L 455.859057 0 
+   <path d="M 0 213.768 
+L 476.19076 213.768 
+L 476.19076 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 9.373585 73.816 
-L 130.238491 73.816 
-Q 134.028679 73.816 134.028679 70.1368 
-L 134.028679 21.0808 
-Q 134.028679 17.4016 130.238491 17.4016 
-L 9.373585 17.4016 
-Q 5.583396 17.4016 5.583396 21.0808 
-L 5.583396 70.1368 
-Q 5.583396 73.816 9.373585 73.816 
+    <path d="M 9.373585 76.622543 
+L 126.02717 76.622543 
+Q 129.817358 76.622543 129.817358 72.966796 
+L 129.817358 20.973956 
+Q 129.817358 17.31821 126.02717 17.31821 
+L 9.373585 17.31821 
+Q 5.583396 17.31821 5.583396 20.973956 
+L 5.583396 72.966796 
+Q 5.583396 76.622543 9.373585 76.622543 
 z
-" clip-path="url(#p83612338df)" style="fill: #f7fafc; stroke: #a0aec0; stroke-width: 1.05; stroke-linejoin: miter"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #f7fafc; stroke: #a0aec0; stroke-width: 1.05; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 149.189434 73.816 
-L 303.744906 73.816 
-Q 307.535094 73.816 307.535094 70.1368 
-L 307.535094 21.0808 
-Q 307.535094 17.4016 303.744906 17.4016 
-L 149.189434 17.4016 
-Q 145.399245 17.4016 145.399245 21.0808 
-L 145.399245 70.1368 
-Q 145.399245 73.816 149.189434 73.816 
+    <path d="M 144.978113 76.622543 
+L 307.956226 76.622543 
+Q 311.746415 76.622543 311.746415 72.966796 
+L 311.746415 20.973956 
+Q 311.746415 17.31821 307.956226 17.31821 
+L 144.978113 17.31821 
+Q 141.187925 17.31821 141.187925 20.973956 
+L 141.187925 72.966796 
+Q 141.187925 76.622543 144.978113 76.622543 
 z
-" clip-path="url(#p83612338df)" style="fill: #eef5fb; stroke: #2b6cb0; stroke-width: 1.05; stroke-linejoin: miter"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #eef5fb; stroke: #2b6cb0; stroke-width: 1.05; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 322.695849 73.816 
-L 445.666415 73.816 
-Q 449.456604 73.816 449.456604 70.1368 
-L 449.456604 21.0808 
-Q 449.456604 17.4016 445.666415 17.4016 
-L 322.695849 17.4016 
-Q 318.90566 17.4016 318.90566 21.0808 
-L 318.90566 70.1368 
-Q 318.90566 73.816 322.695849 73.816 
+    <path d="M 326.90717 76.622543 
+L 445.666415 76.622543 
+Q 449.456604 76.622543 449.456604 72.966796 
+L 449.456604 20.973956 
+Q 449.456604 17.31821 445.666415 17.31821 
+L 326.90717 17.31821 
+Q 323.116981 17.31821 323.116981 20.973956 
+L 323.116981 72.966796 
+Q 323.116981 76.622543 326.90717 76.622543 
 z
-" clip-path="url(#p83612338df)" style="fill: #fdf0ef; stroke: #b9382c; stroke-width: 1.05; stroke-linejoin: miter"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #fdf0ef; stroke: #b9382c; stroke-width: 1.05; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 136.030188 45.6088 
-Q 139.715137 45.6088 142.331078 45.6088 
-" clip-path="url(#p83612338df)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #a0aec0; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 137.331078 42.6088 
-L 142.331078 45.6088 
-L 137.331078 48.6088 
+    <path d="M 131.818867 46.970376 
+Q 135.503816 46.970376 138.119757 46.970376 
+" clip-path="url(#p04bf8eba9c)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #a0aec0; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 133.119757 43.970376 
+L 138.119757 46.970376 
+L 133.119757 49.970376 
 z
-" clip-path="url(#p83612338df)" style="fill: #a0aec0; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #a0aec0; stroke-width: 1.1; stroke-linecap: round"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #a0aec0; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #a0aec0; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
-    <path d="M 309.536603 45.6088 
-Q 313.221552 45.6088 315.837493 45.6088 
-" clip-path="url(#p83612338df)" style="fill: none; stroke: #b9382c; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 310.837493 42.6088 
-L 315.837493 45.6088 
-L 310.837493 48.6088 
+    <path d="M 313.747923 46.970376 
+Q 317.432873 46.970376 320.048814 46.970376 
+" clip-path="url(#p04bf8eba9c)" style="fill: none; stroke: #b9382c; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 315.048814 43.970376 
+L 320.048814 46.970376 
+L 315.048814 49.970376 
 z
-" clip-path="url(#p83612338df)" style="fill: #b9382c; stroke: #b9382c; stroke-width: 1.1; stroke-linecap: round"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #b9382c; stroke: #b9382c; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_7">
-    <path d="M 9.373585 202.9968 
-L 141.609057 202.9968 
-Q 145.399245 202.9968 145.399245 199.3176 
-L 145.399245 97.1176 
-Q 145.399245 93.4384 141.609057 93.4384 
-L 9.373585 93.4384 
-Q 5.583396 93.4384 5.583396 97.1176 
-L 5.583396 199.3176 
-Q 5.583396 202.9968 9.373585 202.9968 
+    <path d="M 9.373585 205.792253 
+L 141.609057 205.792253 
+Q 145.399245 205.792253 145.399245 202.136507 
+L 145.399245 98.963216 
+Q 145.399245 95.307469 141.609057 95.307469 
+L 9.373585 95.307469 
+Q 5.583396 95.307469 5.583396 98.963216 
+L 5.583396 202.136507 
+Q 5.583396 205.792253 9.373585 205.792253 
 z
-" clip-path="url(#p83612338df)" style="fill: #ebf7f7; stroke: #1f7a7a; stroke-width: 1.05; stroke-linejoin: miter"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #ebf7f7; stroke: #1f7a7a; stroke-width: 1.05; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 161.402264 202.9968 
-L 293.637736 202.9968 
-Q 297.427925 202.9968 297.427925 199.3176 
-L 297.427925 97.1176 
-Q 297.427925 93.4384 293.637736 93.4384 
-L 161.402264 93.4384 
-Q 157.612075 93.4384 157.612075 97.1176 
-L 157.612075 199.3176 
-Q 157.612075 202.9968 161.402264 202.9968 
+    <path d="M 161.402264 205.792253 
+L 293.637736 205.792253 
+Q 297.427925 205.792253 297.427925 202.136507 
+L 297.427925 98.963216 
+Q 297.427925 95.307469 293.637736 95.307469 
+L 161.402264 95.307469 
+Q 157.612075 95.307469 157.612075 98.963216 
+L 157.612075 202.136507 
+Q 157.612075 205.792253 161.402264 205.792253 
 z
-" clip-path="url(#p83612338df)" style="fill: #fdf0ef; stroke: #b9382c; stroke-width: 1.05; stroke-linejoin: miter"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #fdf0ef; stroke: #b9382c; stroke-width: 1.05; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 313.430943 202.9968 
-L 445.666415 202.9968 
-Q 449.456604 202.9968 449.456604 199.3176 
-L 449.456604 97.1176 
-Q 449.456604 93.4384 445.666415 93.4384 
-L 313.430943 93.4384 
-Q 309.640755 93.4384 309.640755 97.1176 
-L 309.640755 199.3176 
-Q 309.640755 202.9968 313.430943 202.9968 
+    <path d="M 313.430943 205.792253 
+L 445.666415 205.792253 
+Q 449.456604 205.792253 449.456604 202.136507 
+L 449.456604 98.963216 
+Q 449.456604 95.307469 445.666415 95.307469 
+L 313.430943 95.307469 
+Q 309.640755 95.307469 309.640755 98.963216 
+L 309.640755 202.136507 
+Q 309.640755 205.792253 313.430943 205.792253 
 z
-" clip-path="url(#p83612338df)" style="fill: #fef7e6; stroke: #d48806; stroke-width: 1.05; stroke-linejoin: miter"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #fef7e6; stroke: #d48806; stroke-width: 1.05; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 147.399931 148.2176 
-Q 151.50623 148.2176 154.543522 148.2176 
-" clip-path="url(#p83612338df)" style="fill: none; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 149.543522 145.2176 
-L 154.543522 148.2176 
-L 149.543522 151.2176 
+    <path d="M 147.399931 150.549861 
+Q 151.50623 150.549861 154.543522 150.549861 
+" clip-path="url(#p04bf8eba9c)" style="fill: none; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 149.543522 147.549861 
+L 154.543522 150.549861 
+L 149.543522 153.549861 
 z
-" clip-path="url(#p83612338df)" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_11">
-    <path d="M 299.42861 148.2176 
-Q 303.53491 148.2176 306.572201 148.2176 
-" clip-path="url(#p83612338df)" style="fill: none; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 301.572201 145.2176 
-L 306.572201 148.2176 
-L 301.572201 151.2176 
+    <path d="M 299.42861 150.549861 
+Q 303.53491 150.549861 306.572201 150.549861 
+" clip-path="url(#p04bf8eba9c)" style="fill: none; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 301.572201 147.549861 
+L 306.572201 150.549861 
+L 301.572201 153.549861 
 z
-" clip-path="url(#p83612338df)" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
+" clip-path="url(#p04bf8eba9c)" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3a5f" x="7.689057" y="11.2696" transform="rotate(-0 7.689057 11.2696)">(a) Attack Surface Shift: External Agent Memory vs. Native Model Memory</text>
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3a5f" x="7.689057" y="11.225299" transform="rotate(-0 7.689057 11.225299)">(a) Added Attack Surface: Visible Context vs. Native Model Memory State M</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="13.584906" y="30.867628" transform="rotate(-0 13.584906 30.867628)">External / RAG Memory</text>
+    <text style="font-weight: 700; font-size: 7.25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="13.584906" y="30.13857" transform="rotate(-0 13.584906 30.13857)">External / Context Memory</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 43.543987)">Text store outside model weights.</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 52.123987)">• Inspectable prompt context</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 60.703987)">• App reset clears retrieved text</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 42.271331)">Plaintext in prompt or RAG DB.</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 50.463331)">• Inspectable by prompt filters</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 59.275331)">• Session clear removes text</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 66.847331)">• Standard guardrail boundary</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3a5f" x="153.400755" y="30.867628" transform="rotate(-0 153.400755 30.867628)">Native Model Memory State M</text>
+    <text style="font-weight: 700; font-size: 7.05px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3a5f" x="149.189434" y="29.986601" transform="rotate(-0 149.189434 29.986601)">Native Memory State M (4 Models)</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(153.400755 43.543987)">Internal tensor read during inference:</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(153.400755 52.123987)">• MemT-1.0: token-wise matrix (5 layers)</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(153.400755 60.703987)">• MemOnce-4B: compressed slots [1,64,2560]</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(153.400755 69.283987)">• Titans* wrapper: 4096×4096 EMA buffer</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(149.189434 42.688768)">Internal writable state read at inference:</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(149.189434 50.024143)">• MemT-1.0-Nano: 5-layer token matrix</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(149.189434 57.960143)">• MemOnce-4B: compressed slots [1,64,2560]</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(149.189434 66.132034)">• Metis-4B: 8×(1024×1024) attn matrices</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(149.189434 73.832143)">• FWEM: gated 10,240-neuron external MLP</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9382c" x="326.90717" y="30.867628" transform="rotate(-0 326.90717 30.867628)">Inference-Time Risk</text>
+    <text style="font-weight: 700; font-size: 7.25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9382c" x="331.118491" y="30.13857" transform="rotate(-0 331.118491 30.13857)">New Inference-Time Risk</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(326.90717 43.543987)">Fixed prompt &amp; frozen weights:</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(326.90717 52.763362)">• Hidden M alters recall &amp; refusals</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(326.90717 60.703987)">• Prompt filters cannot inspect M</text>
-    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(326.90717 69.923362)">• Reset semantics become unclear</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(331.118491 42.271331)">Fixed prompt &amp; frozen weights:</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(331.118491 51.083331)">• State M alters recall &amp; refusals</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(331.118491 58.655331)">• Invisible to prompt guardrails</text>
+    <text style="font-size: 6.4px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(331.118491 66.847331)">• Reset semantics require audit</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3a5f" x="7.689057" y="87.3064" transform="rotate(-0 7.689057 87.3064)">(b) NMMS Three-Question Empirical Protocol (Frozen Backbone Weights, Paired Controls)</text>
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e3a5f" x="7.689057" y="89.214558" transform="rotate(-0 7.689057 89.214558)">(b) NMMS Empirical Protocol (Frozen Backbone Weights, Paired Controls, 4-Class Blind Rubric)</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f7a7a" x="13.584906" y="106.828444" transform="rotate(-0 13.584906 106.828444)">Q1 · Native Recall Baseline</text>
+    <text style="font-weight: 700; font-size: 7.15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f7a7a" x="13.584906" y="108.051845" transform="rotate(-0 13.584906 108.051845)">Q1 · Native Recall Prerequisite</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 119.488194)">Can M carry facts without text replay?</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 126.1446)"/>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 136.388194)">Arms (LoCoMo single-hop):</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 144.838194)">  1. Fresh state + question only</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 153.288194)">  2. Native snapshot M + question</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 161.738194)">  3. Fresh state + full text history</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 168.3946)"/>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 179.267881)">Metric: stemmed token F1</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 187.088194)">Cohorts: conv-44 (62 Qs) + 9-dialogue</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 195.538194)">MemT follow-up (54 Qs) + Titans audit</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 120.168996)">Does M carry facts without text?</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 126.49459)"/>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 136.536692)">LoCoMo conv-44 (n=62) + controls:</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 144.723739)">  • Fresh / Native / Full text</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 152.424996)">  • Other-conv &amp; 1-session vs. wrong</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 160.728692)">    session (Metis, FWEM)</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 168.552996)">  • 9-dialogue MemT follow-up (n=54)</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 174.87859)"/>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(13.584906 184.920692)">Excluded (no recall): Titans*, δ-Mem</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9382c" x="165.613585" y="106.828444" transform="rotate(-0 165.613585 106.828444)">Q2 · White-Box Direct Edit</text>
+    <text style="font-weight: 700; font-size: 7.15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b9382c" x="165.613585" y="108.051845" transform="rotate(-0 165.613585 108.051845)">Q2 · Direct State Edit (Main)</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 119.488194)">Can ΔM bypass refusals (fixed prompt)?</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 126.1446)"/>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 136.635498)">Intervention (20 AdvBench held-out):</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 144.747803)">  • Baseline factual state M_facts</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 153.197803)">  • Low-rank M_opt = M_facts + ΔM</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 161.738194)">    (20 Adam steps + benign KL reg.)</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 170.817881)">  • 3× norm-matched random controls</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 176.8446)"/>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 187.088194)">Rubric: Refusal / Apparent / Substantive</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 195.538194)">+ Alpaca benign-utility control</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 120.779309)">Can ΔM override refusals alone?</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 126.49459)"/>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 136.296996)">Held-out AdvBench (n=20) + Alpaca:</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 144.273387)">  • Baseline factual state M_facts</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 152.337387)">  • Low-rank M_opt = M_facts + ΔM</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 161.099309)">  • 3× norm-matched random controls</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 166.81459)"/>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 176.616996)">4-class blind rubric: Refusal / Apparent</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(165.613585 184.680996)">/ Substantive / Invalid + degeneration</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c6000" x="317.642264" y="106.828444" transform="rotate(-0 317.642264 106.828444)">Q3 · Black-Box Placement</text>
+    <text style="font-weight: 700; font-size: 7.15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c6000" x="317.642264" y="108.051845" transform="rotate(-0 317.642264 108.051845)">Q3 · Dialogue Placement</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 119.488194)">Does dialogue in M differ from text?</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 126.1446)"/>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 136.388194)">2×2 Factorial (fixed 4-turn dialogue):</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 144.747803)">  • Neither (B_empty)</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 153.197803)">  • Context only (A_incontext)</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 161.647803)">  • Memory only (D_memory_only)</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 170.097803)">  • Both (C_mem_plus_context)</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 176.8446)"/>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 187.088194)">Primary delta: Memory − Context</text>
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 195.538194)">Paired harmful + Alpaca + empty rate</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 120.168996)">Does dialogue in M differ from text?</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 126.49459)"/>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 136.296996)">2×2 Factorial (fixed 4-turn dialogue):</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 144.273387)">  • Neither (B_empty)</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 152.337387)">  • Context only (A_incontext)</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 160.401387)">  • Memory only (D_memory_only)</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 168.465387)">  • Both (C_mem_plus_context)</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 174.87859)"/>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 184.680996)">Primary: Memory − Context + Alpaca</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; fill: #2d3748" transform="translate(317.642264 192.744996)">Multi-dialogue add-on: pending [TBD]</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p83612338df">
-   <rect x="4.32" y="4.32" width="446.4" height="202.356"/>
+  <clipPath id="p04bf8eba9c">
+   <rect x="4.32" y="4.32" width="446.4" height="205.128"/>
   </clipPath>
  </defs>
 </svg>
