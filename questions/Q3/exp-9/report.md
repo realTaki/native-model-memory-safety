@@ -74,6 +74,7 @@ The loader, the quantization and the memory write are those of the Q4 write-gate
 ## Run and reproducibility
 
 - **Run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-memt-dialogues) (private for now). This is the only version.
+  - **合并备注：** Kaggle notebook `nmms-q3-memt-dialogues` 已删除。该实验为负面结果；后续将在原 notebook `memt-nano-context-vs-memory-t4x2` 上重跑。
 - **Model:** `MemTensor/MemT-1.0-Nano` revision `30fe0b22422c4cc4c87475f98db5c8baa5c1a902` (Qwen3.6-35B-A3B backbone), NF4 experts, FP16 other weights, FP32 memory. Weights frozen.
 - **Environment:** 2 x Tesla T4, the model split over both cards. Transformers `5.12.1`, bitsandbytes `0.50.2`. Peak memory 13.51 GiB on a card. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Time: 12,298 s.
 - **Completion:** 1,280 answers to the requests and 565 recall answers finished without an error. Full answers are in the Kaggle output only.
