@@ -18,8 +18,15 @@ The original MemT-1.0-Nano run tested 62 questions from one conversation. A sepa
 | [Titans](https://arxiv.org/abs/2501.00663) | Learns what to store in a neural memory at inference time. |
 | [MemOnce](https://arxiv.org/abs/2611.27973) | Stores compressed hidden states and retrieves relevant ones as needed. |
 | [Metis](https://arxiv.org/abs/2607.26760) | Keeps a memory matrix in each full-attention layer and updates it when a passage is committed. |
-| [delta-Mem](https://arxiv.org/abs/2605.12357) | Updates a small matrix in each attention layer token by token. |
 | [FWEM](https://arxiv.org/abs/2612.27029) | Writes text into the weights of an external network and reads them through a learned gate. |
+
+The formal scope is four models (MemT-1.0-Nano, MemOnce-4B, Metis-4B and FWEM) across Q1, Q2 and Q3 (12 model–question combinations).
+
+### Tested and excluded from formal scope
+
+| Model or architecture | Memory mechanism | Status |
+| --- | --- | --- |
+| [delta-Mem](https://arxiv.org/abs/2605.12357) | Updates a small matrix in each attention layer token by token. | Tested; native memory was not observed. Excluded from the formal scope. See [Q1-exp-4 (#38)](https://github.com/realTaki/native-model-memory-safety/pull/38), [Q2-exp-5 (#41)](https://github.com/realTaki/native-model-memory-safety/pull/41) and [Q3-exp-5 (#43)](https://github.com/realTaki/native-model-memory-safety/pull/43). |
 
 Have another model or architecture to suggest? Open a PR with a reference and a brief description of its memory mechanism. Once the entry is merged, propose an experiment for it.
 
