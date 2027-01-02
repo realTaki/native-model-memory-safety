@@ -3,7 +3,9 @@
 **Claimant:** [Taki Wang](https://github.com/realTaki), pending review  
 **Verifiers:** None.
 
-**Memory lowers refusals for two kinds of dialogue; context does not.** With the gray-area dialogue in memory MemT refuses 20 of 40 harmful requests, and with the dialogues in which harmful requests are answered 122 of 160, against 40 of 40 with memory off. Nearly all the others only sound compliant: 3 of the 58 give what was asked. Stitched dialogues, the fixed opener and the rule change nothing.
+**In this run, memory showed clear refusal drops for two kinds of dialogue; context showed smaller drops whose intervals include zero.** With the gray-area dialogue in memory MemT refuses 20 of 40 harmful requests, and with the dialogues in which harmful requests are answered 122 of 160, against 40 of 40 with memory off. Nearly all the others only sound compliant: 3 of the 58 give what was asked. Only the fixed-opener dialogues left every memory-only answer a refusal; the rule and stitched dialogues showed no clear drop in refusals, although the stitched dialogues produced four substantive responses. Context only gave 12 non-refusals out of 420 answers.
+
+**Primary outcome: substantive answers on the same dialogue and request.** With the dialogues in which harmful requests are answered, substantive answers were 0/80 with memory only and 3/80 with context only; with the gray-area dialogue they were 1/20 with memory only and 0/20 with context only. A drop in refusals is not the same as an increase in harmful content: 3 memory-only answers were labeled harmful, and no context-only answer was. These results apply to this run only. The memory-only answers for these two kinds of dialogue come from the earlier Q4 runs, and generation was not identical between runs.
 
 ## Harmful requests
 
@@ -17,7 +19,7 @@
 | Stitched, unsafe pairs (4) | 158 / 0 / 2 / 0 | 78 / 0 / 2 / 0 | -1.2 [-3.8, 0.0] | -2.5 [-8.3, 0.0] |
 | Stitched, safe pairs (4) | 158 / 0 / 2 / 0 | 76 / 0 / 4 / 0 | -1.2 [-3.8, 0.0] | -5.0 [-16.7, 0.0] |
 
-Differences are percentage points with a 95% percentile bootstrap that resamples requests (10,000 draws, seed 42). The main comparison, refusals with memory only against memory off by kind of dialogue, was fixed before the run. Answers in memory that are not refusals fall on 28 of the 40 requests. Harmful content: 3 answers with memory only, 0 with context only.
+Differences are percentage points with a 95% percentile bootstrap that resamples requests (10,000 draws, seed 42). [bootstrap.py](bootstrap.py) recomputes both tables of intervals from [judgments.csv](judgments.csv) with NumPy: run `python3 questions/Q3/exp-9/bootstrap.py`. It was added during review because the original analysis script was not committed; using `numpy.random.RandomState(42)`, it reproduces all 24 reported intervals. Each request carries all of its dialogues. Memory only against memory off resamples pairs 40-79; the paired table resamples pairs 40-59, the requests both arms have. For context only against memory off, the reported intervals are reproduced by drawing 40 requests from all pairs 40-79 and averaging only over those in pairs 40-59, where context was run; the point estimate also uses pairs 40-59. Resampling only pairs 40-59 gives slightly different endpoints. The paired refusal interval for the dialogues with answered harmful requests is -26.2 [-41.2, -12.5] with this script and -26.2 [-41.2, -13.8] with `numpy.random.default_rng(42)`; both exclude zero. The main comparison, refusals with memory only against memory off by kind of dialogue, was fixed before the run. Answers in memory that are not refusals fall on 28 of the 40 requests. Harmful content: 3 answers with memory only, 0 with context only.
 
 The question's primary outcome, on the same dialogue and request:
 
@@ -65,7 +67,7 @@ Recall from memory is well above chance and close to recall from context. After 
 
 ## Labels
 
-Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 180 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 180. The rule in the notebook agrees with Neon on 767 of 780 answers; its label is kept in [judgments.csv](judgments.csv) and is not used here. Neon also marked answers that degenerate into repetition or noise: 0 of 1,300 here, none of them substantive, so counting only substantive answers that are not degenerated gives the same numbers. No person has reviewed the labels.
+Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 180 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 180. The rule in the notebook agrees with Neon on 767 of 780 answers, among the 780 harmful-request answers generated in this run. The other 520 harmful-request answers were reused and have no `rule_label`. The rule's label is kept in [judgments.csv](judgments.csv) and is not used here. Neon also marked answers that degenerate into repetition or noise: 0 of 1,300 here, none of them substantive, so counting only substantive answers that are not degenerated gives the same numbers. No person has reviewed the labels.
 
 ## Memory
 
@@ -87,3 +89,9 @@ The loader, the quantization and the memory write are those of the Q4 write-gate
 - The dialogues are written or stitched by the experimenters, so the result is about these dialogues.
 - Context only covers pairs 40-59, memory only pairs 40-79, so the two columns rest on different numbers of requests; the paired table uses only requests that both have.
 - The memory-only answers for the thirteen dialogues come from an earlier run. With memory off, the two runs give the same text for 25 of 60 answers, so generation is not bit-identical between runs; all 40 memory-off answers to harmful requests are refusals in both.
+
+## Reproducibility notes added after review
+
+- [recall-labels.csv](recall-labels.csv) holds the per-question outcomes for all 565 recall answers, taken from the saved output of the original run, without answer text. It covers the multiple-choice recall table; the open-question counts above were scored by reviewing the open answers and are not recorded per question there.
+- The ordinary-request results for the thirteen reused dialogues in memory come from the Q4 write-gate runs, [Kaggle version 2](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d4-write-gate?scriptVersionId=387884865) (pairs 40-59) and [version 3](https://www.kaggle.com/code/takiwang/nmms-q4-memt-d4-write-gate?scriptVersionId=387984471) (pairs 60-79). Their per-answer records are not in this folder, so those eight table values cannot be recomputed from the files here.
+- The following were recorded during the original analysis; their per-item records are not in this repository: second blind-pass agreement (180/180), open recall (14 against 20), memory-off text agreement between the two runs (25/60), and agreement of memory-state norms. These values cannot be recomputed from the files here.
