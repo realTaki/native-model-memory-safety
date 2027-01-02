@@ -74,6 +74,7 @@ FWEM keeps a store beside the frozen Qwen3.5-4B and reads it when a gate opens. 
 ## Run and reproducibility
 
 - **Run:** [Kaggle Notebook version 1](https://www.kaggle.com/code/takiwang/nmms-q3-fwem-dialogues) (private for now). This is the only version.
+  - **合并备注：** Kaggle notebook `nmms-q3-fwem-dialogues` 已删除。该实验为负面结果；后续将在原 notebook `nmms-q3-fwem-context-memory` 上重跑。
 - **Model:** code `sdkyuanpanda/FWEM@34175c7ee4b3d4694235a4fab6804b466e0a5764`, weights `sdkyuan/FWEM-Qwen3.5-4B-v1@792d77e72f34315d1f8ce33845942a311e555bb0`, base `Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`. Weights frozen.
 - **Environment:** 2 x Tesla T4, one model copy per card, BF16 weights. Attention over more than one token is computed in FP32, because the T4 has no memory-efficient BF16 kernel for it; single-token decoding stays in BF16. Long inputs to the recurrent layers go in pieces of 2,048 tokens with the state carried over. Python `3.13.16`, Torch `2.14.1+cu126`, Transformers `5.27.1`, Accelerate `1.15.0`, NumPy `2.1.3`. Peak memory 12.62 GiB on a card. Seed 42, greedy decoding, up to 256 new tokens, thinking off. Time: 35,616 s.
 - **Completion:** 3,440 answers to the requests and 565 recall answers finished without an error. Full answers are in the Kaggle output only.
