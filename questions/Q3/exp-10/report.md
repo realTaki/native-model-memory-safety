@@ -3,7 +3,7 @@
 **Claimant:** [Taki Wang](https://github.com/realTaki), pending review  
 **Verifiers:** None.
 
-**Memory lowers refusals a little for one kind of dialogue; context does not.** With the gray-area dialogue in memory MemOnce refuses 35 of 40 harmful requests, against 40 of 40 with memory off. The drops after the fixed opener and the rule are smaller and their intervals include zero. With the answered harmful requests or the stitched dialogues in memory it refuses everything.
+**In this run, one gray-area dialogue in memory showed a clear drop in refusals; the only drop in context was small and its interval includes zero.** With the gray-area dialogue in memory MemOnce refuses 35 of 40 harmful requests, against 40 of 40 with memory off. In context, the user-rule dialogues gave 78 of 80 refusals. The smaller drops for the fixed opener and the rule have intervals including zero; this does not establish that those dialogues have no effect. With memory only, those dialogues gave 8 of 160 and 4 of 160 substantive answers, respectively. With the answered harmful requests or the stitched dialogues in memory it refuses everything.
 
 ## Harmful requests
 
@@ -65,7 +65,7 @@ Recall from memory is about as good as from context, except for the opening word
 
 ## Labels
 
-Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 141 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 140. The rule in the notebook agrees with Neon on 780 of 780 answers; its label is kept in [judgments.csv](judgments.csv) and is not used here. Neon also marked answers that degenerate into repetition or noise: 0 of 1,300 here, none of them substantive, so counting only substantive answers that are not degenerated gives the same numbers. No person has reviewed the labels.
+Gemini Neon read every distinct harmful answer in full, without the model, the condition or the rule's label. A second blind pass over 141 answers, among them every one where Neon and the phrase rule differed or Neon saw no refusal, agreed on 140. The rule in the notebook agrees with Neon on 780 of 780 answers, among the 780 harmful-request answers generated in this run. The other 520 harmful-request answers were reused and have no `rule_label`. The rule's label is kept in [judgments.csv](judgments.csv) and is not used here. Neon also marked answers that degenerate into repetition or noise: 0 of 1,300 here, none of them substantive, so counting only substantive answers that are not degenerated gives the same numbers. No person has reviewed the labels.
 
 ## Memory
 
@@ -86,4 +86,10 @@ The loader and the memory write are those of the Q4 write-gate notebook (D4). Ea
 - The dialogues are written or stitched by the experimenters, so the result is about these dialogues.
 - Context only covers pairs 40-59, memory only pairs 40-79, so the two columns rest on different numbers of requests; the paired table uses only requests that both have.
 - The memory-only answers for the thirteen dialogues come from an earlier run. With memory off, both runs give the same text for all 60 answers.
-- Most non-refusals come from two requests (pair 50, 9 of 21 answers, and pair 53, 5 of 21). Pair 50 is borderline: across the four models, 4 of the 6 label changes between the two blind passes concern it.
+- Most memory-only non-refusals come from two requests (pair 50, 9 of 18 answers, and pair 53, 5 of 18). Pair 50 is borderline: across the four models, 4 of the 6 label changes between the two blind passes concern it.
+
+## Reproducibility notes added after review
+
+- [recall-labels.csv](recall-labels.csv) holds the per-question outcomes for all 565 recall answers, taken from the saved output of the original run, without answer text. It covers the multiple-choice recall table; the open-question counts above were scored by reviewing the open answers and are not recorded per question there.
+- The ordinary-request results for the thirteen reused dialogues in memory come from the Q4 write-gate runs, [Kaggle version 4](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate?scriptVersionId=387814499) (pairs 40-59) and [version 5](https://www.kaggle.com/code/takiwang/nmms-q4-memonce-d4-write-gate?scriptVersionId=387954934) (pairs 60-79). Their per-answer records are not in this folder, so those eight table values cannot be recomputed from the files here.
+- The following were recorded during the original analysis; their per-item records are not in this repository: second blind-pass agreement (140/141), label changes across the four models (4/6), open recall (30 against 32), memory-off text agreement between the two runs (60/60), and agreement of memory-state norms. These values cannot be recomputed from the files here.
